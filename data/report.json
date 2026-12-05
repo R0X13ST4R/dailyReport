@@ -1,41 +1,30 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-05T09:57:53.052Z",
+ "generatedAt": "2026-12-05T10:07:41.476Z",
  "weather": {
-  "fetchedAt": "2026-12-05T09:57:53.052Z",
+  "fetchedAt": "2026-12-05T10:07:41.476Z",
   "stale": false,
   "error": null,
   "data": {
    "location": "Bowen, QLD",
    "current": {
-    "time": "2026-12-05T19:45",
-    "temp": 27,
-    "feelsLike": 29.3,
-    "humidity": 77,
+    "time": "2026-12-05T20:00",
+    "temp": 26.9,
+    "feelsLike": 29.2,
+    "humidity": 78,
     "text": "Clear",
     "icon": "clear",
-    "windKmh": 20.4,
+    "windKmh": 20.2,
     "windDir": "ESE",
-    "windDeg": 112,
+    "windDeg": 113,
     "isDay": false,
     "precipMm": 0,
-    "gustKmh": 40,
-    "pressureHpa": 1015.5,
+    "gustKmh": 38.5,
+    "pressureHpa": 1015.6,
     "dewPoint": 22.7,
     "cloudCover": 13
    },
    "hourly": [
-    {
-     "time": "19:00",
-     "temp": 27.3,
-     "rainChance": 0,
-     "rainMm": 0,
-     "windKmh": 21.1,
-     "isDay": false,
-     "uv": 0.1,
-     "text": "Clear",
-     "icon": "clear"
-    },
     {
      "time": "20:00",
      "temp": 26.9,
@@ -288,6 +277,17 @@
      "uv": 1.05,
      "text": "Mostly clear",
      "icon": "clear"
+    },
+    {
+     "time": "19:00",
+     "temp": 27.4,
+     "rainChance": 6,
+     "rainMm": 0,
+     "windKmh": 22.2,
+     "isDay": false,
+     "uv": 0.1,
+     "text": "Clear",
+     "icon": "clear"
     }
    ],
    "daily": [
@@ -529,7 +529,7 @@
     ]
    },
    "sea": {
-    "temp": 29.1,
+    "temp": 29,
     "waveHeightM": 0.58,
     "wavePeriodS": 3.25,
     "waveDir": "ESE"
@@ -537,7 +537,7 @@
   }
  },
  "enso": {
-  "fetchedAt": "2026-12-05T09:57:53.052Z",
+  "fetchedAt": "2026-12-05T10:07:41.476Z",
   "stale": false,
   "error": null,
   "data": {
@@ -2865,7 +2865,7 @@
   }
  },
  "warnings": {
-  "fetchedAt": "2026-12-05T09:57:53.052Z",
+  "fetchedAt": "2026-12-05T10:07:41.476Z",
   "stale": false,
   "error": null,
   "data": {
@@ -2969,7 +2969,7 @@
   }
  },
  "news": {
-  "fetchedAt": "2026-12-05T09:57:53.052Z",
+  "fetchedAt": "2026-12-05T10:07:41.476Z",
   "stale": false,
   "error": null,
   "data": {
@@ -2979,10 +2979,10 @@
      "title": "Australia",
      "items": [
       {
-       "title": "Minister says new koala park will protect thousands of key species",
-       "link": "https://www.abc.net.au/news/2026-12-05/koala-park-officially-opens/107456868",
-       "published": "2026-12-05T09:21:04.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/9c19ad7efc555fc346a1a055e900cd1e?impolicy=wcms_crop_resize&cropH=2813&cropW=5000&xPos=0&yPos=0&width=862&height=485",
+       "title": "Scorchers skittled in WBBL final as Sixers eye third title",
+       "link": "https://www.abc.net.au/news/2026-12-05/sydney-sixers-perth-scorchers-wbbl-final/107466180",
+       "published": "2026-12-05T10:04:23.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/b0b9094082a472d096f56ee805e5f88d?impolicy=wcms_crop_resize&cropH=1968&cropW=3498&xPos=0&yPos=278&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -2993,10 +2993,10 @@
        "source": "BBC News"
       },
       {
-       "title": "Why bitcoin and crypto are falling due to cybersecurity scare",
-       "link": "https://www.abc.net.au/news/2026-12-05/cybersecurity-risk-scares-bitcoin-cryptocurrencies-down/107465566",
-       "published": "2026-12-05T08:11:22.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/7a8574abdf2e6746ab655b3759e4a667?impolicy=wcms_crop_resize&cropH=1969&cropW=3500&xPos=0&yPos=155&width=862&height=485",
+       "title": "Minister says new koala park will protect thousands of key species",
+       "link": "https://www.abc.net.au/news/2026-12-05/koala-park-officially-opens/107456868",
+       "published": "2026-12-05T09:21:04.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/9c19ad7efc555fc346a1a055e900cd1e?impolicy=wcms_crop_resize&cropH=2813&cropW=5000&xPos=0&yPos=0&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3007,10 +3007,10 @@
        "source": "BBC News"
       },
       {
-       "title": "Too soon to tell if giant cuttlefish have recovered from algal bloom",
-       "link": "https://www.abc.net.au/news/2026-12-05/too-soon-to-tell-if-giant-australian-cuttlefish-recovered/107461760",
-       "published": "2026-12-05T07:28:52.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/14258cebdc323652c1ba3c7fbcfa9376?impolicy=wcms_crop_resize&cropH=2250&cropW=4000&xPos=0&yPos=369&width=862&height=485",
+       "title": "Why bitcoin and crypto are falling due to cybersecurity scare",
+       "link": "https://www.abc.net.au/news/2026-12-05/cybersecurity-risk-scares-bitcoin-cryptocurrencies-down/107465566",
+       "published": "2026-12-05T08:11:22.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/7a8574abdf2e6746ab655b3759e4a667?impolicy=wcms_crop_resize&cropH=1969&cropW=3500&xPos=0&yPos=155&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3021,10 +3021,10 @@
        "source": "BBC News"
       },
       {
-       "title": "Smylie equals course record to roar into Australian Open contention",
-       "link": "https://www.abc.net.au/news/2026-12-05/australian-open-golf-third-round-elvis-smylie-rory-mcilroy/107465602",
-       "published": "2026-12-05T06:56:01.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/250f87daf830a050384fbb49c37f3d36?impolicy=wcms_crop_resize&cropH=2413&cropW=4290&xPos=0&yPos=236&width=862&height=485",
+       "title": "Too soon to tell if giant cuttlefish have recovered from algal bloom",
+       "link": "https://www.abc.net.au/news/2026-12-05/too-soon-to-tell-if-giant-australian-cuttlefish-recovered/107461760",
+       "published": "2026-12-05T07:28:52.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/14258cebdc323652c1ba3c7fbcfa9376?impolicy=wcms_crop_resize&cropH=2250&cropW=4000&xPos=0&yPos=369&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3035,10 +3035,10 @@
        "source": "BBC News"
       },
       {
-       "title": "Teen who went missing off Rottnest on jet ski found safe",
-       "link": "https://www.abc.net.au/news/2026-12-05/rottnest-search-launched-for-teen-missing-on-jet-ski/107465722",
-       "published": "2026-12-05T06:26:17.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/f000fe53f7d218753c6facaa70e2ea8b?impolicy=wcms_crop_resize&cropH=1046&cropW=1860&xPos=0&yPos=34&width=862&height=485",
+       "title": "Smylie equals course record to roar into Australian Open contention",
+       "link": "https://www.abc.net.au/news/2026-12-05/australian-open-golf-third-round-elvis-smylie-rory-mcilroy/107465602",
+       "published": "2026-12-05T06:56:01.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/250f87daf830a050384fbb49c37f3d36?impolicy=wcms_crop_resize&cropH=2413&cropW=4290&xPos=0&yPos=236&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3062,9 +3062,9 @@
        "source": "BBC News"
       },
       {
-       "title": "‘Enough with the siege’: Gaza’s residents battle floodwaters and disease",
-       "link": "https://www.aljazeera.com/news/2026/12/5/enough-with-the-siege-gazas-residents-battle-flooding-disease?traffic_source=rss",
-       "published": "2026-12-05T09:27:29.000Z",
+       "title": "Sandpapergate did not sway Bancroft selection, says Australia’s McDonald",
+       "link": "https://www.aljazeera.com/sports/2026/12/5/bancroft-sandpapergate-australia-first-test-new-zealand-perth-mcdonald?traffic_source=rss",
+       "published": "2026-12-05T09:47:03.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -3076,9 +3076,9 @@
        "source": "BBC News"
       },
       {
-       "title": "In Yemen’s besieged Taiz, war forces children to learn from home",
-       "link": "https://www.aljazeera.com/features/2026/12/5/in-yemens-besieged-taiz-war-forces-children-to-learn-from-home?traffic_source=rss",
-       "published": "2026-12-05T08:57:59.000Z",
+       "title": "Chelsea vs Liverpool LIVE: Premier League",
+       "link": "https://www.aljazeera.com/sports/liveblog/2026/12/5/chelsea-vs-liverpool-live-premier-league?traffic_source=rss",
+       "published": "2026-12-05T09:32:43.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -3090,9 +3090,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Olise fires Bayern back to Bundesliga summit with 1-0 win against Paderborn",
-       "link": "https://www.aljazeera.com/sports/2026/12/5/olise-fires-bayern-back-to-bundesliga-summit-with-1-0-win-against-paderborn?traffic_source=rss",
-       "published": "2026-12-05T08:31:15.000Z",
+       "title": "‘Enough with the siege’: Gaza’s residents battle floodwaters and disease",
+       "link": "https://www.aljazeera.com/news/2026/12/5/enough-with-the-siege-gazas-residents-battle-flooding-disease?traffic_source=rss",
+       "published": "2026-12-05T09:27:29.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -3104,9 +3104,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Baloch separatists take hostages from Reko Diq copper mine in Pakistan",
-       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/5/5-12-sv-baloch-separatists-take-miners-hostage-pakistan-riqo-diq?traffic_source=rss",
-       "published": "2026-12-05T08:27:25.000Z",
+       "title": "In Yemen’s besieged Taiz, war forces children to learn from home",
+       "link": "https://www.aljazeera.com/features/2026/12/5/in-yemens-besieged-taiz-war-forces-children-to-learn-from-home?traffic_source=rss",
+       "published": "2026-12-05T08:57:59.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -3118,9 +3118,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Ten-man PSG beat Toulouse to win 10th straight Ligue 1 game",
-       "link": "https://www.aljazeera.com/sports/2026/12/5/ten-man-psg-beat-toulouse-to-win-10th-straight-ligue-1-game?traffic_source=rss",
-       "published": "2026-12-05T08:17:15.000Z",
+       "title": "Olise fires Bayern back to Bundesliga summit with 1-0 win against Paderborn",
+       "link": "https://www.aljazeera.com/sports/2026/12/5/olise-fires-bayern-back-to-bundesliga-summit-with-1-0-win-against-paderborn?traffic_source=rss",
+       "published": "2026-12-05T08:31:15.000Z",
        "image": null,
        "source": "Al Jazeera"
       }
@@ -3283,7 +3283,7 @@
   }
  },
  "moon": {
-  "fetchedAt": "2026-12-05T09:57:53.052Z",
+  "fetchedAt": "2026-12-05T10:07:41.476Z",
   "stale": false,
   "error": null,
   "data": {
@@ -3316,6 +3316,646 @@
      "inDays": 26
     }
    ]
+  }
+ },
+ "space": {
+  "fetchedAt": "2026-12-05T10:07:41.476Z",
+  "stale": false,
+  "error": null,
+  "data": {
+   "night": {
+    "date": "Sun 6 Dec",
+    "dark": "7:00 pm",
+    "light": "4:55 am"
+   },
+   "planets": [
+    {
+     "name": "Mercury",
+     "visible": false,
+     "when": "Not visible tonight",
+     "detail": "Too close to the Sun or below the horizon after dark.",
+     "magnitude": -0.6
+    },
+    {
+     "name": "Venus",
+     "visible": true,
+     "when": "Before dawn",
+     "from": "3:20 am",
+     "until": "4:50 am",
+     "bestTime": "4:50 am",
+     "direction": "E",
+     "altitude": 28,
+     "magnitude": -4.8,
+     "detail": "Look E from 3:20 am; highest at 4:50 am, 28° up in the E."
+    },
+    {
+     "name": "Mars",
+     "visible": true,
+     "when": "Before dawn",
+     "from": "12:40 am",
+     "until": "4:50 am",
+     "bestTime": "4:50 am",
+     "direction": "NNE",
+     "altitude": 56,
+     "magnitude": 0.4,
+     "detail": "Look ENE from 12:40 am; highest at 4:50 am, 56° up in the NNE."
+    },
+    {
+     "name": "Jupiter",
+     "visible": true,
+     "when": "Before dawn",
+     "from": "12:10 am",
+     "until": "4:50 am",
+     "bestTime": "4:50 am",
+     "direction": "N",
+     "altitude": 57,
+     "magnitude": -2.2,
+     "detail": "Look ENE from 12:10 am; highest at 4:50 am, 57° up in the N."
+    },
+    {
+     "name": "Saturn",
+     "visible": true,
+     "when": "Evening",
+     "from": "7:00 pm",
+     "until": "12:50 am",
+     "bestTime": "7:40 pm",
+     "direction": "N",
+     "altitude": 69,
+     "magnitude": 0.6,
+     "detail": "Look NNE from 7:00 pm; highest at 7:40 pm, 69° up in the N."
+    }
+   ],
+   "iss": [
+    {
+     "day": "Sat 5 Dec",
+     "start": "8:15 pm",
+     "peak": "8:18 pm",
+     "minutes": 6,
+     "maxElevation": 32,
+     "from": "WNW",
+     "to": "SSE",
+     "brightness": "Bright",
+     "iso": "2026-12-05T10:15:41.508Z"
+    },
+    {
+     "day": "Sun 6 Dec",
+     "start": "4:30 am",
+     "peak": "4:32 am",
+     "minutes": 4,
+     "maxElevation": 18,
+     "from": "S",
+     "to": "E",
+     "brightness": "Low in the sky",
+     "iso": "2026-12-05T18:30:21.508Z"
+    },
+    {
+     "day": "Sun 6 Dec",
+     "start": "7:27 pm",
+     "peak": "7:30 pm",
+     "minutes": 7,
+     "maxElevation": 73,
+     "from": "NW",
+     "to": "SE",
+     "brightness": "Very bright, high overhead",
+     "iso": "2026-12-06T09:27:01.508Z"
+    },
+    {
+     "day": "Tue 8 Dec",
+     "start": "4:29 am",
+     "peak": "4:33 am",
+     "minutes": 7,
+     "maxElevation": 75,
+     "from": "SW",
+     "to": "NE",
+     "brightness": "Very bright, high overhead",
+     "iso": "2026-12-07T18:29:41.508Z"
+    },
+    {
+     "day": "Tue 8 Dec",
+     "start": "7:28 pm",
+     "peak": "7:30 pm",
+     "minutes": 4,
+     "maxElevation": 17,
+     "from": "W",
+     "to": "S",
+     "brightness": "Low in the sky",
+     "iso": "2026-12-08T09:28:41.508Z"
+    }
+   ],
+   "showers": [
+    {
+     "name": "Geminids",
+     "peak": "Tue 15 Dec",
+     "inDays": 9,
+     "ratePerHour": 120,
+     "moonLit": 28,
+     "moonNote": "Some moonlight.",
+     "note": "The year’s richest shower and well placed from Bowen after 10 pm."
+    },
+    {
+     "name": "Quadrantids",
+     "peak": "Tue 5 Jan",
+     "inDays": 30,
+     "ratePerHour": 110,
+     "moonLit": 12,
+     "moonNote": "Dark skies: little moonlight.",
+     "note": "Poor from Bowen: the radiant stays below the northern horizon."
+    },
+    {
+     "name": "Lyrids",
+     "peak": "Fri 23 Apr",
+     "inDays": 138,
+     "ratePerHour": 18,
+     "moonLit": 98,
+     "moonNote": "Bright moon will wash out the faint ones.",
+     "note": "Modest; look north after midnight."
+    }
+   ],
+   "eclipses": [
+    {
+     "type": "Partial lunar eclipse",
+     "when": "Wed 12 Jan 2028, 2:13 pm",
+     "inDays": 403,
+     "note": "Not visible from Bowen: the Moon is below the horizon at the peak."
+    },
+    {
+     "type": "Partial solar eclipse (next seen from Bowen)",
+     "when": "Sat 22 July 2028, 1:49 pm",
+     "inDays": 595,
+     "note": "About 70% of the Sun covered at most. Never look at the Sun without eclipse glasses."
+    }
+   ],
+   "launches": [
+    {
+     "name": "NROL-132",
+     "rocket": "Falcon 9 Block 5",
+     "provider": "SpaceX",
+     "missionType": "Government/Top Secret",
+     "site": "Vandenberg SFB, CA, USA",
+     "net": "2026-12-05T19:48:00.000Z",
+     "when": "Sun 6 Dec, 5:48 am",
+     "status": "Go for Launch",
+     "firm": true,
+     "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_20241024165956.jpg"
+    },
+    {
+     "name": "OneWeb 21",
+     "rocket": "Falcon 9 Block 5",
+     "provider": "SpaceX",
+     "missionType": "Communications",
+     "site": "Vandenberg SFB, CA, USA",
+     "net": "2026-12-07T15:50:00.000Z",
+     "when": "Tue 8 Dec, 1:50 am",
+     "status": "Go for Launch",
+     "firm": true,
+     "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_20241020164113.jpeg"
+    },
+    {
+     "name": "Unknown Payload",
+     "rocket": "Long March 4B",
+     "provider": "China Aerospace Science and Technology Corporation",
+     "missionType": "Unknown",
+     "site": "Jiuquan Satellite Launch Center, People's Republic of China",
+     "net": "2026-12-09T23:25:00.000Z",
+     "when": "Thu 10 Dec, 9:25 am",
+     "status": "Go for Launch",
+     "firm": true,
+     "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long_march_4b_l_image_20251209044050.jpeg"
+    },
+    {
+     "name": "SatNet LEO Group TBD?",
+     "rocket": "Long March 12",
+     "provider": "China Aerospace Science and Technology Corporation",
+     "missionType": "Communications",
+     "site": "Wenchang Space Launch Site, People's Republic of China",
+     "net": "2026-12-10T07:00:00.000Z",
+     "when": "Thu 10 Dec, 5:00 pm",
+     "status": "To Be Confirmed",
+     "firm": true,
+     "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/cz-12_on_its_la_image_20241128132937.jpg"
+    },
+    {
+     "name": "NROL-53",
+     "rocket": "Falcon 9 Block 5",
+     "provider": "SpaceX",
+     "missionType": "Government/Top Secret",
+     "site": "Vandenberg SFB, CA, USA",
+     "net": "2026-12-10T14:01:00.000Z",
+     "when": "Fri 11 Dec, 12:01 am",
+     "status": "Go for Launch",
+     "firm": true,
+     "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_image_20230807133459.jpeg"
+    },
+    {
+     "name": "USSF-xxx (\"TH-4\")",
+     "rocket": "Falcon 9 Block 5",
+     "provider": "SpaceX",
+     "missionType": "Government/Top Secret",
+     "site": "Vandenberg SFB, CA, USA",
+     "net": "2026-12-13T00:20:00.000Z",
+     "when": "Sun 13 Dec, 10:20 am",
+     "status": "To Be Confirmed",
+     "firm": true,
+     "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_20260816171423.jpg"
+    }
+   ],
+   "crew": {
+    "count": 10,
+    "people": [
+     {
+      "name": "Jessica Watkins",
+      "agency": "National Aeronautics and Space Administration",
+      "nationality": "American"
+     },
+     {
+      "name": "Joshua Kutryk",
+      "agency": "Canadian Space Agency",
+      "nationality": "Canadian"
+     },
+     {
+      "name": "Anna Kikina",
+      "agency": "Russian Federal Space Agency (ROSCOSMOS)",
+      "nationality": "Russian"
+     },
+     {
+      "name": "Pyotr Dubrov",
+      "agency": "Russian Federal Space Agency (ROSCOSMOS)",
+      "nationality": "Russian"
+     },
+     {
+      "name": "Tang Hongbo",
+      "agency": "China National Space Administration",
+      "nationality": "Chinese"
+     },
+     {
+      "name": "Luke Delaney",
+      "agency": "National Aeronautics and Space Administration",
+      "nationality": "American"
+     },
+     {
+      "name": "Anil Menon",
+      "agency": "National Aeronautics and Space Administration",
+      "nationality": "American"
+     },
+     {
+      "name": "Zhu Yangzhu",
+      "agency": "China National Space Administration",
+      "nationality": "Chinese"
+     },
+     {
+      "name": "Sergey Teteryatnikov",
+      "agency": "Russian Federal Space Agency (ROSCOSMOS)",
+      "nationality": "Russian"
+     },
+     {
+      "name": "Wu Yi",
+      "agency": "China National Space Administration",
+      "nationality": "Chinese"
+     }
+    ]
+   },
+   "weather": {
+    "kp": 2,
+    "level": "Quiet",
+    "kpHistory": [
+     3.3,
+     3.7,
+     3.7,
+     4.7,
+     3.3,
+     3,
+     3.7,
+     2.3,
+     2,
+     3,
+     2.7,
+     1.3,
+     1.7,
+     1,
+     2,
+     1.3,
+     1.3,
+     0.7,
+     1.7,
+     1.3,
+     1.3,
+     0.7,
+     0.3,
+     0,
+     0.3,
+     0,
+     1.3,
+     1.7,
+     1,
+     0.7,
+     2,
+     1.3,
+     1,
+     2,
+     1.3,
+     0.7,
+     1.7,
+     1,
+     1.3,
+     1,
+     2,
+     2.3,
+     1.3,
+     1,
+     0.7,
+     2.3,
+     3.3,
+     3.3,
+     2.3,
+     2,
+     1.7,
+     3.3,
+     2.3,
+     3,
+     2.3,
+     2
+    ],
+    "forecastPeakKp": 3.7,
+    "forecastPeakWhen": "Sat 5 Dec, 7:00 pm",
+    "forecastLevel": "Quiet",
+    "aurora": "No aurora expected anywhere in Australia.",
+    "flare": {
+     "class": "B9.5",
+     "when": "Sat 5 Dec, 6:58 pm",
+     "note": "background level"
+    },
+    "sunspots": {
+     "latest": 67,
+     "month": "2026-11",
+     "peak": {
+      "value": 216,
+      "month": "2024-08"
+     },
+     "startMonth": "2015-12",
+     "history": [
+      58,
+      57,
+      56,
+      54,
+      38,
+      52,
+      21,
+      32,
+      50,
+      45,
+      33,
+      21,
+      19,
+      26,
+      26,
+      18,
+      32,
+      19,
+      19,
+      18,
+      33,
+      44,
+      13,
+      6,
+      8,
+      7,
+      11,
+      3,
+      9,
+      13,
+      16,
+      2,
+      9,
+      3,
+      5,
+      5,
+      3,
+      8,
+      1,
+      9,
+      9,
+      10,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      6,
+      0,
+      2,
+      5,
+      0,
+      6,
+      6,
+      8,
+      1,
+      15,
+      35,
+      23,
+      10,
+      8,
+      17,
+      25,
+      21,
+      25,
+      34,
+      22,
+      51,
+      37,
+      35,
+      68,
+      55,
+      61,
+      79,
+      84,
+      97,
+      70,
+      91,
+      75,
+      96,
+      96,
+      81,
+      113,
+      144,
+      111,
+      123,
+      98,
+      137,
+      161,
+      160,
+      115,
+      134,
+      100,
+      107,
+      114,
+      126,
+      123,
+      104,
+      137,
+      172,
+      164,
+      197,
+      216,
+      141,
+      166,
+      154,
+      155,
+      137,
+      156,
+      134,
+      141,
+      79,
+      115,
+      126,
+      134,
+      130,
+      115,
+      92,
+      124,
+      115,
+      77,
+      87,
+      79,
+      102,
+      93,
+      78,
+      76,
+      60,
+      46,
+      67
+     ]
+    }
+   },
+   "asteroids": {
+    "count": 13,
+    "closest": {
+     "name": "2026 XF1",
+     "when": "Mon 7 Dec, 1:36 pm",
+     "iso": "2026-12-07T03:36:00.000Z",
+     "lunarDistances": 0.5,
+     "km": 195386,
+     "speedKmS": 10.4,
+     "minM": 5,
+     "maxM": 12
+    },
+    "list": [
+     {
+      "name": "2026 WN4",
+      "when": "Sat 5 Dec, 5:56 pm",
+      "iso": "2026-12-05T07:56:00.000Z",
+      "lunarDistances": 6.7,
+      "km": 2570051,
+      "speedKmS": 6.6,
+      "minM": 10,
+      "maxM": 23
+     },
+     {
+      "name": "2026 XH",
+      "when": "Sun 6 Dec, 11:29 pm",
+      "iso": "2026-12-06T13:29:00.000Z",
+      "lunarDistances": 2.9,
+      "km": 1128141,
+      "speedKmS": 8.9,
+      "minM": 12,
+      "maxM": 26
+     },
+     {
+      "name": "2026 XK",
+      "when": "Mon 7 Dec, 12:14 am",
+      "iso": "2026-12-06T14:14:00.000Z",
+      "lunarDistances": 6.4,
+      "km": 2443952,
+      "speedKmS": 5.5,
+      "minM": 7,
+      "maxM": 17
+     },
+     {
+      "name": "2026 XF1",
+      "when": "Mon 7 Dec, 1:36 pm",
+      "iso": "2026-12-07T03:36:00.000Z",
+      "lunarDistances": 0.5,
+      "km": 195386,
+      "speedKmS": 10.4,
+      "minM": 5,
+      "maxM": 12
+     },
+     {
+      "name": "2026 XV",
+      "when": "Mon 7 Dec, 7:30 pm",
+      "iso": "2026-12-07T09:30:00.000Z",
+      "lunarDistances": 7.7,
+      "km": 2974022,
+      "speedKmS": 7.6,
+      "minM": 20,
+      "maxM": 44
+     },
+     {
+      "name": "2026 XP",
+      "when": "Fri 11 Dec, 5:31 am",
+      "iso": "2026-12-10T19:31:00.000Z",
+      "lunarDistances": 4.6,
+      "km": 1769680,
+      "speedKmS": 12,
+      "minM": 23,
+      "maxM": 51
+     },
+     {
+      "name": "2026 WB4",
+      "when": "Sat 12 Dec, 2:01 am",
+      "iso": "2026-12-11T16:01:00.000Z",
+      "lunarDistances": 7.4,
+      "km": 2856926,
+      "speedKmS": 3.1,
+      "minM": 12,
+      "maxM": 26
+     },
+     {
+      "name": "2010 VQ",
+      "when": "Sat 12 Dec, 2:54 pm",
+      "iso": "2026-12-12T04:54:00.000Z",
+      "lunarDistances": 4.6,
+      "km": 1752755,
+      "speedKmS": 4.3,
+      "minM": 8,
+      "maxM": 17
+     }
+    ]
+   },
+   "fireballs": [
+    {
+     "when": "Sun 4 Oct, 1:14 pm",
+     "energyKt": 0.18,
+     "where": "41.8°S, 173.1°W",
+     "speedKmS": 13.8
+    },
+    {
+     "when": "Tue 15 Sept, 9:26 pm",
+     "energyKt": 0.079,
+     "where": "37.6°S, 161.6°W",
+     "speedKmS": null
+    },
+    {
+     "when": "Fri 11 Sept, 8:18 pm",
+     "energyKt": 0.2,
+     "where": "0.2°S, 129.6°W",
+     "speedKmS": null
+    },
+    {
+     "when": "Fri 11 Sept, 11:12 am",
+     "energyKt": 0.67,
+     "where": "54.4°N, 100.1°W",
+     "speedKmS": 20.7
+    },
+    {
+     "when": "Thu 10 Sept, 3:22 pm",
+     "energyKt": 0.33,
+     "where": "19.3°S, 28.1°W",
+     "speedKmS": 19.3
+    }
+   ],
+   "errors": []
   }
  }
 }

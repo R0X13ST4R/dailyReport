@@ -51,6 +51,21 @@ object Format {
         }
     }
 
+    /** True once the moment has passed (or if it cannot be read). */
+    fun isPast(iso: String?): Boolean = instant(iso)?.isBefore(Instant.now()) ?: true
+
+    /** "in 2 d 4 h", "in 5 h 12 min", "in 8 min" or "now" for a time still to come. */
+    fun countdown(iso: String?): String {
+        val then = instant(iso) ?: return ""
+        val minutes = Duration.between(Instant.now(), then).toMinutes()
+        return when {
+            minutes <= 0 -> "now"
+            minutes < 60 -> "in $minutes min"
+            minutes < 60 * 24 -> "in ${minutes / 60} h ${minutes % 60} min"
+            else -> "in ${minutes / (60 * 24)} d ${(minutes / 60) % 24} h"
+        }
+    }
+
     /** "18:00" -> "6 pm" */
     fun hour(time: String): String {
         val h = time.take(2).toIntOrNull() ?: return time

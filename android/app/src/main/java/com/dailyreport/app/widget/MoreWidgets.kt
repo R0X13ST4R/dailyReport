@@ -50,6 +50,7 @@ import com.dailyreport.app.data.Format
 import com.dailyreport.app.data.Headline
 import com.dailyreport.app.data.Moon
 import com.dailyreport.app.data.Report
+import com.dailyreport.app.data.Space
 import com.dailyreport.app.data.WaterStore
 import com.dailyreport.app.data.Weather
 import com.dailyreport.app.ui.Palette
@@ -237,6 +238,86 @@ private fun ColumnScope.MoonContent(moon: Moon?, size: DpSize) {
     }
     if (lines >= 3) {
         WidgetText("Full in ${moon.daysToFull} d · new in ${moon.daysToNew} d", size = 11.sp, color = Palette.Muted)
+    }
+}
+
+// ---------- Space tonight ----------
+
+class SpaceWidget : GlanceAppWidget() {
+    override val sizeMode: SizeMode = SizeMode.Exact
+
+    override suspend fun provideGlance(context: Context, id: GlanceId) {
+        val first = loadReport(context)
+        provideContent {
+            val space = rememberReport(context, first)?.space?.data
+            val size = LocalSize.current
+            WidgetFrame(compact = size.isTiny || size.isShort) { SpaceContent(space, size) }
+        }
+    }
+}
+
+class SpaceWidgetReceiver : GlanceAppWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = SpaceWidget()
+}
+
+@Composable
+private fun ColumnScope.SpaceContent(space: Space?, size: DpSize) {
+    if (space == null) {
+        WidgetText(if (size.isTiny) "🚀" else "Open the app to load space data", color = Palette.Muted, maxLines = 3)
+        return
+    }
+    val launch = space.launches.firstOrNull { !Format.isPast(it.net) }
+    val pass = space.iss.firstOrNull { !Format.isPast(it.iso) }
+    val planets = space.planets.filter { it.visible }
+
+    // 1x1: a rocket and how long until the next launch.
+    if (size.isTiny) {
+        WidgetText("🚀", size = 20.sp)
+        WidgetText(launch?.let { Format.countdown(it.net).removePrefix("in ") } ?: "–", size = 11.sp, bold = true, maxLines = 2)
+        return
+    }
+    if (size.isShort) {
+        WidgetText("🚀 ${launch?.name ?: "No launch listed"} ${launch?.let { Format.countdown(it.net) }.orEmpty()}", size = 13.sp, bold = true)
+        WidgetText(
+            pass?.let { "🛰️ Station pass ${it.day}, ${it.start}" } ?: "🛰️ No station passes soon",
+            size = 11.sp,
+            color = Palette.Muted,
+        )
+        return
+    }
+
+    WidgetLabel("Space tonight")
+    if (launch != null) {
+        WidgetText("🚀 ${launch.name}", size = 14.sp, bold = true)
+        WidgetText("${Format.countdown(launch.net)} · ${launch.provider}", size = 11.sp, color = Palette.Accent)
+    }
+    Spacer(GlanceModifier.height(4.dp))
+    if (pass != null) {
+        WidgetText("🛰️ Station: ${pass.day}, ${pass.start}", size = 13.sp, bold = true)
+        WidgetText("${pass.from} to ${pass.to}, ${pass.maxElevation}° high · ${pass.brightness}", size = 11.sp, color = Palette.Muted)
+    } else {
+        WidgetText("🛰️ No station passes soon", size = 12.sp, color = Palette.Muted)
+    }
+    if (size.height >= 140.dp) {
+        Spacer(GlanceModifier.height(4.dp))
+        WidgetText(
+            if (planets.isEmpty()) "🪐 No planets visible tonight" else "🪐 " + planets.joinToString(", ") { it.name },
+            size = 12.sp,
+            maxLines = 2,
+        )
+    }
+    if (size.isTall) {
+        space.weather?.let {
+            Spacer(GlanceModifier.height(4.dp))
+            WidgetText("☀️ Kp ${it.kp} · ${it.level}", size = 12.sp, color = if (it.kp >= 5) Palette.Warm else Palette.Muted)
+        }
+        space.asteroids?.closest?.let {
+            WidgetText("☄️ ${it.name}: ${it.lunarDistances} Moon-distances", size = 12.sp, color = Palette.Muted)
+        }
+        space.showers.firstOrNull()?.let {
+            WidgetText("🌠 ${it.name} in ${it.inDays} days", size = 12.sp, color = Palette.Muted)
+        }
+        space.crew?.let { WidgetText("👩‍🚀 ${it.count} people in space", size = 12.sp, color = Palette.Muted) }
     }
 }
 

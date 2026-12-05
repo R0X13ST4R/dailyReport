@@ -14,6 +14,7 @@ data class Report(
     val warnings: Section<Warnings>? = null,
     val news: Section<News>? = null,
     val moon: Section<Moon>? = null,
+    val space: Section<Space>? = null,
 )
 
 @Serializable
@@ -211,3 +212,132 @@ data class Moon(
 
 @Serializable
 data class MoonPhase(val name: String = "", val date: String = "", val inDays: Int = 0)
+
+// ---------- Space ----------
+
+@Serializable
+data class Space(
+    val night: Night? = null,
+    val planets: List<Planet> = emptyList(),
+    val iss: List<IssPass> = emptyList(),
+    val showers: List<MeteorShower> = emptyList(),
+    val eclipses: List<Eclipse> = emptyList(),
+    val launches: List<Launch> = emptyList(),
+    val crew: Crew? = null,
+    val weather: SpaceWeather? = null,
+    val asteroids: Asteroids? = null,
+    val fireballs: List<Fireball> = emptyList(),
+)
+
+@Serializable
+data class Night(val date: String = "", val dark: String = "", val light: String = "")
+
+@Serializable
+data class Planet(
+    val name: String = "",
+    val visible: Boolean = false,
+    val `when`: String = "",
+    val detail: String = "",
+    val magnitude: Double? = null,
+    val direction: String? = null,
+    val altitude: Int? = null,
+    val bestTime: String? = null,
+)
+
+@Serializable
+data class IssPass(
+    val day: String = "",
+    val start: String = "",
+    val peak: String = "",
+    val minutes: Int = 0,
+    val maxElevation: Int = 0,
+    val from: String = "",
+    val to: String = "",
+    val brightness: String = "",
+    val iso: String = "",
+)
+
+@Serializable
+data class MeteorShower(
+    val name: String = "",
+    val peak: String = "",
+    val inDays: Int = 0,
+    val ratePerHour: Int = 0,
+    val moonLit: Int = 0,
+    val moonNote: String = "",
+    val note: String = "",
+)
+
+@Serializable
+data class Eclipse(val type: String = "", val `when`: String = "", val inDays: Int = 0, val note: String = "")
+
+@Serializable
+data class Launch(
+    val name: String = "",
+    val rocket: String = "",
+    val provider: String = "",
+    val missionType: String = "",
+    val site: String = "",
+    val net: String = "",
+    val `when`: String = "",
+    val status: String = "",
+    val firm: Boolean = false,
+    val image: String? = null,
+)
+
+@Serializable
+data class Crew(val count: Int = 0, val people: List<Astronaut> = emptyList())
+
+@Serializable
+data class Astronaut(val name: String = "", val agency: String = "", val nationality: String = "")
+
+@Serializable
+data class SpaceWeather(
+    val kp: Double = 0.0,
+    val level: String = "",
+    val kpHistory: List<Double> = emptyList(),
+    val forecastPeakKp: Double? = null,
+    val forecastPeakWhen: String? = null,
+    val forecastLevel: String = "",
+    val aurora: String = "",
+    val flare: Flare? = null,
+    val sunspots: Sunspots? = null,
+)
+
+@Serializable
+data class Flare(val `class`: String = "", val `when`: String = "", val note: String = "")
+
+@Serializable
+data class Sunspots(
+    val latest: Int = 0,
+    val month: String = "",
+    val peak: SunspotPeak? = null,
+    val startMonth: String = "",
+    val history: List<Int> = emptyList(),
+)
+
+@Serializable
+data class SunspotPeak(val value: Int = 0, val month: String = "")
+
+@Serializable
+data class Asteroids(val count: Int = 0, val closest: Asteroid? = null, val list: List<Asteroid> = emptyList())
+
+@Serializable
+data class Asteroid(
+    val name: String = "",
+    val `when`: String = "",
+    val iso: String? = null,
+    val lunarDistances: Double = 0.0,
+    val km: Long = 0,
+    val speedKmS: Double = 0.0,
+    val minM: Int = 0,
+    val maxM: Int = 0,
+)
+
+@Serializable
+data class Fireball(
+    val `when`: String = "",
+    val energyKt: Double? = null,
+    val where: String = "",
+    val speedKmS: Double? = null,
+)

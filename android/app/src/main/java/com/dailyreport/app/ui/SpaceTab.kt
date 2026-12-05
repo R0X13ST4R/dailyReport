@@ -1,0 +1,349 @@
+package com.dailyreport.app.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
+import com.dailyreport.app.data.Asteroids
+import com.dailyreport.app.data.Crew
+import com.dailyreport.app.data.Format
+import com.dailyreport.app.data.Launch
+import com.dailyreport.app.data.Report
+import com.dailyreport.app.data.Space
+import com.dailyreport.app.data.SpaceWeather
+
+private val PLANET_COLORS = mapOf(
+    "Mercury" to Color(0xFFB8B0A4),
+    "Venus" to Color(0xFFF6E7B4),
+    "Mars" to Color(0xFFE2725B),
+    "Jupiter" to Color(0xFFE0B58A),
+    "Saturn" to Color(0xFFE8D28A),
+)
+
+@Composable
+internal fun SpaceTab(report: Report) {
+    val section = report.space
+    val space = section?.data
+    if (space == null) {
+        Card(title = "Space", stale = section?.stale ?: false) { Unavailable() }
+        return
+    }
+    if (section?.stale == true) Text("Space data was not updated last night.", color = Palette.Warm, fontSize = 12.sp)
+    SkyTonightCard(space)
+    IssCard(space)
+    LaunchesCard(space.launches.filterNot { Format.isPast(it.net) })
+    space.crew?.let { CrewCard(it) }
+    space.weather?.let { SpaceWeatherCard(it) }
+    space.asteroids?.let { AsteroidsCard(it) }
+    FireballsCard(space)
+    ShowersCard(space)
+    EclipsesCard(space)
+}
+
+@Composable
+private fun Divider() {
+    Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.CardRaised))
+}
+
+@Composable
+private fun Pill(text: String, color: Color) {
+    Text(
+        text,
+        color = Palette.Background,
+        fontSize = 11.sp,
+        fontWeight = FontWeight.Bold,
+        maxLines = 1,
+        modifier = Modifier.clip(RoundedCornerShape(50)).background(color).padding(horizontal = 9.dp, vertical = 3.dp),
+    )
+}
+
+@Composable
+private fun SkyTonightCard(space: Space) {
+    if (space.planets.isEmpty()) return
+    Card(title = "Planets tonight from Bowen") {
+        space.night?.let {
+            Text("Dark from ${it.dark} to ${it.light}", color = Palette.Muted, fontSize = 13.sp, modifier = Modifier.padding(bottom = 6.dp))
+        }
+        space.planets.forEachIndexed { index, planet ->
+            if (index > 0) Divider()
+            Row(Modifier.fillMaxWidth().padding(vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    Modifier
+                        .size(if (planet.name == "Jupiter" || planet.name == "Saturn") 22.dp else 16.dp)
+                        .clip(CircleShape)
+                        .background((PLANET_COLORS[planet.name] ?: Palette.Muted).copy(alpha = if (planet.visible) 1f else 0.3f)),
+                )
+                Spacer(Modifier.width(12.dp))
+                Column(Modifier.weight(1f)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            planet.name,
+                            color = if (planet.visible) Palette.Text else Palette.Muted,
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        if (planet.visible) Pill(planet.`when`, Palette.Accent)
+                    }
+                    Text(planet.detail, color = Palette.Muted, fontSize = 13.sp)
+                }
+            }
+        }
+        Caption("Venus and Jupiter are the brightest things in the sky after the Moon. Planets shine steadily; stars twinkle.")
+    }
+}
+
+@Composable
+private fun IssCard(space: Space) {
+    val passes = space.iss.filterNot { Format.isPast(it.iso) }
+    Card(title = "Space station passes over Bowen") {
+        if (passes.isEmpty()) {
+            Text("No visible passes in the next few days.", color = Palette.Muted, fontSize = 14.sp)
+            return@Card
+        }
+        val next = passes.first()
+        Text("🛰️ ${next.day}, ${next.start}", color = Palette.Text, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+        Text(Format.countdown(next.iso), color = Palette.Accent, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+        Text(
+            "Rises in the ${next.from}, crosses to the ${next.to}, ${next.maxElevation}° high at ${next.peak}. " +
+                "${next.brightness}. Visible for about ${next.minutes} minutes.",
+            color = Palette.Text,
+            fontSize = 14.sp,
+            modifier = Modifier.padding(top = 6.dp),
+        )
+        passes.drop(1).forEach { pass ->
+            Spacer(Modifier.height(8.dp))
+            Divider()
+            Row(Modifier.fillMaxWidth().padding(top = 8.dp)) {
+                Text("${pass.day}, ${pass.start}", color = Palette.Text, fontSize = 14.sp, modifier = Modifier.weight(1f))
+                Text("${pass.from} → ${pass.to} · ${pass.maxElevation}°", color = Palette.Muted, fontSize = 13.sp)
+            }
+        }
+        Caption("It looks like a bright star gliding steadily across the sky, with no flashing lights. 90° is straight overhead.")
+    }
+}
+
+@Composable
+private fun LaunchesCard(launches: List<Launch>) {
+    if (launches.isEmpty()) return
+    val next = launches.first()
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Palette.Card)) {
+        if (next.image != null) {
+            AsyncImage(
+                model = next.image,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).background(Palette.CardRaised),
+            )
+        }
+        Column(Modifier.padding(16.dp)) {
+            Text("NEXT ROCKET LAUNCH", color = Palette.Muted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+            Text(next.name, color = Palette.Text, fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 6.dp))
+            Text("${next.provider} · ${next.rocket}", color = Palette.Muted, fontSize = 14.sp)
+            Text(
+                "🚀 ${Format.countdown(next.net)}" + if (next.firm) "" else " (date not firm)",
+                color = Palette.Accent,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.padding(top = 6.dp),
+            )
+            Text("${next.`when`} Bowen time · ${next.site}", color = Palette.Muted, fontSize = 13.sp)
+
+            launches.drop(1).forEach { launch ->
+                Spacer(Modifier.height(10.dp))
+                Divider()
+                Row(Modifier.fillMaxWidth().padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(launch.name, color = Palette.Text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text("${launch.provider} · ${launch.rocket}", color = Palette.Muted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                    Text(launch.`when`, color = Palette.Muted, fontSize = 12.sp, modifier = Modifier.padding(start = 8.dp))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CrewCard(crew: Crew) {
+    if (crew.count == 0) return
+    Card(title = "People in space right now") {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("${crew.count}", color = Palette.Text, fontSize = 52.sp, fontWeight = FontWeight.Light)
+            Spacer(Modifier.width(14.dp))
+            Text("👩‍🚀 people are living off the planet today.", color = Palette.Muted, fontSize = 14.sp)
+        }
+        Text(crew.people.joinToString(" · ") { it.name }, color = Palette.Text, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp))
+    }
+}
+
+@Composable
+private fun SpaceWeatherCard(weather: SpaceWeather) {
+    val stormy = weather.kp >= 5
+    Card(title = "Space weather", tint = if (stormy) Palette.Warm else null) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("Kp ${Format.signed(weather.kp).removePrefix("+")}", color = Palette.Text, fontSize = 34.sp, fontWeight = FontWeight.Light)
+            Spacer(Modifier.width(12.dp))
+            Pill(weather.level, if (stormy) Palette.Warm else Palette.Calm)
+        }
+        if (weather.kpHistory.isNotEmpty()) {
+            Spacer(Modifier.height(10.dp))
+            BarChart(
+                values = weather.kpHistory,
+                color = Palette.Accent,
+                startLabel = "7 days ago",
+                middleLabel = "storm at Kp 5 and above",
+                endLabel = "now",
+                height = 70.dp,
+                minimumTop = 6.0,
+            )
+        }
+        weather.forecastPeakKp?.let {
+            Text(
+                "Next 3 days: up to Kp ${Format.signed(it).removePrefix("+")} (${weather.forecastLevel.lowercase()}) around ${weather.forecastPeakWhen.orEmpty()}.",
+                color = Palette.Text,
+                fontSize = 14.sp,
+                modifier = Modifier.padding(top = 10.dp),
+            )
+        }
+        Text("🌌 ${weather.aurora}", color = Palette.Text, fontSize = 14.sp, modifier = Modifier.padding(top = 6.dp))
+        weather.flare?.let {
+            Text(
+                "☀️ Latest solar flare: class ${it.`class`} (${it.note}), ${it.`when`}.",
+                color = Palette.Muted,
+                fontSize = 13.sp,
+                modifier = Modifier.padding(top = 6.dp),
+            )
+        }
+        weather.sunspots?.let { spots ->
+            Spacer(Modifier.height(14.dp))
+            Text("Sunspots: ${spots.latest} last month", color = Palette.Text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.height(6.dp))
+            BarChart(
+                values = spots.history.map { it.toDouble() },
+                color = Palette.Warm,
+                startLabel = spots.startMonth.take(4),
+                middleLabel = spots.peak?.let { "peak ${it.value} in ${it.month}" } ?: "",
+                endLabel = spots.month.take(4),
+                height = 70.dp,
+                minimumTop = 50.0,
+            )
+            Caption("The Sun runs on an 11-year cycle. More sunspots mean more flares and more chance of aurora.")
+        }
+    }
+}
+
+@Composable
+private fun AsteroidsCard(asteroids: Asteroids) {
+    val coming = asteroids.list.filterNot { Format.isPast(it.iso) }
+    if (coming.isEmpty()) return
+    Card(title = "Asteroids passing Earth") {
+        asteroids.closest?.let {
+            Text(
+                "☄️ Closest this month: ${it.name}",
+                color = Palette.Text,
+                fontSize = 17.sp,
+                fontWeight = FontWeight.Bold,
+            )
+            Text(
+                "${it.lunarDistances} × the Moon's distance (${String.format(java.util.Locale.US, "%,d", it.km)} km), " +
+                    "${it.minM}–${it.maxM} m across, ${it.speedKmS} km/s. ${it.`when`}.",
+                color = Palette.Muted,
+                fontSize = 13.sp,
+                modifier = Modifier.padding(bottom = 8.dp),
+            )
+        }
+        coming.forEach { rock ->
+            Divider()
+            Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(rock.name, color = Palette.Text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                    Text("${rock.`when`} · ${rock.minM}–${rock.maxM} m", color = Palette.Muted, fontSize = 12.sp)
+                }
+                Text("${rock.lunarDistances} LD", color = Palette.Text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+            }
+        }
+        Caption("${asteroids.count} known asteroids pass within 8 Moon-distances in the next 30 days. LD is the distance to the Moon; none are a threat. Sizes are estimates from brightness.")
+    }
+}
+
+@Composable
+private fun FireballsCard(space: Space) {
+    if (space.fireballs.isEmpty()) return
+    Card(title = "Recent fireballs") {
+        space.fireballs.forEachIndexed { index, fireball ->
+            if (index > 0) Divider()
+            Row(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+                Column(Modifier.weight(1f)) {
+                    Text(fireball.`when`, color = Palette.Text, fontSize = 14.sp)
+                    Text(fireball.where, color = Palette.Muted, fontSize = 12.sp)
+                }
+                Text(
+                    fireball.energyKt?.let { "$it kt" } ?: "–",
+                    color = Palette.Warm,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.SemiBold,
+                )
+            }
+        }
+        Caption("Large meteors that exploded in the atmosphere, detected by US government sensors. Energy is in kilotons of TNT; these reports arrive weeks late.")
+    }
+}
+
+@Composable
+private fun ShowersCard(space: Space) {
+    if (space.showers.isEmpty()) return
+    Card(title = "Meteor showers coming up") {
+        space.showers.forEachIndexed { index, shower ->
+            if (index > 0) Divider()
+            Column(Modifier.fillMaxWidth().padding(vertical = 9.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("🌠 ${shower.name}", color = Palette.Text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                    Text(if (shower.inDays == 0) "tonight" else "in ${shower.inDays} days", color = Palette.Accent, fontSize = 13.sp)
+                }
+                Text(
+                    "Peaks ${shower.peak} · up to ${shower.ratePerHour} an hour in ideal conditions · Moon ${shower.moonLit}% lit",
+                    color = Palette.Muted,
+                    fontSize = 12.sp,
+                )
+                Text("${shower.note} ${shower.moonNote}", color = Palette.Text, fontSize = 13.sp)
+            }
+        }
+    }
+}
+
+@Composable
+private fun EclipsesCard(space: Space) {
+    if (space.eclipses.isEmpty()) return
+    Card(title = "Next eclipses") {
+        space.eclipses.forEachIndexed { index, eclipse ->
+            if (index > 0) Divider()
+            Column(Modifier.fillMaxWidth().padding(vertical = 9.dp)) {
+                Text(eclipse.type, color = Palette.Text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                Text("${eclipse.`when`} · in ${eclipse.inDays} days", color = Palette.Accent, fontSize = 13.sp)
+                Text(eclipse.note, color = Palette.Muted, fontSize = 13.sp)
+            }
+        }
+    }
+}

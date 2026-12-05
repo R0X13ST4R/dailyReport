@@ -9,5 +9,9 @@
   },
   "scripts": {
     "build": "node build-report.mjs"
+  },
+  "dependencies": {
+    "astronomy-engine": "^2.1.19",
+    "satellite.js": "^7.2.0"
   }
 }

@@ -24,6 +24,10 @@ jobs:
         with:
           node-version: 22
 
+      - name: Install libraries
+        working-directory: pipeline
+        run: npm ci
+
       - name: Build report
         run: node pipeline/build-report.mjs
 

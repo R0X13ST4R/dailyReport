@@ -39,8 +39,9 @@ import kotlinx.coroutines.launch
 internal const val TAB_TODAY = 0
 internal const val TAB_WEATHER = 1
 internal const val TAB_NEWS = 2
-internal const val TAB_WATER = 3
-private val TABS = listOf("Today", "Weather", "News", "Water")
+internal const val TAB_SPACE = 3
+internal const val TAB_WATER = 4
+private val TABS = listOf("Today", "Weather", "News", "Space", "Water")
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
@@ -62,7 +63,7 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
                     onClick = { goTo(index) },
                     selectedContentColor = Palette.Accent,
                     unselectedContentColor = Palette.Muted,
-                    text = { Text(title, fontSize = 14.sp, softWrap = false, fontWeight = FontWeight.SemiBold, maxLines = 1) },
+                    text = { Text(title, fontSize = 13.sp, softWrap = false, fontWeight = FontWeight.SemiBold, maxLines = 1) },
                 )
             }
         }
@@ -86,6 +87,7 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
                         when (page) {
                             TAB_TODAY -> TodayTab(report, goTo)
                             TAB_WEATHER -> WeatherTab(report)
+                            TAB_SPACE -> SpaceTab(report)
                             else -> NewsTab(report)
                         }
                     }

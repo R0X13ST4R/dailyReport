@@ -15,4 +15,6 @@
     <string name="widget_news_description">Top headlines with their photos.</string>
     <string name="widget_moon_name">Moon phase</string>
     <string name="widget_moon_description">Tonight\'s moon, drawn at its exact phase.</string>
+    <string name="widget_space_name">Space tonight</string>
+    <string name="widget_space_description">Next space station pass, next rocket launch, planets and solar storm level.</string>
 </resources>

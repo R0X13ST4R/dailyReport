@@ -48,6 +48,7 @@ suspend fun updateAllWidgets(context: Context) {
         NewsWidget().updateAll(context)
         MoonWidget().updateAll(context)
         WaterWidget().updateAll(context)
+        SpaceWidget().updateAll(context)
     } catch (e: Exception) {
         // A widget failing to redraw must never crash a refresh.
     }
