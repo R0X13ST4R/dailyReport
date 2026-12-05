@@ -20,7 +20,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Tab
-import androidx.compose.material3.TabRow
+import androidx.compose.material3.ScrollableTabRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
@@ -40,7 +40,8 @@ internal const val TAB_TODAY = 0
 internal const val TAB_WEATHER = 1
 internal const val TAB_ENSO = 2
 internal const val TAB_NEWS = 3
-private val TABS = listOf("Today", "Weather", "El Nino", "News")
+internal const val TAB_WATER = 4
+private val TABS = listOf("Today", "Weather", "El Nino", "News", "Water")
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
@@ -51,8 +52,9 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
 
     Column(Modifier.fillMaxSize().background(Palette.Background).safeDrawingPadding()) {
         Header(report, error)
-        TabRow(
+        ScrollableTabRow(
             selectedTabIndex = pager.currentPage,
+            edgePadding = 8.dp,
             containerColor = Palette.Background,
             contentColor = Palette.Accent,
         ) {
@@ -62,7 +64,7 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
                     onClick = { goTo(index) },
                     selectedContentColor = Palette.Accent,
                     unselectedContentColor = Palette.Muted,
-                    text = { Text(title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1) },
+                    text = { Text(title, fontSize = 13.sp, softWrap = false, fontWeight = FontWeight.SemiBold, maxLines = 1) },
                 )
             }
         }
@@ -72,7 +74,10 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
                     Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    if (report == null) {
+                    if (page == TAB_WATER) {
+                        // The water log lives on the phone, so it works without a report.
+                        WaterTab()
+                    } else if (report == null) {
                         Card {
                             Text(
                                 if (refreshing) "Downloading the first report…" else "No report yet. Pull down to refresh.",

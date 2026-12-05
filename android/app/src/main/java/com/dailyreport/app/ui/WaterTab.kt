@@ -1,0 +1,208 @@
+package com.dailyreport.app.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import com.dailyreport.app.art.Art
+import com.dailyreport.app.data.Format
+import com.dailyreport.app.data.WaterStore
+import com.dailyreport.app.widget.updateWaterWidgets
+import kotlinx.coroutines.launch
+import java.time.format.TextStyle
+import java.util.Locale
+
+/** Everything the water screens show, read fresh from storage. */
+internal class WaterState(
+    val today: Int,
+    val goal: Int,
+    val week: List<WaterStore.Day>,
+    val month: List<WaterStore.Day>,
+    val streak: Int,
+)
+
+/** Reads the water log, and re-reads it after every change and whenever the app comes back. */
+@Composable
+internal fun rememberWater(): Pair<WaterState, (() -> Unit) -> Unit> {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var version by remember { mutableIntStateOf(0) }
+    // Widget taps change the log while the app is in the background.
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { version++ }
+    val state = remember(version) {
+        WaterState(
+            today = WaterStore.today(context),
+            goal = WaterStore.goal(context),
+            week = WaterStore.history(context, 7),
+            month = WaterStore.history(context, 30),
+            streak = WaterStore.streak(context),
+        )
+    }
+    val change: (() -> Unit) -> Unit = { action ->
+        action()
+        version++
+        scope.launch { updateWaterWidgets(context) }
+    }
+    return state to change
+}
+
+@Composable
+internal fun WaterTab() {
+    val context = LocalContext.current
+    val (water, change) = rememberWater()
+    val fraction = water.today.toFloat() / water.goal
+    val glass = remember(water.today, water.goal) { Art.glass(fraction, 420, 600) }
+    val left = (water.goal - water.today).coerceAtLeast(0)
+    val serves = (left + WaterStore.SERVE_ML - 1) / WaterStore.SERVE_ML
+
+    Card(title = "Water today", tint = if (fraction >= 1f) Palette.Calm else null) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Picture(glass, "Glass filled to ${(fraction * 100).toInt()} percent", Modifier.size(width = 120.dp, height = 170.dp))
+            Spacer(Modifier.width(16.dp))
+            Column {
+                Text(Format.litres(water.today), color = Palette.Text, fontSize = 44.sp, fontWeight = FontWeight.Light)
+                Text("of ${Format.litres(water.goal)} · ${(fraction * 100).toInt()}%", color = Palette.Muted, fontSize = 15.sp)
+                Text(
+                    if (left == 0) "Goal reached 🎉" else "$serves more bottle${if (serves == 1) "" else "s"} to go",
+                    color = if (left == 0) Palette.Calm else Palette.Accent,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.padding(top = 4.dp),
+                )
+            }
+        }
+        Spacer(Modifier.height(14.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Button("+ ${WaterStore.SERVE_ML} ml", Palette.Accent, Palette.Background, Modifier.weight(2f)) {
+                change { WaterStore.add(context, WaterStore.SERVE_ML) }
+            }
+            Button("Undo", Palette.CardRaised, Palette.Text, Modifier.weight(1f)) {
+                change { WaterStore.add(context, -WaterStore.SERVE_ML) }
+            }
+        }
+        Caption("Tapping the water widget on your home screen also adds ${WaterStore.SERVE_ML} ml.")
+    }
+
+    Card(title = "Last 7 days") {
+        val bars = remember(water.week, water.goal) { Art.waterBars(water.week.map { it.ml }, water.goal, 900, 300) }
+        Picture(bars, "Water each day this week", Modifier.fillMaxWidth().height(120.dp))
+        Row(Modifier.fillMaxWidth().padding(top = 4.dp)) {
+            water.week.forEach { day ->
+                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(day.date.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.ENGLISH), color = Palette.Muted, fontSize = 11.sp)
+                    Text(
+                        if (day.ml == 0) "–" else String.format(Locale.US, "%.1f", day.ml / 1000.0),
+                        color = if (day.ml >= water.goal) Palette.Calm else Palette.Text,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                }
+            }
+        }
+        Caption("Litres per day. Green bars reached the goal; the dashed line is the goal.")
+    }
+
+    Card(title = "Last 30 days") {
+        val logged = water.month.filter { it.ml > 0 }
+        val average = if (logged.isEmpty()) 0 else logged.sumOf { it.ml } / logged.size
+        val hit = water.month.count { it.ml >= water.goal }
+        StatRow(
+            "Streak" to "${water.streak} day${if (water.streak == 1) "" else "s"}",
+            "Goal reached" to "$hit of 30 days",
+            "Daily average" to Format.litres(average),
+        )
+        Spacer(Modifier.height(12.dp))
+        val bars = remember(water.month, water.goal) { Art.waterBars(water.month.map { it.ml }, water.goal, 900, 240) }
+        Picture(bars, "Water each day this month", Modifier.fillMaxWidth().height(90.dp))
+        Caption("The average counts only days with something logged.")
+    }
+
+    Card(title = "Daily goal") {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Button("−", Palette.CardRaised, Palette.Text, Modifier.width(56.dp)) {
+                change { WaterStore.setGoal(context, water.goal - WaterStore.SERVE_ML) }
+            }
+            Text(
+                "${Format.litres(water.goal)}  (${water.goal / WaterStore.SERVE_ML} bottles)",
+                color = Palette.Text,
+                fontSize = 17.sp,
+                fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.weight(1f),
+            )
+            Button("+", Palette.CardRaised, Palette.Text, Modifier.width(56.dp)) {
+                change { WaterStore.setGoal(context, water.goal + WaterStore.SERVE_ML) }
+            }
+        }
+        Caption("Stored on this phone only. In hot, humid weather you need more than on a cool day.")
+    }
+}
+
+@Composable
+private fun Button(label: String, background: Color, textColor: Color, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    Text(
+        label,
+        color = textColor,
+        fontSize = 16.sp,
+        fontWeight = FontWeight.Bold,
+        textAlign = TextAlign.Center,
+        modifier = modifier
+            .clip(RoundedCornerShape(16.dp))
+            .background(background)
+            .clickable(onClick = onClick)
+            .padding(vertical = 14.dp),
+    )
+}
+
+/** The compact water card on the Today tab; tapping it opens the Water tab. */
+@Composable
+internal fun WaterSummaryCard(onClick: () -> Unit) {
+    val (water, _) = rememberWater()
+    val fraction = water.today.toFloat() / water.goal
+    val glass = remember(water.today, water.goal) { Art.glass(fraction, 160, 220) }
+    Card(title = "Water today", onClick = onClick) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Picture(glass, "Water glass", Modifier.size(width = 44.dp, height = 60.dp))
+            Spacer(Modifier.width(14.dp))
+            Column {
+                Text(
+                    "${Format.litres(water.today)} of ${Format.litres(water.goal)}",
+                    color = Palette.Text,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                Text(
+                    if (fraction >= 1f) "Goal reached 🎉" else "${(fraction * 100).toInt()}% · streak ${water.streak} days",
+                    color = Palette.Muted,
+                    fontSize = 13.sp,
+                )
+            }
+        }
+    }
+}

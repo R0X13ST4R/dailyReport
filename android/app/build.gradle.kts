@@ -16,9 +16,21 @@ android {
         applicationId = "com.dailyreport.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 3
+        versionName = "1.2"
         buildConfigField("String", "REPORT_URL", "\"$reportUrl\"")
+    }
+
+    // A fixed key kept in the repository, so every build (cloud or local) is signed the same
+    // way and a new APK installs over the old one without losing the app's saved data.
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("debug-signing.p12")
+            storeType = "PKCS12"
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
     }
 
     buildTypes {

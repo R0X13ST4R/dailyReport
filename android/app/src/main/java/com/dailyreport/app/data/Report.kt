@@ -41,6 +41,8 @@ data class HourForecast(
     val rainChance: Double? = null,
     val rainMm: Double? = null,
     val windKmh: Double? = null,
+    val isDay: Boolean = true,
+    val uv: Double? = null,
     val text: String = "",
     val icon: String = "cloud",
 )
@@ -75,6 +77,8 @@ data class CurrentWeather(
     val icon: String = "cloud",
     val windKmh: Double? = null,
     val windDir: String = "",
+    val windDeg: Double? = null,
+    val isDay: Boolean = true,
     val precipMm: Double? = null,
     val gustKmh: Double? = null,
     val pressureHpa: Double? = null,
@@ -201,4 +205,9 @@ data class Moon(
     val ageDays: Double = 0.0,
     val daysToFull: Int = 0,
     val daysToNew: Int = 0,
+    val waxing: Boolean = true,
+    val upcoming: List<MoonPhase> = emptyList(),
 )
+
+@Serializable
+data class MoonPhase(val name: String = "", val date: String = "", val inDays: Int = 0)

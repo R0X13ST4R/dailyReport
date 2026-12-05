@@ -1,43 +1,38 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-05T08:33:52.991Z",
+ "generatedAt": "2026-12-05T09:21:04.688Z",
  "weather": {
-  "fetchedAt": "2026-12-05T08:33:52.991Z",
+  "fetchedAt": "2026-12-05T09:21:04.688Z",
   "stale": false,
   "error": null,
   "data": {
    "location": "Bowen, QLD",
    "current": {
-    "time": "2026-12-05T18:30",
-    "temp": 27.6,
-    "feelsLike": 29.6,
-    "humidity": 74,
+    "time": "2026-12-05T19:15",
+    "temp": 27.1,
+    "feelsLike": 29.3,
+    "humidity": 77,
     "text": "Clear",
     "icon": "clear",
-    "windKmh": 21.9,
+    "windKmh": 20.9,
     "windDir": "ESE",
+    "windDeg": 110,
+    "isDay": false,
     "precipMm": 0,
-    "gustKmh": 46.8,
-    "pressureHpa": 1014.9,
-    "dewPoint": 22.5,
-    "cloudCover": 17
+    "gustKmh": 43.6,
+    "pressureHpa": 1015.2,
+    "dewPoint": 22.7,
+    "cloudCover": 13
    },
    "hourly": [
-    {
-     "time": "18:00",
-     "temp": 28,
-     "rainChance": 5,
-     "rainMm": 0,
-     "windKmh": 22.8,
-     "text": "Mostly clear",
-     "icon": "clear"
-    },
     {
      "time": "19:00",
      "temp": 27.3,
      "rainChance": 0,
      "rainMm": 0,
      "windKmh": 21.1,
+     "isDay": false,
+     "uv": 0.1,
      "text": "Clear",
      "icon": "clear"
     },
@@ -47,6 +42,8 @@
      "rainChance": 0,
      "rainMm": 0,
      "windKmh": 20.2,
+     "isDay": false,
+     "uv": 0,
      "text": "Clear",
      "icon": "clear"
     },
@@ -56,6 +53,8 @@
      "rainChance": 0,
      "rainMm": 0,
      "windKmh": 19.8,
+     "isDay": false,
+     "uv": 0,
      "text": "Clear",
      "icon": "clear"
     },
@@ -65,6 +64,8 @@
      "rainChance": 0,
      "rainMm": 0,
      "windKmh": 19.3,
+     "isDay": false,
+     "uv": 0,
      "text": "Clear",
      "icon": "clear"
     },
@@ -74,6 +75,8 @@
      "rainChance": 0,
      "rainMm": 0,
      "windKmh": 19.2,
+     "isDay": false,
+     "uv": 0,
      "text": "Mostly clear",
      "icon": "clear"
     },
@@ -83,6 +86,8 @@
      "rainChance": 0,
      "rainMm": 0,
      "windKmh": 18.7,
+     "isDay": false,
+     "uv": 0,
      "text": "Mostly clear",
      "icon": "clear"
     },
@@ -92,6 +97,8 @@
      "rainChance": 0,
      "rainMm": 0,
      "windKmh": 17.6,
+     "isDay": false,
+     "uv": 0,
      "text": "Clear",
      "icon": "clear"
     },
@@ -101,6 +108,8 @@
      "rainChance": 2,
      "rainMm": 0,
      "windKmh": 15.6,
+     "isDay": false,
+     "uv": 0,
      "text": "Clear",
      "icon": "clear"
     },
@@ -110,6 +119,8 @@
      "rainChance": 6,
      "rainMm": 0,
      "windKmh": 14.5,
+     "isDay": false,
+     "uv": 0,
      "text": "Clear",
      "icon": "clear"
     },
@@ -119,6 +130,8 @@
      "rainChance": 8,
      "rainMm": 0,
      "windKmh": 14,
+     "isDay": false,
+     "uv": 0,
      "text": "Mostly clear",
      "icon": "clear"
     },
@@ -128,6 +141,8 @@
      "rainChance": 7,
      "rainMm": 0,
      "windKmh": 14.2,
+     "isDay": false,
+     "uv": 0,
      "text": "Mostly clear",
      "icon": "clear"
     },
@@ -137,6 +152,8 @@
      "rainChance": 5,
      "rainMm": 0,
      "windKmh": 15.2,
+     "isDay": true,
+     "uv": 0.1,
      "text": "Mostly clear",
      "icon": "clear"
     },
@@ -146,6 +163,8 @@
      "rainChance": 8,
      "rainMm": 0,
      "windKmh": 14.9,
+     "isDay": true,
+     "uv": 1.15,
      "text": "Mostly clear",
      "icon": "clear"
     },
@@ -155,6 +174,8 @@
      "rainChance": 21,
      "rainMm": 0.2,
      "windKmh": 17.9,
+     "isDay": true,
+     "uv": 3.05,
      "text": "Light drizzle",
      "icon": "drizzle"
     },
@@ -164,6 +185,8 @@
      "rainChance": 38,
      "rainMm": 0.4,
      "windKmh": 20.8,
+     "isDay": true,
+     "uv": 5.25,
      "text": "Light drizzle",
      "icon": "drizzle"
     },
@@ -173,6 +196,8 @@
      "rainChance": 51,
      "rainMm": 0.3,
      "windKmh": 21.7,
+     "isDay": true,
+     "uv": 7.3,
      "text": "Light drizzle",
      "icon": "drizzle"
     },
@@ -182,6 +207,8 @@
      "rainChance": 56,
      "rainMm": 0.3,
      "windKmh": 22.4,
+     "isDay": true,
+     "uv": 8.85,
      "text": "Light drizzle",
      "icon": "drizzle"
     },
@@ -191,6 +218,8 @@
      "rainChance": 56,
      "rainMm": 0.3,
      "windKmh": 23.1,
+     "isDay": true,
+     "uv": 9.65,
      "text": "Light drizzle",
      "icon": "drizzle"
     },
@@ -200,6 +229,8 @@
      "rainChance": 53,
      "rainMm": 0.2,
      "windKmh": 25.1,
+     "isDay": true,
+     "uv": 9.6,
      "text": "Light drizzle",
      "icon": "drizzle"
     },
@@ -209,6 +240,8 @@
      "rainChance": 45,
      "rainMm": 0.3,
      "windKmh": 27.6,
+     "isDay": true,
+     "uv": 8.75,
      "text": "Light drizzle",
      "icon": "drizzle"
     },
@@ -218,6 +251,8 @@
      "rainChance": 34,
      "rainMm": 0,
      "windKmh": 26.7,
+     "isDay": true,
+     "uv": 7.2,
      "text": "Clear",
      "icon": "clear"
     },
@@ -227,6 +262,8 @@
      "rainChance": 24,
      "rainMm": 0,
      "windKmh": 25.2,
+     "isDay": true,
+     "uv": 5.15,
      "text": "Mostly clear",
      "icon": "clear"
     },
@@ -236,7 +273,20 @@
      "rainChance": 16,
      "rainMm": 0,
      "windKmh": 24.6,
+     "isDay": true,
+     "uv": 2.9,
      "text": "Clear",
+     "icon": "clear"
+    },
+    {
+     "time": "18:00",
+     "temp": 28,
+     "rainChance": 10,
+     "rainMm": 0,
+     "windKmh": 23.9,
+     "isDay": true,
+     "uv": 1.05,
+     "text": "Mostly clear",
      "icon": "clear"
     }
    ],
@@ -487,7 +537,7 @@
   }
  },
  "enso": {
-  "fetchedAt": "2026-12-05T08:33:52.991Z",
+  "fetchedAt": "2026-12-05T09:21:04.688Z",
   "stale": false,
   "error": null,
   "data": {
@@ -2815,43 +2865,15 @@
   }
  },
  "warnings": {
-  "fetchedAt": "2026-12-05T08:33:52.991Z",
+  "fetchedAt": "2026-12-05T09:21:04.688Z",
   "stale": false,
   "error": null,
   "data": {
    "page": "http://www.bom.gov.au/qld/warnings/",
    "total": 10,
-   "relevantCount": 3,
+   "relevantCount": 0,
    "cycloneCount": 0,
-   "relevant": [
-    {
-     "title": "Heatwave Warning (QLD)",
-     "link": "http://www.bom.gov.au/qld/warnings/heatwave.shtml",
-     "issued": "2026-12-05T04:10:19.000Z",
-     "local": false,
-     "statewide": true,
-     "cyclone": false,
-     "cancelled": false
-    },
-    {
-     "title": "Severe Thunderstorm Warning for parts of Wide Bay and Burnett, Darling Downs and Granite Belt and Southeast Coast Forecast Districts.",
-     "link": "http://www.bom.gov.au/products/IDQ21033.shtml",
-     "issued": "2026-12-05T07:59:51.000Z",
-     "local": false,
-     "statewide": true,
-     "cyclone": false,
-     "cancelled": false
-    },
-    {
-     "title": "Severe Thunderstorm Warning - Southeast Queensland for parts of Toowoomba and Lockyer Valley Council Areas.",
-     "link": "http://www.bom.gov.au/products/IDQ21035.shtml",
-     "issued": "2026-12-05T08:04:15.000Z",
-     "local": false,
-     "statewide": true,
-     "cyclone": false,
-     "cancelled": false
-    }
-   ],
+   "relevant": [],
    "other": [
     {
      "title": "Final Flood Warning for the Lower Condamine River",
@@ -2915,12 +2937,39 @@
      "statewide": false,
      "cyclone": false,
      "cancelled": true
+    },
+    {
+     "title": "Heatwave Warning (QLD)",
+     "link": "http://www.bom.gov.au/qld/warnings/heatwave.shtml",
+     "issued": "2026-12-05T04:10:19.000Z",
+     "local": false,
+     "statewide": false,
+     "cyclone": false,
+     "cancelled": false
+    },
+    {
+     "title": "Severe Thunderstorm Warning for parts of Wide Bay and Burnett, Darling Downs and Granite Belt and Southeast Coast Forecast Districts.",
+     "link": "http://www.bom.gov.au/products/IDQ21033.shtml",
+     "issued": "2026-12-05T07:59:51.000Z",
+     "local": false,
+     "statewide": false,
+     "cyclone": false,
+     "cancelled": false
+    },
+    {
+     "title": "Cancellation of Severe Thunderstorm Warning - Southeast Queensland for Toowoomba and Lockyer Valley Council Areas.",
+     "link": "http://www.bom.gov.au/products/IDQ21035.shtml",
+     "issued": "2026-12-05T09:01:42.000Z",
+     "local": false,
+     "statewide": false,
+     "cyclone": false,
+     "cancelled": true
     }
    ]
   }
  },
  "news": {
-  "fetchedAt": "2026-12-05T08:33:52.991Z",
+  "fetchedAt": "2026-12-05T09:21:04.688Z",
   "stale": false,
   "error": null,
   "data": {
@@ -3006,6 +3055,34 @@
      "title": "World",
      "items": [
       {
+       "title": "'There's no way to prepare': The Americans who have witnessed firing squad executions",
+       "link": "https://www.bbc.co.uk/news/articles/crp3eze24w1po?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-05T08:54:40.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/4297/live/e9293c20-f011-11f1-b798-c3540079c0bd.png",
+       "source": "BBC News"
+      },
+      {
+       "title": "Olise fires Bayern back to Bundesliga summit with 1-0 win against Paderborn",
+       "link": "https://www.aljazeera.com/sports/2026/12/5/olise-fires-bayern-back-to-bundesliga-summit-with-1-0-win-against-paderborn?traffic_source=rss",
+       "published": "2026-12-05T08:31:15.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Pilot rescued after US fighter jet downed in Strait of Hormuz",
+       "link": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-05T08:40:39.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/a48e/live/d8a47b20-f03f-11f1-a03b-e1b9e12fea38.jpg",
+       "source": "BBC News"
+      },
+      {
+       "title": "Baloch separatists take hostages from Reko Diq copper mine in Pakistan",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/5/5-12-sv-baloch-separatists-take-miners-hostage-pakistan-riqo-diq?traffic_source=rss",
+       "published": "2026-12-05T08:27:25.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
        "title": "Keep AI under human control or risk extinction, Anthropic investor warns",
        "link": "https://www.bbc.co.uk/news/articles/c6wy48yv4xw7o?at_medium=RSS&at_campaign=rss",
        "published": "2026-12-05T06:57:02.000Z",
@@ -3044,34 +3121,6 @@
        "title": "Massive fire engulfs St. Louis warehouse in US",
        "link": "https://www.aljazeera.com/video/newsfeed/2026/12/5/massive-fire-engulfs-st-louis-warehouse-in-us?traffic_source=rss",
        "published": "2026-12-05T07:31:48.000Z",
-       "image": null,
-       "source": "Al Jazeera"
-      },
-      {
-       "title": "US Ambassador to UN Mike Waltz named as new White House press secretary",
-       "link": "https://www.bbc.co.uk/news/articles/c6894k714nelo?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-05T05:25:10.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/bf78/live/23adfa40-f06a-11f1-99a1-253766e7ad8b.jpg",
-       "source": "BBC News"
-      },
-      {
-       "title": "Trump names UN envoy Mike Waltz as White House press secretary",
-       "link": "https://www.aljazeera.com/news/2026/12/5/trump-names-un-ambassador-mike-waltz-as-white-house-press-secretary?traffic_source=rss",
-       "published": "2026-12-05T06:59:57.000Z",
-       "image": null,
-       "source": "Al Jazeera"
-      },
-      {
-       "title": "Pilot rescued after US fighter jet downed in Strait of Hormuz",
-       "link": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-05T03:57:42.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/a48e/live/d8a47b20-f03f-11f1-a03b-e1b9e12fea38.jpg",
-       "source": "BBC News"
-      },
-      {
-       "title": "Wembanyama shines again as Spurs down Mavericks to reach NBA Cup semifinals",
-       "link": "https://www.aljazeera.com/sports/2026/12/5/wembanyama-san-antonio-spurs-lebron-philadelphia-76ers-nba-cup-quarterfinals?traffic_source=rss",
-       "published": "2026-12-05T06:59:50.000Z",
        "image": null,
        "source": "Al Jazeera"
       }
@@ -3158,16 +3207,39 @@
   }
  },
  "moon": {
-  "fetchedAt": "2026-12-05T08:33:52.991Z",
+  "fetchedAt": "2026-12-05T09:21:04.688Z",
   "stale": false,
   "error": null,
   "data": {
    "name": "Waning crescent",
-   "fraction": 0.862,
-   "illumination": 18,
-   "ageDays": 25.4,
+   "fraction": 0.863,
+   "illumination": 17,
+   "ageDays": 25.5,
    "daysToFull": 19,
-   "daysToNew": 4
+   "daysToNew": 4,
+   "waxing": false,
+   "upcoming": [
+    {
+     "name": "New moon",
+     "date": "2026-12-09",
+     "inDays": 4
+    },
+    {
+     "name": "First quarter",
+     "date": "2026-12-17",
+     "inDays": 11
+    },
+    {
+     "name": "Full moon",
+     "date": "2026-12-24",
+     "inDays": 19
+    },
+    {
+     "name": "Last quarter",
+     "date": "2027-01-01",
+     "inDays": 26
+    }
+   ]
   }
  }
 }

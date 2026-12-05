@@ -89,8 +89,8 @@ export async function getWeather() {
     longitude: String(LOCATION.longitude),
     timezone: LOCATION.timezone,
     current:
-      'temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation,pressure_msl,dew_point_2m,cloud_cover',
-    hourly: 'temperature_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m',
+      'is_day,temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation,pressure_msl,dew_point_2m,cloud_cover',
+    hourly: 'temperature_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m,is_day,uv_index',
     daily:
       'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,uv_index_max,sunrise,sunset,wind_speed_10m_max,wind_gusts_10m_max',
     past_days: String(PAST_DAYS),
@@ -126,6 +126,8 @@ export async function getWeather() {
     rainChance: h.precipitation_probability[i],
     rainMm: h.precipitation[i],
     windKmh: h.wind_speed_10m[i],
+    isDay: h.is_day?.[i] !== 0,
+    uv: h.uv_index?.[i] ?? null,
     ...describe(h.weather_code[i]),
   }));
 
@@ -154,6 +156,8 @@ export async function getWeather() {
       ...describe(c.weather_code),
       windKmh: c.wind_speed_10m,
       windDir: compass(c.wind_direction_10m),
+      windDeg: c.wind_direction_10m,
+      isDay: c.is_day !== 0,
       precipMm: c.precipitation,
       gustKmh: c.wind_gusts_10m,
       pressureHpa: c.pressure_msl,

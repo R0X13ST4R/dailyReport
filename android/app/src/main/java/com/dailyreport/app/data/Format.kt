@@ -58,6 +58,43 @@ object Format {
         return "$twelve ${if (h < 12) "am" else "pm"}"
     }
 
+    private fun minutes(time: String): Int? {
+        val parts = time.split(":")
+        val h = parts.getOrNull(0)?.toIntOrNull() ?: return null
+        val m = parts.getOrNull(1)?.toIntOrNull() ?: return null
+        return h * 60 + m
+    }
+
+    /** Minutes since midnight in Bowen right now. */
+    fun nowMinutes(): Int = java.time.LocalTime.now(BOWEN).let { it.hour * 60 + it.minute }
+
+    /** How far through daylight it is: below 0 before sunrise, above 1 after sunset. */
+    fun dayProgress(sunrise: String, sunset: String): Float {
+        val rise = minutes(sunrise) ?: return -1f
+        val set = minutes(sunset) ?: return -1f
+        if (set <= rise) return -1f
+        return (nowMinutes() - rise).toFloat() / (set - rise)
+    }
+
+    /** "05:19", "18:36" -> "13 h 17 min" */
+    fun dayLength(sunrise: String, sunset: String): String {
+        val rise = minutes(sunrise) ?: return "–"
+        val set = minutes(sunset) ?: return "–"
+        val length = set - rise
+        return "${length / 60} h ${length % 60} min"
+    }
+
+    /** "2026-12-09" -> "9 Dec" */
+    fun shortDate(date: String): String = try {
+        LocalDate.parse(date).format(DateTimeFormatter.ofPattern("d MMM", Locale.ENGLISH))
+    } catch (e: Exception) {
+        date
+    }
+
+    /** 1800 -> "1.8 L", 600 -> "600 ml" */
+    fun litres(ml: Int): String =
+        if (ml < 1000) "$ml ml" else String.format(Locale.US, "%.1f L", ml / 1000.0)
+
     fun whole(value: Double?, unit: String): String = value?.let { "${it.roundToInt()} $unit" } ?: "–"
 
     fun isStale(iso: String?): Boolean = (hoursSince(iso) ?: Long.MAX_VALUE) > STALE_AFTER_HOURS

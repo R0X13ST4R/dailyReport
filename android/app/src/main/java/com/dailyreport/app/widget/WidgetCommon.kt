@@ -6,12 +6,16 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceModifier
+import androidx.glance.action.Action
 import androidx.glance.action.actionStartActivity
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.cornerRadius
@@ -41,6 +45,11 @@ suspend fun updateAllWidgets(context: Context) {
         EnsoWidget().updateAll(context)
         WarningsWidget().updateAll(context)
         SummaryWidget().updateAll(context)
+        NewsWidget().updateAll(context)
+        MoonWidget().updateAll(context)
+        SunWidget().updateAll(context)
+        BeachWidget().updateAll(context)
+        WaterWidget().updateAll(context)
     } catch (e: Exception) {
         // A widget failing to redraw must never crash a refresh.
     }
@@ -49,16 +58,30 @@ suspend fun updateAllWidgets(context: Context) {
 suspend fun loadReport(context: Context): Report? =
     withContext(Dispatchers.IO) { ReportRepository.cached(context) }
 
+/**
+ * The saved report for a widget's content. A widget that is still on screen is only recomposed
+ * on update, not rebuilt, so this reloads the report whenever a new one has been downloaded.
+ */
+@Composable
+fun rememberReport(context: Context, initial: Report?): Report? {
+    val version by ReportRepository.version.collectAsState()
+    return produceState(initial, version) { value = loadReport(context) }.value
+}
+
 /** Dark rounded panel shared by every widget; tapping it opens the app. */
 @Composable
-fun WidgetFrame(compact: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
+fun WidgetFrame(
+    compact: Boolean = false,
+    onClick: Action = actionStartActivity<MainActivity>(),
+    content: @Composable ColumnScope.() -> Unit,
+) {
     Column(
         modifier = GlanceModifier
             .fillMaxSize()
             .background(ColorProvider(Palette.Card))
             .cornerRadius(22.dp)
             .padding(if (compact) 8.dp else 12.dp)
-            .clickable(actionStartActivity<MainActivity>()),
+            .clickable(onClick),
         verticalAlignment = if (compact) Alignment.CenterVertically else Alignment.Top,
         horizontalAlignment = if (compact) Alignment.CenterHorizontally else Alignment.Start,
         content = content,

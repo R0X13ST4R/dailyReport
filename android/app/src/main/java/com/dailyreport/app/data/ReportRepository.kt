@@ -3,6 +3,7 @@ package com.dailyreport.app.data
 import android.content.Context
 import com.dailyreport.app.BuildConfig
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import java.io.File
@@ -14,6 +15,9 @@ import java.net.URL
 object ReportRepository {
 
     private const val CACHE_FILE = "report.json"
+    /** Goes up each time a new report is saved, so open widgets know to reload. */
+    val version = MutableStateFlow(0)
+
     private val json = Json { ignoreUnknownKeys = true; coerceInputValues = true }
 
     private fun cacheFile(context: Context) = File(context.filesDir, CACHE_FILE)
@@ -40,6 +44,7 @@ object ReportRepository {
                 cacheFile(context).writeText(text)
                 temp.delete()
             }
+            version.value++
             report
         }
     }

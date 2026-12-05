@@ -52,8 +52,9 @@ class WeatherWidget : GlanceAppWidget() {
     override val sizeMode: SizeMode = SizeMode.Exact
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val report = loadReport(context)
+        val first = loadReport(context)
         provideContent {
+            val report = rememberReport(context, first)
             val size = LocalSize.current
             WidgetFrame(compact = size.tiny || size.short) { WeatherContent(report?.weather?.data, size) }
         }
@@ -171,8 +172,9 @@ class EnsoWidget : GlanceAppWidget() {
     override val sizeMode: SizeMode = SizeMode.Exact
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val report = loadReport(context)
+        val first = loadReport(context)
         provideContent {
+            val report = rememberReport(context, first)
             val size = LocalSize.current
             WidgetFrame(compact = size.tiny || size.short) { EnsoContent(report?.enso?.data, size) }
         }
@@ -248,8 +250,9 @@ class WarningsWidget : GlanceAppWidget() {
     override val sizeMode: SizeMode = SizeMode.Exact
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val report = loadReport(context)
+        val first = loadReport(context)
         provideContent {
+            val report = rememberReport(context, first)
             val size = LocalSize.current
             WidgetFrame(compact = size.tiny || size.short) { WarningsContent(report?.warnings?.data, size) }
         }
@@ -274,12 +277,9 @@ private fun ColumnScope.WarningsContent(warnings: Warnings?, size: DpSize) {
         WidgetText(if (count == 0) "Clear" else "$count", size = 13.sp, color = if (count == 0) Palette.Calm else Palette.Alert, bold = true)
         return
     }
-    if (!size.short) WidgetLabel("Warnings & cyclones")
+    if (!size.short) WidgetLabel("Bowen warnings")
     if (count == 0) {
-        WidgetText("✅ All clear for the Bowen area", size = 14.sp, color = Palette.Calm, bold = true, maxLines = 2)
-        if (size.tall) {
-            WidgetText("${warnings.total} warnings elsewhere in Queensland", size = 12.sp, color = Palette.Muted)
-        }
+        WidgetText("✅ All clear for Bowen", size = 14.sp, color = Palette.Calm, bold = true, maxLines = 2)
         return
     }
     // Show as many warnings as the height allows; the last line says how many are left over.
@@ -304,8 +304,9 @@ class SummaryWidget : GlanceAppWidget() {
     override val sizeMode: SizeMode = SizeMode.Exact
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val report = loadReport(context)
+        val first = loadReport(context)
         provideContent {
+            val report = rememberReport(context, first)
             val size = LocalSize.current
             WidgetFrame(compact = size.tiny || size.short) { SummaryContent(report, size) }
         }
@@ -372,7 +373,7 @@ private fun ColumnScope.SummaryContent(report: Report?, size: DpSize) {
     if (size.height >= (used + 30).dp) {
         Spacer(GlanceModifier.height(6.dp))
         if (alertCount == 0) {
-            WidgetText("✅ All clear for the Bowen area", size = 13.sp, color = Palette.Calm, bold = true)
+            WidgetText("✅ All clear for Bowen", size = 13.sp, color = Palette.Calm, bold = true)
         } else {
             val first = warnings?.relevant?.firstOrNull()
             WidgetText(

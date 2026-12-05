@@ -6,20 +6,14 @@ import { parseRssItems } from '../lib/rss.mjs';
 const FEED_URL = 'http://www.bom.gov.au/fwo/IDZ00056.warnings_qld.xml';
 export const WARNINGS_PAGE = 'http://www.bom.gov.au/qld/warnings/';
 
-// Places and BOM districts that cover Bowen. Coastal waters zones meet at Bowen, so both count.
-const LOCAL = [
-  /\bbowen\b/i,
-  /whitsunday/i,
-  /central coast/i,
-  /mackay coast/i,
-  /townsville coast/i,
-  /\bdon river\b/i,
-  /proserpine/i,
-  /burdekin/i,
-];
+// Only warnings whose title names Bowen or the BOM district and council area it sits in
+// (Central Coast and Whitsundays forecast district, Whitsunday council, the Don River).
+// The feed gives titles only, so a statewide product that does not name its areas cannot be
+// matched to Bowen and is left out.
+const LOCAL = [/\bbowen\b/i, /whitsunday/i, /central coast/i, /\bdon river\b/i];
 
-// Statewide products whose titles do not name a district but may still cover Bowen.
-const STATEWIDE = [/cyclone/i, /severe weather/i, /severe thunderstorm/i, /tsunami/i, /heatwave/i];
+// A cyclone anywhere off Queensland is always shown: its title rarely names every town at risk.
+const STATEWIDE = [/cyclone/i];
 
 export async function getWarnings() {
   const xml = await fetchText(FEED_URL);

@@ -14,9 +14,13 @@ import com.dailyreport.app.data.Report
 /** The at-a-glance page: one compact card per section, each opening its own tab when tapped. */
 @Composable
 internal fun TodayTab(report: Report, goTo: (Int) -> Unit) {
+    val weather = report.weather?.data
     report.warnings?.let { WarningsCard(it) }
-    NowCard(report.weather, detailed = false, onClick = { goTo(TAB_WEATHER) })
+    if (weather != null) {
+        SkyHero(weather, report.moon?.data?.fraction, onClick = { goTo(TAB_WEATHER) })
+    }
     EnsoStatusCard(report.enso, detailed = false, onClick = { goTo(TAB_ENSO) })
+    WaterSummaryCard(onClick = { goTo(TAB_WATER) })
 
     val top = report.news?.data?.groups.orEmpty().mapNotNull { it.items.firstOrNull() }
     if (top.isNotEmpty()) {
@@ -28,5 +32,5 @@ internal fun TodayTab(report: Report, goTo: (Int) -> Unit) {
             Text("More in the News tab", color = Palette.Accent, fontSize = 13.sp)
         }
     }
-    SunMoonCard(report.weather?.data, report.moon?.data)
+    MoonCard(report.moon?.data)
 }

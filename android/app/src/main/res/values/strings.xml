@@ -6,7 +6,17 @@
     <string name="widget_enso_name">El Nino status</string>
     <string name="widget_enso_description">El Nino, Neutral or La Nina, with the latest reading and trend.</string>
     <string name="widget_warnings_name">Warnings and cyclones</string>
-    <string name="widget_warnings_description">Active weather warnings and cyclones for the Bowen area.</string>
+    <string name="widget_warnings_description">Weather warnings and cyclones for Bowen.</string>
     <string name="widget_summary_name">Daily summary</string>
     <string name="widget_summary_description">Weather, El Nino, warnings and top headlines together.</string>
+    <string name="widget_water_name">Water tracker</string>
+    <string name="widget_water_description">Tap to log a 600 ml bottle and watch the glass fill.</string>
+    <string name="widget_news_name">News with pictures</string>
+    <string name="widget_news_description">Top headlines with their photos.</string>
+    <string name="widget_moon_name">Moon phase</string>
+    <string name="widget_moon_description">Tonight\'s moon, drawn at its exact phase.</string>
+    <string name="widget_sun_name">Sunrise and sunset</string>
+    <string name="widget_sun_description">The sun\'s path today with sunrise and sunset times.</string>
+    <string name="widget_beach_name">Beach check</string>
+    <string name="widget_beach_description">Water temperature, waves, UV and a verdict for the beach.</string>
 </resources>
