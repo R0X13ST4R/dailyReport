@@ -1,26 +1,26 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-05T09:21:04.688Z",
+ "generatedAt": "2026-12-05T09:57:53.052Z",
  "weather": {
-  "fetchedAt": "2026-12-05T09:21:04.688Z",
+  "fetchedAt": "2026-12-05T09:57:53.052Z",
   "stale": false,
   "error": null,
   "data": {
    "location": "Bowen, QLD",
    "current": {
-    "time": "2026-12-05T19:15",
-    "temp": 27.1,
+    "time": "2026-12-05T19:45",
+    "temp": 27,
     "feelsLike": 29.3,
     "humidity": 77,
     "text": "Clear",
     "icon": "clear",
-    "windKmh": 20.9,
+    "windKmh": 20.4,
     "windDir": "ESE",
-    "windDeg": 110,
+    "windDeg": 112,
     "isDay": false,
     "precipMm": 0,
-    "gustKmh": 43.6,
-    "pressureHpa": 1015.2,
+    "gustKmh": 40,
+    "pressureHpa": 1015.5,
     "dewPoint": 22.7,
     "cloudCover": 13
    },
@@ -531,13 +531,13 @@
    "sea": {
     "temp": 29.1,
     "waveHeightM": 0.58,
-    "wavePeriodS": 3.2,
-    "waveDir": "E"
+    "wavePeriodS": 3.25,
+    "waveDir": "ESE"
    }
   }
  },
  "enso": {
-  "fetchedAt": "2026-12-05T09:21:04.688Z",
+  "fetchedAt": "2026-12-05T09:57:53.052Z",
   "stale": false,
   "error": null,
   "data": {
@@ -2865,7 +2865,7 @@
   }
  },
  "warnings": {
-  "fetchedAt": "2026-12-05T09:21:04.688Z",
+  "fetchedAt": "2026-12-05T09:57:53.052Z",
   "stale": false,
   "error": null,
   "data": {
@@ -2948,13 +2948,13 @@
      "cancelled": false
     },
     {
-     "title": "Severe Thunderstorm Warning for parts of Wide Bay and Burnett, Darling Downs and Granite Belt and Southeast Coast Forecast Districts.",
+     "title": "Cancellation of Severe Thunderstorm Warning for Wide Bay and Burnett, Darling Downs and Granite Belt and Southeast Coast Forecast Districts.",
      "link": "http://www.bom.gov.au/products/IDQ21033.shtml",
-     "issued": "2026-12-05T07:59:51.000Z",
+     "issued": "2026-12-05T09:52:56.000Z",
      "local": false,
      "statewide": false,
      "cyclone": false,
-     "cancelled": false
+     "cancelled": true
     },
     {
      "title": "Cancellation of Severe Thunderstorm Warning - Southeast Queensland for Toowoomba and Lockyer Valley Council Areas.",
@@ -2969,7 +2969,7 @@
   }
  },
  "news": {
-  "fetchedAt": "2026-12-05T09:21:04.688Z",
+  "fetchedAt": "2026-12-05T09:57:53.052Z",
   "stale": false,
   "error": null,
   "data": {
@@ -2979,10 +2979,10 @@
      "title": "Australia",
      "items": [
       {
-       "title": "Why bitcoin and crypto are falling due to cybersecurity scare",
-       "link": "https://www.abc.net.au/news/2026-12-05/cybersecurity-risk-scares-bitcoin-cryptocurrencies-down/107465566",
-       "published": "2026-12-05T08:11:22.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/7a8574abdf2e6746ab655b3759e4a667?impolicy=wcms_crop_resize&cropH=1969&cropW=3500&xPos=0&yPos=155&width=862&height=485",
+       "title": "Minister says new koala park will protect thousands of key species",
+       "link": "https://www.abc.net.au/news/2026-12-05/koala-park-officially-opens/107456868",
+       "published": "2026-12-05T09:21:04.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/9c19ad7efc555fc346a1a055e900cd1e?impolicy=wcms_crop_resize&cropH=2813&cropW=5000&xPos=0&yPos=0&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -2993,10 +2993,10 @@
        "source": "BBC News"
       },
       {
-       "title": "Too soon to tell if giant cuttlefish have recovered from algal bloom",
-       "link": "https://www.abc.net.au/news/2026-12-05/too-soon-to-tell-if-giant-australian-cuttlefish-recovered/107461760",
-       "published": "2026-12-05T07:28:52.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/14258cebdc323652c1ba3c7fbcfa9376?impolicy=wcms_crop_resize&cropH=2250&cropW=4000&xPos=0&yPos=369&width=862&height=485",
+       "title": "Why bitcoin and crypto are falling due to cybersecurity scare",
+       "link": "https://www.abc.net.au/news/2026-12-05/cybersecurity-risk-scares-bitcoin-cryptocurrencies-down/107465566",
+       "published": "2026-12-05T08:11:22.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/7a8574abdf2e6746ab655b3759e4a667?impolicy=wcms_crop_resize&cropH=1969&cropW=3500&xPos=0&yPos=155&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3007,10 +3007,10 @@
        "source": "BBC News"
       },
       {
-       "title": "Smylie equals course record to roar into Australian Open contention",
-       "link": "https://www.abc.net.au/news/2026-12-05/australian-open-golf-third-round-elvis-smylie-rory-mcilroy/107465602",
-       "published": "2026-12-05T06:56:01.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/250f87daf830a050384fbb49c37f3d36?impolicy=wcms_crop_resize&cropH=2413&cropW=4290&xPos=0&yPos=236&width=862&height=485",
+       "title": "Too soon to tell if giant cuttlefish have recovered from algal bloom",
+       "link": "https://www.abc.net.au/news/2026-12-05/too-soon-to-tell-if-giant-australian-cuttlefish-recovered/107461760",
+       "published": "2026-12-05T07:28:52.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/14258cebdc323652c1ba3c7fbcfa9376?impolicy=wcms_crop_resize&cropH=2250&cropW=4000&xPos=0&yPos=369&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3021,10 +3021,10 @@
        "source": "BBC News"
       },
       {
-       "title": "Teen who went missing off Rottnest on jet ski found safe",
-       "link": "https://www.abc.net.au/news/2026-12-05/rottnest-search-launched-for-teen-missing-on-jet-ski/107465722",
-       "published": "2026-12-05T06:26:17.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/f000fe53f7d218753c6facaa70e2ea8b?impolicy=wcms_crop_resize&cropH=1046&cropW=1860&xPos=0&yPos=34&width=862&height=485",
+       "title": "Smylie equals course record to roar into Australian Open contention",
+       "link": "https://www.abc.net.au/news/2026-12-05/australian-open-golf-third-round-elvis-smylie-rory-mcilroy/107465602",
+       "published": "2026-12-05T06:56:01.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/250f87daf830a050384fbb49c37f3d36?impolicy=wcms_crop_resize&cropH=2413&cropW=4290&xPos=0&yPos=236&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3035,10 +3035,10 @@
        "source": "BBC News"
       },
       {
-       "title": "In-form Bancroft a candidate for Test selection despite sandpaper tension",
-       "link": "https://www.abc.net.au/news/2026-12-05/cameron-bancroft-andrew-mcdonald-cricket-test-selection/107465914",
-       "published": "2026-12-05T05:41:25.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/a10a6ae70c04482ac973993afb543a05?impolicy=wcms_crop_resize&cropH=1396&cropW=2482&xPos=354&yPos=80&width=862&height=485",
+       "title": "Teen who went missing off Rottnest on jet ski found safe",
+       "link": "https://www.abc.net.au/news/2026-12-05/rottnest-search-launched-for-teen-missing-on-jet-ski/107465722",
+       "published": "2026-12-05T06:26:17.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/f000fe53f7d218753c6facaa70e2ea8b?impolicy=wcms_crop_resize&cropH=1046&cropW=1860&xPos=0&yPos=34&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3062,9 +3062,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Olise fires Bayern back to Bundesliga summit with 1-0 win against Paderborn",
-       "link": "https://www.aljazeera.com/sports/2026/12/5/olise-fires-bayern-back-to-bundesliga-summit-with-1-0-win-against-paderborn?traffic_source=rss",
-       "published": "2026-12-05T08:31:15.000Z",
+       "title": "‘Enough with the siege’: Gaza’s residents battle floodwaters and disease",
+       "link": "https://www.aljazeera.com/news/2026/12/5/enough-with-the-siege-gazas-residents-battle-flooding-disease?traffic_source=rss",
+       "published": "2026-12-05T09:27:29.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -3076,9 +3076,23 @@
        "source": "BBC News"
       },
       {
-       "title": "Baloch separatists take hostages from Reko Diq copper mine in Pakistan",
-       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/5/5-12-sv-baloch-separatists-take-miners-hostage-pakistan-riqo-diq?traffic_source=rss",
-       "published": "2026-12-05T08:27:25.000Z",
+       "title": "In Yemen’s besieged Taiz, war forces children to learn from home",
+       "link": "https://www.aljazeera.com/features/2026/12/5/in-yemens-besieged-taiz-war-forces-children-to-learn-from-home?traffic_source=rss",
+       "published": "2026-12-05T08:57:59.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Five killed and foreign hostages seized in militant attack on Pakistan mine",
+       "link": "https://www.bbc.co.uk/news/articles/cm782xw1dw56o?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-05T08:10:36.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/76ff/live/e20020f0-f082-11f1-9b2c-21ae2dafa001.png",
+       "source": "BBC News"
+      },
+      {
+       "title": "Olise fires Bayern back to Bundesliga summit with 1-0 win against Paderborn",
+       "link": "https://www.aljazeera.com/sports/2026/12/5/olise-fires-bayern-back-to-bundesliga-summit-with-1-0-win-against-paderborn?traffic_source=rss",
+       "published": "2026-12-05T08:31:15.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -3090,9 +3104,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Ten-man PSG beat Toulouse to win 10th straight Ligue 1 game",
-       "link": "https://www.aljazeera.com/sports/2026/12/5/ten-man-psg-beat-toulouse-to-win-10th-straight-ligue-1-game?traffic_source=rss",
-       "published": "2026-12-05T08:17:15.000Z",
+       "title": "Baloch separatists take hostages from Reko Diq copper mine in Pakistan",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/5/5-12-sv-baloch-separatists-take-miners-hostage-pakistan-riqo-diq?traffic_source=rss",
+       "published": "2026-12-05T08:27:25.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -3104,23 +3118,9 @@
        "source": "BBC News"
       },
       {
-       "title": "The Gambia votes for new president with incumbent Barrow leading in polls",
-       "link": "https://www.aljazeera.com/news/2026/12/5/gambia-votes-for-new-president-as-incumbent-barrow-leads-in-polls?traffic_source=rss",
-       "published": "2026-12-05T08:01:58.000Z",
-       "image": null,
-       "source": "Al Jazeera"
-      },
-      {
-       "title": "Highway tunnel fire in China kills 26, state media reports",
-       "link": "https://www.bbc.co.uk/news/articles/cmg46g5657e6o?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-05T06:05:38.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/b9ca/live/5e135f40-f06f-11f1-b723-01dcedbb92b1.jpg",
-       "source": "BBC News"
-      },
-      {
-       "title": "Massive fire engulfs St. Louis warehouse in US",
-       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/5/massive-fire-engulfs-st-louis-warehouse-in-us?traffic_source=rss",
-       "published": "2026-12-05T07:31:48.000Z",
+       "title": "Ten-man PSG beat Toulouse to win 10th straight Ligue 1 game",
+       "link": "https://www.aljazeera.com/sports/2026/12/5/ten-man-psg-beat-toulouse-to-win-10th-straight-ligue-1-game?traffic_source=rss",
+       "published": "2026-12-05T08:17:15.000Z",
        "image": null,
        "source": "Al Jazeera"
       }
@@ -3201,18 +3201,94 @@
        "source": "Carbon Brief"
       }
      ]
+    },
+    {
+     "id": "tech",
+     "title": "Tech, games & 3D printing",
+     "items": [
+      {
+       "title": "California to chatbot-weary customers: Starting in 2027, you can demand a human agent",
+       "link": "https://arstechnica.com/tech-policy/2026/12/california-to-chatbot-weary-customers-starting-in-2027-you-can-demand-a-human-agent/",
+       "published": "2026-12-04T22:52:03.000Z",
+       "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/phone-agent-mannequin-1152x648.jpg",
+       "source": "Ars Technica"
+      },
+      {
+       "title": "A new technology 'that will literally change your future' will be revealed at The Game Awards, says Geoff Keighley",
+       "link": "https://www.pcgamer.com/gaming-industry/events-conferences/a-new-technology-that-will-literally-change-your-future-will-be-revealed-at-the-game-awards-says-geoff-keighley/",
+       "published": "2026-12-05T00:41:02.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/DhEnqf9GXJjQe4EvNVtoQj-1920-80.jpg",
+       "source": "PC Gamer"
+      },
+      {
+       "title": "Bambu Lab launches year-end sale with 3D printers starting at $199",
+       "link": "https://3dprintingindustry.com/news/bambu-lab-launches-year-end-sale-with-3d-printers-starting-at-199-257708/?utm_source=rss&utm_medium=rss&utm_campaign=bambu-lab-launches-year-end-sale-with-3d-printers-starting-at-199",
+       "published": "2026-12-04T11:31:08.000Z",
+       "image": "https://3dprintingindustry.com/wp-content/uploads/2026/12/BambuLab-150x100.jpg",
+       "source": "3D Printing Industry"
+      },
+      {
+       "title": "It’s a Loom! It’s a Knitting Machine! It’s a Braider! No, it’s Kneadix!",
+       "link": "https://hackaday.com/2026/12/05/its-a-loom-its-a-knitting-machine-its-a-braider-no-its-kneadix/",
+       "published": "2026-12-05T09:00:20.000Z",
+       "image": "https://hackaday.com/wp-content/uploads/2026/12/kneadix-feat.jpg",
+       "source": "Hackaday"
+      },
+      {
+       "title": "Canadian moron enrages LA Fire Department, gets nabbed by ICE after social media stunt",
+       "link": "https://arstechnica.com/tech-policy/2026/12/canadian-moron-enrages-la-fire-department-gets-nabbed-by-ice-after-social-media-stunt/",
+       "published": "2026-12-04T22:14:15.000Z",
+       "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/influencer-la-river-1152x648-1796422261.jpg",
+       "source": "Ars Technica"
+      },
+      {
+       "title": "Twitch's new CEO donated more than $160,000 to MAGA-aligned politicians and PACs over the past 4 years",
+       "link": "https://www.pcgamer.com/hardware/streaming/twitchs-new-ceo-donated-more-than-usd160-000-to-maga-aligned-politicians-and-pacs-over-the-past-4-years/",
+       "published": "2026-12-04T23:38:18.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/DYqApreeSKHmwkcjR5QU47-1920-80.jpg",
+       "source": "PC Gamer"
+      },
+      {
+       "title": "Caltech and Harvard researchers turn microalgae into 3D printable composites",
+       "link": "https://3dprintingindustry.com/news/caltech-and-harvard-researchers-turn-microalgae-into-3d-printable-composites-257705/?utm_source=rss&utm_medium=rss&utm_campaign=caltech-and-harvard-researchers-turn-microalgae-into-3d-printable-composites",
+       "published": "2026-12-04T11:24:13.000Z",
+       "image": "https://3dprintingindustry.com/wp-content/uploads/2026/12/Chlorella3Dprinting-150x100.jpg",
+       "source": "3D Printing Industry"
+      },
+      {
+       "title": "Magnetic Core Memory as a USB Drive",
+       "link": "https://hackaday.com/2026/12/04/magnetic-core-memory-as-a-usb-drive/",
+       "published": "2026-12-05T06:00:04.000Z",
+       "image": "https://hackaday.com/wp-content/uploads/2026/12/core-memory-featured.jpg",
+       "source": "Hackaday"
+      },
+      {
+       "title": "“Unbelievable”: Jensen Huang’s biggest stumbles at the Senate hearing",
+       "link": "https://arstechnica.com/tech-policy/2026/12/10-times-nvidias-jensen-huang-looked-dumb-during-senate-hearing/",
+       "published": "2026-12-04T21:12:07.000Z",
+       "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2308082820-1024x648.jpg",
+       "source": "Ars Technica"
+      },
+      {
+       "title": "PUBG creator's studio quietly filed for bankruptcy and ceased operations in August",
+       "link": "https://www.pcgamer.com/games/survival-crafting/pubg-creators-studio-quietly-filed-for-bankruptcy-and-ceased-operations-in-august/",
+       "published": "2026-12-04T22:13:26.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/vjmTQpWCeYZQM25d8J6P7C-1920-80.jpg",
+       "source": "PC Gamer"
+      }
+     ]
     }
    ],
    "feedErrors": []
   }
  },
  "moon": {
-  "fetchedAt": "2026-12-05T09:21:04.688Z",
+  "fetchedAt": "2026-12-05T09:57:53.052Z",
   "stale": false,
   "error": null,
   "data": {
    "name": "Waning crescent",
-   "fraction": 0.863,
+   "fraction": 0.864,
    "illumination": 17,
    "ageDays": 25.5,
    "daysToFull": 19,

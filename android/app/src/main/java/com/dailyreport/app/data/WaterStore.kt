@@ -10,6 +10,7 @@ object WaterStore {
 
     const val SERVE_ML = 600
     const val DEFAULT_GOAL_ML = 3000
+    const val BIG_DRUM_ML = 200_000
     private const val GOAL_KEY = "goal_ml"
     private const val DAY_PREFIX = "day_"
 
@@ -34,6 +35,10 @@ object WaterStore {
         changes.value++
         return total
     }
+
+    /** Everything ever logged, which is what fills the 200 L drum. */
+    fun total(context: Context): Int =
+        prefs(context).all.entries.filter { it.key.startsWith(DAY_PREFIX) }.sumOf { (it.value as? Int) ?: 0 }
 
     fun goal(context: Context): Int = prefs(context).getInt(GOAL_KEY, DEFAULT_GOAL_ML)
 

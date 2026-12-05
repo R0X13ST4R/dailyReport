@@ -30,6 +30,16 @@ const GROUPS = [
       { source: 'Carbon Brief', url: 'https://www.carbonbrief.org/feed/' },
     ],
   },
+  {
+    id: 'tech',
+    title: 'Tech, games & 3D printing',
+    feeds: [
+      { source: 'Ars Technica', url: 'https://feeds.arstechnica.com/arstechnica/index' },
+      { source: 'PC Gamer', url: 'https://www.pcgamer.com/rss/' },
+      { source: '3D Printing Industry', url: 'https://3dprintingindustry.com/feed/' },
+      { source: 'Hackaday', url: 'https://hackaday.com/blog/feed/' },
+    ],
+  },
 ];
 
 const normalise = (title) => title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();

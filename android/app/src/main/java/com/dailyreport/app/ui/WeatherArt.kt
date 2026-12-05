@@ -35,6 +35,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -83,7 +84,10 @@ internal fun SkyHero(weather: Weather, moonFraction: Double?, onClick: (() -> Un
     val fast by transition.animateFloat(0f, 1f, infiniteRepeatable(tween(1400, easing = LinearEasing)), label = "rain")
     val slow by transition.animateFloat(0f, 1f, infiniteRepeatable(tween(60000, easing = LinearEasing)), label = "drift")
     val pulse by transition.animateFloat(0.85f, 1f, infiniteRepeatable(tween(2600), RepeatMode.Reverse), label = "glow")
-    val moon = remember(moonFraction) { moonFraction?.let { Art.moon(it, 220).asImageBitmap() } }
+    val context = LocalContext.current
+    val moon = remember(moonFraction) {
+        moonFraction?.let { Art.moon(it, 260, texture = Art.moonTexture(context)).asImageBitmap() }
+    }
 
     Box(
         Modifier

@@ -23,10 +23,18 @@ import com.dailyreport.app.data.Format
 import com.dailyreport.app.data.Report
 import com.dailyreport.app.data.Section
 
+/** The El Nino cards, shown at the end of the Weather tab under their own heading. */
 @Composable
-internal fun EnsoTab(report: Report) {
+internal fun EnsoSection(report: Report) {
     val section = report.enso
     val enso = section?.data
+    Text(
+        "El Nino",
+        color = Palette.Text,
+        fontSize = 22.sp,
+        fontWeight = FontWeight.Bold,
+        modifier = Modifier.padding(top = 12.dp),
+    )
     EnsoStatusCard(section, detailed = true)
     if (enso != null) {
         RegionsCard(enso)

@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -60,6 +61,7 @@ internal fun WeatherTab(report: Report) {
     }
     SunCard(weather)
     MoonCard(moon)
+    EnsoSection(report)
 }
 
 @Composable
@@ -277,10 +279,12 @@ internal fun SunCard(weather: Weather?) {
 @Composable
 internal fun MoonCard(moon: Moon?) {
     if (moon == null) return
-    val picture = remember(moon.fraction) { Art.moon(moon.fraction, 360) }
+    val context = LocalContext.current
+    val texture = remember { Art.moonTexture(context) }
+    val picture = remember(moon.fraction) { Art.moon(moon.fraction, 420, texture = texture) }
     Card(title = "Moon") {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Picture(picture, moon.name, Modifier.size(104.dp))
+            Picture(picture, moon.name, Modifier.size(120.dp))
             Spacer(Modifier.width(16.dp))
             Column {
                 Text(moon.name, color = Palette.Text, fontSize = 20.sp, fontWeight = FontWeight.Bold)
@@ -298,15 +302,15 @@ internal fun MoonCard(moon: Moon?) {
                         "Full moon" -> 0.5
                         else -> 0.75
                     }
-                    val small = remember(fraction) { Art.moon(fraction, 120) }
+                    val small = remember(fraction) { Art.moon(fraction, 140, texture = texture) }
                     Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Picture(small, phase.name, Modifier.size(40.dp))
+                        Picture(small, phase.name, Modifier.size(46.dp))
                         Text(phase.name.removeSuffix(" moon"), color = Palette.Text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
                         Text(Format.shortDate(phase.date), color = Palette.Muted, fontSize = 11.sp)
                     }
                 }
             }
         }
-        Caption("Drawn as seen from Bowen: in the southern hemisphere the growing moon is lit on the left.")
+        Caption("Shown as seen from Bowen: in the southern hemisphere the growing moon is lit on the left.")
     }
 }

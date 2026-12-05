@@ -1,10 +1,15 @@
 package com.dailyreport.app.art
 
+import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.BlurMaskFilter
 import android.graphics.Canvas
 import android.graphics.DashPathEffect
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffXfermode
 import android.graphics.RectF
 import kotlin.math.PI
 import kotlin.math.abs
@@ -20,12 +25,20 @@ object Art {
     private const val MOON_DARK = 0xFF262B36.toInt()
     private const val MOON_LIT = 0xFFF3ECD6.toInt()
     private const val MOON_CRATER = 0xFFD9D0B4.toInt()
+    private const val MOON_SHADOW = 0xF205070C.toInt()
     private const val SUN = 0xFFFFB347.toInt()
     private const val MUTED = 0xFF8C97A6.toInt()
     private const val WATER = 0xFF4CA6FF.toInt()
+    private const val WATER_TOP = 0xFF8CC8FF.toInt()
     private const val WATER_DEEP = 0xFF2F7FD6.toInt()
     private const val GOOD = 0xFF7BD389.toInt()
+    private const val GOOD_TOP = 0xFFB2EDBC.toInt()
+    private const val DRUM = 0xFF6F9CCB.toInt()
     private const val GLASS = 0xFFB9C6D6.toInt()
+
+    private const val MOON_TEXTURE_ASSET = "moon_full.webp"
+    private var moonTexture: Bitmap? = null
+    private var moonTextureTried = false
 
     private fun paint(color: Int, stroke: Float? = null) = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         this.color = color
@@ -37,21 +50,34 @@ object Art {
         }
     }
 
+    /** The full-moon photograph the phases are cut from, or null if the app has none bundled. */
+    @Synchronized
+    fun moonTexture(context: Context): Bitmap? {
+        if (!moonTextureTried) {
+            moonTextureTried = true
+            moonTexture = try {
+                context.applicationContext.assets.open(MOON_TEXTURE_ASSET).use { BitmapFactory.decodeStream(it) }
+            } catch (e: Exception) {
+                null
+            }
+        }
+        return moonTexture
+    }
+
     /**
-     * The moon at [fraction] of its cycle (0 = new, 0.5 = full). In the southern hemisphere the
-     * waxing moon is lit on its left side, the reverse of the northern view.
+     * The moon at [fraction] of its cycle (0 = new, 0.5 = full). With a [texture] (a north-up
+     * photo of the full moon) the phase is made by shading the unlit part of the photo; without
+     * one it is drawn. In the southern hemisphere the moon appears upside down compared with the
+     * northern view, so the waxing moon is lit on its left.
      */
-    fun moon(fraction: Double, sizePx: Int, southern: Boolean = true): Bitmap {
+    fun moon(fraction: Double, sizePx: Int, southern: Boolean = true, texture: Bitmap? = null): Bitmap {
         val size = sizePx.coerceAtLeast(16)
         val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
         val c = size / 2f
-        val r = size * 0.44f
+        val r = size * (if (texture != null) 0.48f else 0.44f)
         val f = ((fraction % 1.0) + 1.0) % 1.0
         val terminator = cos(2 * PI * f)
-
-        canvas.drawCircle(c, c, r * 1.1f, paint(0x22F3ECD6))
-        canvas.drawCircle(c, c, r, paint(MOON_DARK))
 
         val waxing = f < 0.5
         val litRight = waxing != southern
@@ -65,8 +91,46 @@ object Art {
         val ellipse = Path().apply { addOval(RectF(c - rx, c - r, c + rx, c + r), Path.Direction.CW) }
         // Past the quarters the lit part bulges beyond the half disc; before them it is a crescent.
         lit.op(ellipse, if (terminator < 0) Path.Op.UNION else Path.Op.DIFFERENCE)
-        canvas.drawPath(lit, paint(MOON_LIT))
 
+        if (texture != null) {
+            canvas.save()
+            if (southern) canvas.rotate(180f, c, c)
+            canvas.drawBitmap(texture, null, disc, Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG))
+            canvas.restore()
+
+            // Shade the unlit side, with a soft edge like the real terminator. A little of the
+            // surface still shows through, as earthshine does.
+            // The shadow reaches past the limb on the dark side only, so its blurred edge never
+            // dims the rim of the lit side.
+            val big = r * 1.3f
+            val whole = Path().apply { addCircle(c, c, big, Path.Direction.CW) }
+            val beyondLitLimb = Path().apply {
+                moveTo(c, c - big)
+                arcTo(RectF(c - big, c - big, c + big, c + big), -90f, if (litRight) 180f else -180f)
+                close()
+                op(Path().apply { addCircle(c, c, r, Path.Direction.CW) }, Path.Op.DIFFERENCE)
+            }
+            val shadow = Path(whole).apply {
+                op(lit, Path.Op.DIFFERENCE)
+                op(beyondLitLimb, Path.Op.DIFFERENCE)
+            }
+            if (!shadow.isEmpty) {
+                val soft = paint(MOON_SHADOW).apply { maskFilter = BlurMaskFilter(maxOf(1f, r * 0.07f), BlurMaskFilter.Blur.NORMAL) }
+                canvas.drawPath(shadow, soft)
+            }
+            // The blur and the oversized shadow spill past the limb; trim back to a clean circle.
+            val outside = Path().apply {
+                fillType = Path.FillType.EVEN_ODD
+                addRect(0f, 0f, size.toFloat(), size.toFloat(), Path.Direction.CW)
+                addCircle(c, c, r, Path.Direction.CW)
+            }
+            canvas.drawPath(outside, Paint(Paint.ANTI_ALIAS_FLAG).apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.CLEAR) })
+            return bitmap
+        }
+
+        canvas.drawCircle(c, c, r * 1.1f, paint(0x22F3ECD6))
+        canvas.drawCircle(c, c, r, paint(MOON_DARK))
+        canvas.drawPath(lit, paint(MOON_LIT))
         canvas.save()
         canvas.clipPath(lit)
         val crater = paint(MOON_CRATER)
@@ -127,54 +191,90 @@ object Art {
         return bitmap
     }
 
-    /** A tumbler filled to [fraction] of the daily goal (anything over 1 shows as full). */
-    fun glass(fraction: Float, width: Int, height: Int): Bitmap {
+    /**
+     * A see-through water drum filled to [fraction] (anything over 1 shows as full, in green):
+     * a ribbed barrel with a lid and bung, a tap at the bottom and level marks up the side.
+     */
+    fun drum(fraction: Float, width: Int, height: Int): Bitmap {
         val w = width.coerceAtLeast(24)
         val h = height.coerceAtLeast(24)
         val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
-        // Keep the glass a sensible shape whatever box it is given.
-        val glassHeight = h * 0.92f
-        val glassWidth = minOf(w * 0.9f, glassHeight * 0.72f)
-        val cx = w / 2f
-        val top = (h - glassHeight) / 2f
-        val bottom = top + glassHeight
-        val topHalf = glassWidth / 2f
-        val bottomHalf = topHalf * 0.72f
-        val outline = Path().apply {
-            moveTo(cx - topHalf, top)
-            lineTo(cx - bottomHalf, bottom - bottomHalf * 0.25f)
-            quadTo(cx - bottomHalf, bottom, cx - bottomHalf * 0.7f, bottom)
-            lineTo(cx + bottomHalf * 0.7f, bottom)
-            quadTo(cx + bottomHalf, bottom, cx + bottomHalf, bottom - bottomHalf * 0.25f)
-            lineTo(cx + topHalf, top)
+
+        // Keep the drum a sensible shape whatever box it is given, leaving room for the tap.
+        val drumWidth = minOf(w * 0.80f, h * 0.66f)
+        val ry = drumWidth * 0.13f
+        val cx = w * 0.46f
+        val left = cx - drumWidth / 2
+        val right = cx + drumWidth / 2
+        val top = h * 0.05f + ry
+        val bottom = h * 0.97f - ry
+        val line = maxOf(2f, drumWidth * 0.025f)
+        val full = fraction >= 1f
+
+        val body = Path().apply {
+            moveTo(left, top)
+            lineTo(left, bottom)
+            arcTo(RectF(left, bottom - ry, right, bottom + ry), 180f, -180f)
+            lineTo(right, top)
+            arcTo(RectF(left, top - ry, right, top + ry), 0f, -180f)
             close()
         }
-        canvas.drawPath(outline, paint(0x22B9C6D6))
+        canvas.drawPath(body, paint(0x226F9CCB))
 
         val fill = fraction.coerceIn(0f, 1f)
         if (fill > 0f) {
-            val level = bottom - (glassHeight * 0.94f) * fill
-            val wave = glassHeight * 0.018f
+            val level = bottom - (bottom - top) * fill
             canvas.save()
-            canvas.clipPath(outline)
-            val water = Path().apply {
-                moveTo(0f, level)
-                var px = 0f
-                val step = w / 24f
-                while (px <= w) {
-                    lineTo(px, level + sin(px / w * 4 * PI).toFloat() * wave)
-                    px += step
-                }
-                lineTo(w.toFloat(), h.toFloat())
-                lineTo(0f, h.toFloat())
-                close()
+            canvas.clipPath(body)
+            canvas.drawRect(left, level, right, bottom + ry, paint(if (full) GOOD else WATER))
+            if (!full) {
+                // Darker towards the bottom, for depth.
+                canvas.drawRect(left, level + (bottom - level) * 0.45f, right, bottom + ry, paint(WATER_DEEP).apply { alpha = 110 })
             }
-            canvas.drawPath(water, paint(if (fraction >= 1f) GOOD else WATER))
-            canvas.drawRect(0f, level + glassHeight * 0.35f, w.toFloat(), h.toFloat(), paint(WATER_DEEP).apply { alpha = if (fraction >= 1f) 0 else 90 })
+            // Bubbles rising through the water, at fixed spots so the picture does not flicker.
+            val bubble = paint(0x55FFFFFF)
+            listOf(0.22f to 0.30f, 0.58f to 0.55f, 0.74f to 0.20f, 0.38f to 0.78f, 0.66f to 0.86f).forEach { (bx, by) ->
+                val y = level + (bottom - level) * by
+                if (y > level + ry) canvas.drawCircle(left + drumWidth * bx, y, drumWidth * 0.022f, bubble)
+            }
             canvas.restore()
+            // The water's surface, seen slightly from above.
+            canvas.drawOval(RectF(left, level - ry, right, level + ry), paint(if (full) GOOD_TOP else WATER_TOP))
         }
-        canvas.drawPath(outline, paint(GLASS, maxOf(2f, glassWidth * 0.035f)))
+
+        // A streak of light down the side of the drum.
+        canvas.drawRoundRect(
+            RectF(left + drumWidth * 0.10f, top + ry * 1.3f, left + drumWidth * 0.17f, bottom - ry * 0.2f),
+            drumWidth * 0.04f, drumWidth * 0.04f, paint(0x33FFFFFF),
+        )
+
+        val shell = paint(DRUM, line)
+        canvas.drawPath(body, shell)
+        // Two raised ribs round the middle (only the front half is visible).
+        for (at in listOf(0.34f, 0.67f)) {
+            val y = top + (bottom - top) * at
+            canvas.drawArc(RectF(left, y - ry, right, y + ry), 0f, 180f, false, shell)
+        }
+        // Level marks at a quarter, half and three quarters.
+        val tick = paint(GLASS, line * 0.7f)
+        for (at in listOf(0.25f, 0.5f, 0.75f)) {
+            val y = bottom - (bottom - top) * at + ry * 0.75f
+            canvas.drawLine(left + drumWidth * 0.26f, y, left + drumWidth * (if (at == 0.5f) 0.40f else 0.34f), y + ry * 0.12f, tick)
+        }
+        // Lid and bung.
+        canvas.drawOval(RectF(left, top - ry, right, top + ry), paint(0x446F9CCB))
+        canvas.drawOval(RectF(left, top - ry, right, top + ry), shell)
+        canvas.drawOval(
+            RectF(cx + drumWidth * 0.12f, top - ry * 0.55f, cx + drumWidth * 0.30f, top - ry * 0.05f),
+            paint(DRUM),
+        )
+        // Tap near the bottom.
+        val tapY = bottom - (bottom - top) * 0.10f
+        val tap = paint(GLASS, line * 1.6f)
+        canvas.drawLine(right, tapY, right + drumWidth * 0.10f, tapY, tap)
+        canvas.drawLine(right + drumWidth * 0.10f, tapY, right + drumWidth * 0.10f, tapY + drumWidth * 0.07f, tap)
+        canvas.drawLine(right + drumWidth * 0.06f, tapY - drumWidth * 0.06f, right + drumWidth * 0.14f, tapY - drumWidth * 0.06f, tap)
         return bitmap
     }
 

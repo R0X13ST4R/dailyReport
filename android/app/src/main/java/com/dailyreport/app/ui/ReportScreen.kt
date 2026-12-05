@@ -20,7 +20,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Tab
-import androidx.compose.material3.ScrollableTabRow
+import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
@@ -38,10 +38,9 @@ import kotlinx.coroutines.launch
 
 internal const val TAB_TODAY = 0
 internal const val TAB_WEATHER = 1
-internal const val TAB_ENSO = 2
-internal const val TAB_NEWS = 3
-internal const val TAB_WATER = 4
-private val TABS = listOf("Today", "Weather", "El Nino", "News", "Water")
+internal const val TAB_NEWS = 2
+internal const val TAB_WATER = 3
+private val TABS = listOf("Today", "Weather", "News", "Water")
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
@@ -52,9 +51,8 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
 
     Column(Modifier.fillMaxSize().background(Palette.Background).safeDrawingPadding()) {
         Header(report, error)
-        ScrollableTabRow(
+        TabRow(
             selectedTabIndex = pager.currentPage,
-            edgePadding = 8.dp,
             containerColor = Palette.Background,
             contentColor = Palette.Accent,
         ) {
@@ -64,7 +62,7 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
                     onClick = { goTo(index) },
                     selectedContentColor = Palette.Accent,
                     unselectedContentColor = Palette.Muted,
-                    text = { Text(title, fontSize = 13.sp, softWrap = false, fontWeight = FontWeight.SemiBold, maxLines = 1) },
+                    text = { Text(title, fontSize = 14.sp, softWrap = false, fontWeight = FontWeight.SemiBold, maxLines = 1) },
                 )
             }
         }
@@ -88,7 +86,6 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
                         when (page) {
                             TAB_TODAY -> TodayTab(report, goTo)
                             TAB_WEATHER -> WeatherTab(report)
-                            TAB_ENSO -> EnsoTab(report)
                             else -> NewsTab(report)
                         }
                     }

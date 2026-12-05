@@ -16,6 +16,7 @@ import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.Image
 import androidx.glance.ImageProvider
+import androidx.glance.LocalContext
 import androidx.glance.LocalSize
 import androidx.glance.action.ActionParameters
 import androidx.glance.action.clickable
@@ -101,9 +102,10 @@ class WaterWidget : GlanceAppWidget() {
             val goal = remember(change) { WaterStore.goal(context) }
             val week = remember(change) { WaterStore.history(context, 7).map { it.ml } }
             val streak = remember(change) { WaterStore.streak(context) }
+            val bigDrum = remember(change) { WaterStore.total(context) % WaterStore.BIG_DRUM_ML }
             val size = LocalSize.current
             WidgetFrame(compact = size.isTiny, onClick = actionRunCallback<AddWaterAction>()) {
-                WaterContent(today, goal, week, streak, size)
+                WaterContent(today, goal, week, streak, bigDrum, size)
             }
         }
     }
@@ -114,29 +116,29 @@ class WaterWidgetReceiver : GlanceAppWidgetReceiver() {
 }
 
 @Composable
-private fun ColumnScope.WaterContent(today: Int, goal: Int, week: List<Int>, streak: Int, size: DpSize) {
+private fun ColumnScope.WaterContent(today: Int, goal: Int, week: List<Int>, streak: Int, bigDrum: Int, size: DpSize) {
     val fraction = today.toFloat() / goal
     val reached = today >= goal
     val amountColor = if (reached) Palette.Calm else Palette.Text
 
-    // 1x1: the glass filling up, with the total underneath.
+    // 1x1: the drum filling up, with the total underneath.
     if (size.isTiny) {
         val side = (size.height.value - 34f).coerceAtLeast(20f)
         Image(
-            provider = ImageProvider(Art.glass(fraction, px(side * 0.75f), px(side))),
-            contentDescription = "Water glass",
-            modifier = GlanceModifier.size(width = (side * 0.75f).dp, height = side.dp),
+            provider = ImageProvider(Art.drum(fraction, px(side * 0.85f), px(side))),
+            contentDescription = "Water drum",
+            modifier = GlanceModifier.size(width = (side * 0.85f).dp, height = side.dp),
         )
         WidgetText(Format.litres(today), size = 12.sp, color = amountColor, bold = true)
         return
     }
 
     val glassHeight = if (size.isShort) size.height.value - 20f else minOf(size.height.value - 28f, 150f)
-    val glassWidth = glassHeight * 0.72f
+    val glassWidth = glassHeight * 0.85f
     Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Image(
-            provider = ImageProvider(Art.glass(fraction, px(glassWidth), px(glassHeight))),
-            contentDescription = "Water glass",
+            provider = ImageProvider(Art.drum(fraction, px(glassWidth), px(glassHeight))),
+            contentDescription = "Water drum",
             modifier = GlanceModifier.size(width = glassWidth.dp, height = glassHeight.dp),
         )
         Spacer(GlanceModifier.width(10.dp))
@@ -152,6 +154,7 @@ private fun ColumnScope.WaterContent(today: Int, goal: Int, week: List<Int>, str
                 WidgetText("Tap to add ${WaterStore.SERVE_ML} ml", size = 11.sp, color = Palette.Accent)
             }
             if (size.isTall) WidgetText("Streak: $streak day${if (streak == 1) "" else "s"}", size = 11.sp, color = Palette.Muted)
+            if (size.isTall) WidgetText("200 L drum: ${Format.litres(bigDrum)}", size = 11.sp, color = Palette.Muted)
         }
         // The undo button only appears when there is room to hit it without adding by mistake.
         if (size.isWide && !size.isShort) {
@@ -205,6 +208,7 @@ private fun ColumnScope.MoonContent(moon: Moon?, size: DpSize) {
         WidgetText("🌙", size = 22.sp)
         return
     }
+    val texture = Art.moonTexture(LocalContext.current)
     // The moon takes whatever room is left after the text lines that fit at this size.
     val lines = when {
         size.isTiny -> 0
@@ -216,7 +220,7 @@ private fun ColumnScope.MoonContent(moon: Moon?, size: DpSize) {
         // One row high: moon on the left, words on the right.
         val side = size.height.value - 18f
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Image(ImageProvider(Art.moon(moon.fraction, px(side))), moon.name, GlanceModifier.size(side.dp))
+            Image(ImageProvider(Art.moon(moon.fraction, px(side), texture = texture)), moon.name, GlanceModifier.size(side.dp))
             Spacer(GlanceModifier.width(10.dp))
             Column {
                 WidgetText(moon.name, size = 14.sp, bold = true)
@@ -226,140 +230,13 @@ private fun ColumnScope.MoonContent(moon: Moon?, size: DpSize) {
         return
     }
     val side = minOf(size.width.value - 20f, size.height.value - 20f - lines * 18f).coerceAtLeast(24f)
-    Image(ImageProvider(Art.moon(moon.fraction, px(side))), moon.name, GlanceModifier.size(side.dp))
+    Image(ImageProvider(Art.moon(moon.fraction, px(side), texture = texture)), moon.name, GlanceModifier.size(side.dp))
     if (lines >= 2) {
         WidgetText(moon.name, size = 13.sp, bold = true)
         WidgetText("${moon.illumination}% lit", size = 11.sp, color = Palette.Muted)
     }
     if (lines >= 3) {
         WidgetText("Full in ${moon.daysToFull} d · new in ${moon.daysToNew} d", size = 11.sp, color = Palette.Muted)
-    }
-}
-
-// ---------- Sun ----------
-
-class SunWidget : GlanceAppWidget() {
-    override val sizeMode: SizeMode = SizeMode.Exact
-
-    override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val first = loadReport(context)
-        provideContent {
-            val weather = rememberReport(context, first)?.weather?.data
-            val size = LocalSize.current
-            WidgetFrame(compact = true) { SunContent(weather, size) }
-        }
-    }
-}
-
-class SunWidgetReceiver : GlanceAppWidgetReceiver() {
-    override val glanceAppWidget: GlanceAppWidget = SunWidget()
-}
-
-@Composable
-private fun ColumnScope.SunContent(weather: Weather?, size: DpSize) {
-    // The saved report holds a week of sun times, so pick today's rather than the first.
-    val today = weather?.daily?.firstOrNull { it.date == LocalDate.now().toString() } ?: weather?.daily?.firstOrNull()
-    if (today == null) {
-        WidgetText("☀️", size = 22.sp)
-        return
-    }
-    val progress = Format.dayProgress(today.sunrise, today.sunset)
-    if (size.isTiny) {
-        val up = progress in 0f..1f
-        WidgetText(if (up) "🌇" else "🌅", size = 18.sp)
-        WidgetText(Format.clock(if (up) today.sunset else today.sunrise), size = 11.sp, bold = true)
-        return
-    }
-    val textRoom = if (size.isShort) 18f else 40f
-    val arcHeight = (size.height.value - 20f - textRoom).coerceAtLeast(24f)
-    Image(
-        provider = ImageProvider(Art.sunArc(progress, px(size.width.value - 20f), px(arcHeight))),
-        contentDescription = "The sun's path today",
-        contentScale = ContentScale.FillBounds,
-        modifier = GlanceModifier.fillMaxWidth().height(arcHeight.dp),
-    )
-    Row(modifier = GlanceModifier.fillMaxWidth()) {
-        WidgetText("🌅 ${Format.clock(today.sunrise)}", size = 12.sp, bold = true)
-        Spacer(GlanceModifier.defaultWeight())
-        WidgetText("🌇 ${Format.clock(today.sunset)}", size = 12.sp, bold = true)
-    }
-    if (!size.isShort) {
-        WidgetText("${Format.dayLength(today.sunrise, today.sunset)} of daylight", size = 11.sp, color = Palette.Muted)
-    }
-}
-
-// ---------- Beach check ----------
-
-class BeachWidget : GlanceAppWidget() {
-    override val sizeMode: SizeMode = SizeMode.Exact
-
-    override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val first = loadReport(context)
-        provideContent {
-            val weather = rememberReport(context, first)?.weather?.data
-            val size = LocalSize.current
-            WidgetFrame(compact = size.isTiny || size.isShort) { BeachContent(weather, size) }
-        }
-    }
-}
-
-class BeachWidgetReceiver : GlanceAppWidgetReceiver() {
-    override val glanceAppWidget: GlanceAppWidget = BeachWidget()
-}
-
-/** A one-line call on today's beach conditions from rain, wind, swell and UV. */
-private fun beachVerdict(weather: Weather): Pair<String, String> {
-    val now = weather.current
-    val today = weather.daily.firstOrNull()
-    val gust = now.gustKmh ?: 0.0
-    val waves = weather.sea?.waveHeightM ?: 0.0
-    val uv = today?.uvMax ?: 0.0
-    return when {
-        now.icon == "storm" -> "⛈️" to "Storms about, stay off the water"
-        (today?.rainChance ?: 0.0) >= 70 -> "🌧️" to "Wet one, maybe tomorrow"
-        gust >= 50 || waves >= 1.5 -> "🌬️" to "Rough and windy"
-        gust >= 35 -> "🪁" to "Breezy, good for a kite"
-        uv >= 11 -> "🧴" to "Lovely, but extreme UV"
-        else -> "🏖️" to "Great beach day"
-    }
-}
-
-@Composable
-private fun ColumnScope.BeachContent(weather: Weather?, size: DpSize) {
-    if (weather == null) {
-        WidgetText("🏖️", size = 22.sp)
-        return
-    }
-    val (emoji, verdict) = beachVerdict(weather)
-    val sea = weather.sea
-    val today = weather.daily.firstOrNull()
-    val water = sea?.temp?.let { "${it.toInt()}°" } ?: "–"
-    if (size.isTiny) {
-        WidgetText(emoji, size = 20.sp)
-        WidgetText("🌊 $water", size = 12.sp, bold = true)
-        return
-    }
-    if (size.isShort) {
-        WidgetText("$emoji $verdict", size = 14.sp, bold = true)
-        WidgetText("Water $water · waves ${sea?.waveHeightM ?: "–"} m · UV ${today?.uvMax?.toInt() ?: "–"}", size = 11.sp, color = Palette.Muted)
-        return
-    }
-    WidgetLabel("Beach check")
-    WidgetText(emoji, size = 28.sp)
-    WidgetText(verdict, size = 15.sp, bold = true, maxLines = 2)
-    WidgetText("🌊 Water $water · waves ${sea?.waveHeightM ?: "–"} m", size = 12.sp, color = Palette.Muted)
-    WidgetText("☀️ UV ${today?.uvMax?.toInt() ?: "–"} ${today?.uvLabel.orEmpty()}", size = 12.sp, color = Palette.Muted)
-    if (size.isTall || size.isWide) {
-        WidgetText(
-            "💨 ${weather.current.windKmh?.toInt() ?: "–"} km/h ${weather.current.windDir}, gusts ${weather.current.gustKmh?.toInt() ?: "–"}",
-            size = 12.sp,
-            color = Palette.Muted,
-        )
-    }
-    // Marine stingers are in north Queensland waters roughly November to May.
-    val month = LocalDate.now().monthValue
-    if (size.isTall && (month >= 11 || month <= 5)) {
-        WidgetText("🪼 Stinger season: wear a stinger suit", size = 12.sp, color = Palette.Warm, maxLines = 2)
     }
 }
 

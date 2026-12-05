@@ -45,6 +45,7 @@ internal class WaterState(
     val week: List<WaterStore.Day>,
     val month: List<WaterStore.Day>,
     val streak: Int,
+    val total: Int,
 )
 
 /** Reads the water log, and re-reads it after every change and whenever the app comes back. */
@@ -62,6 +63,7 @@ internal fun rememberWater(): Pair<WaterState, (() -> Unit) -> Unit> {
             week = WaterStore.history(context, 7),
             month = WaterStore.history(context, 30),
             streak = WaterStore.streak(context),
+            total = WaterStore.total(context),
         )
     }
     val change: (() -> Unit) -> Unit = { action ->
@@ -77,13 +79,13 @@ internal fun WaterTab() {
     val context = LocalContext.current
     val (water, change) = rememberWater()
     val fraction = water.today.toFloat() / water.goal
-    val glass = remember(water.today, water.goal) { Art.glass(fraction, 420, 600) }
+    val glass = remember(water.today, water.goal) { Art.drum(fraction, 520, 600) }
     val left = (water.goal - water.today).coerceAtLeast(0)
     val serves = (left + WaterStore.SERVE_ML - 1) / WaterStore.SERVE_ML
 
     Card(title = "Water today", tint = if (fraction >= 1f) Palette.Calm else null) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Picture(glass, "Glass filled to ${(fraction * 100).toInt()} percent", Modifier.size(width = 120.dp, height = 170.dp))
+            Picture(glass, "Drum filled to ${(fraction * 100).toInt()} percent", Modifier.size(width = 148.dp, height = 170.dp))
             Spacer(Modifier.width(16.dp))
             Column {
                 Text(Format.litres(water.today), color = Palette.Text, fontSize = 44.sp, fontWeight = FontWeight.Light)
@@ -107,6 +109,33 @@ internal fun WaterTab() {
             }
         }
         Caption("Tapping the water widget on your home screen also adds ${WaterStore.SERVE_ML} ml.")
+    }
+
+    // The long game: every bottle ever logged goes into a 200 L drum.
+    val inDrum = water.total % WaterStore.BIG_DRUM_ML
+    val drumsFilled = water.total / WaterStore.BIG_DRUM_ML
+    Card(title = "The 200 litre drum") {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            val big = remember(inDrum) { Art.drum(inDrum.toFloat() / WaterStore.BIG_DRUM_ML, 400, 460) }
+            Picture(big, "The 200 litre drum", Modifier.size(width = 104.dp, height = 120.dp))
+            Spacer(Modifier.width(16.dp))
+            Column {
+                Text(
+                    String.format(Locale.US, "%.1f of 200 L", inDrum / 1000.0),
+                    color = Palette.Text,
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                Text("Drum number ${drumsFilled + 1} · $drumsFilled filled so far", color = Palette.Muted, fontSize = 14.sp)
+                Text(
+                    "${(WaterStore.BIG_DRUM_ML - inDrum + water.goal - 1) / water.goal} days to fill it at your goal",
+                    color = Palette.Accent,
+                    fontSize = 14.sp,
+                    modifier = Modifier.padding(top = 4.dp),
+                )
+            }
+        }
+        Caption("Every bottle you log pours into this drum. All-time total: ${Format.litres(water.total)}.")
     }
 
     Card(title = "Last 7 days") {
@@ -185,10 +214,10 @@ private fun Button(label: String, background: Color, textColor: Color, modifier:
 internal fun WaterSummaryCard(onClick: () -> Unit) {
     val (water, _) = rememberWater()
     val fraction = water.today.toFloat() / water.goal
-    val glass = remember(water.today, water.goal) { Art.glass(fraction, 160, 220) }
+    val glass = remember(water.today, water.goal) { Art.drum(fraction, 190, 220) }
     Card(title = "Water today", onClick = onClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Picture(glass, "Water glass", Modifier.size(width = 44.dp, height = 60.dp))
+            Picture(glass, "Water drum", Modifier.size(width = 52.dp, height = 60.dp))
             Spacer(Modifier.width(14.dp))
             Column {
                 Text(
