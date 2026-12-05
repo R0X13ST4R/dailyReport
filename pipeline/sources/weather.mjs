@@ -56,21 +56,78 @@ function uvLabel(uv) {
   return 'Extreme';
 }
 
+const PAST_DAYS = 31;
+const round1 = (n) => Math.round(n * 10) / 10;
+const sum = (list) => round1(list.reduce((total, n) => total + (n ?? 0), 0));
+
+// Sea state just off Bowen. Optional: the weather section still builds if this fails.
+async function getSea() {
+  try {
+    const params = new URLSearchParams({
+      latitude: String(LOCATION.latitude),
+      longitude: String(LOCATION.longitude),
+      timezone: LOCATION.timezone,
+      current: 'wave_height,wave_direction,wave_period,sea_surface_temperature',
+    });
+    const data = await fetchJson(`https://marine-api.open-meteo.com/v1/marine?${params}`, { retries: 1 });
+    const c = data.current;
+    if (!c) return null;
+    return {
+      temp: c.sea_surface_temperature ?? null,
+      waveHeightM: c.wave_height ?? null,
+      wavePeriodS: c.wave_period ?? null,
+      waveDir: c.wave_direction == null ? null : compass(c.wave_direction),
+    };
+  } catch {
+    return null;
+  }
+}
+
 export async function getWeather() {
   const params = new URLSearchParams({
     latitude: String(LOCATION.latitude),
     longitude: String(LOCATION.longitude),
     timezone: LOCATION.timezone,
     current:
-      'temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,precipitation',
+      'temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation,pressure_msl,dew_point_2m,cloud_cover',
+    hourly: 'temperature_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m',
     daily:
-      'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,uv_index_max,sunrise,sunset,wind_speed_10m_max',
+      'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,uv_index_max,sunrise,sunset,wind_speed_10m_max,wind_gusts_10m_max',
+    past_days: String(PAST_DAYS),
     forecast_days: '7',
+    forecast_hours: '24',
   });
-  const data = await fetchJson(`https://api.open-meteo.com/v1/forecast?${params}`);
+  const [data, sea] = await Promise.all([
+    fetchJson(`https://api.open-meteo.com/v1/forecast?${params}`),
+    getSea(),
+  ]);
   const c = data.current;
   const d = data.daily;
   if (!c || !d?.time?.length) throw new Error('Open-Meteo response missing current or daily data');
+
+  const today = c.time.slice(0, 10);
+  const first = Math.max(0, d.time.indexOf(today));
+
+  // Rain that has already fallen (model estimate for the Bowen grid square, not a gauge).
+  const pastRain = d.time.slice(0, first).map((date, i) => ({ date, mm: d.precipitation_sum[i] ?? 0 }));
+  const monthStart = `${today.slice(0, 8)}01`;
+  const rain = {
+    last7Mm: sum(pastRain.slice(-7).map((r) => r.mm)),
+    last30Mm: sum(pastRain.slice(-30).map((r) => r.mm)),
+    monthToDateMm: sum(pastRain.filter((r) => r.date >= monthStart).map((r) => r.mm)),
+    wettestDay: pastRain.slice(-30).reduce((best, r) => (best == null || r.mm > best.mm ? r : best), null),
+    history: pastRain.slice(-30),
+  };
+
+  const h = data.hourly;
+  const hourly = (h?.time ?? []).map((time, i) => ({
+    time: time.slice(11),
+    temp: h.temperature_2m[i],
+    rainChance: h.precipitation_probability[i],
+    rainMm: h.precipitation[i],
+    windKmh: h.wind_speed_10m[i],
+    ...describe(h.weather_code[i]),
+  }));
 
   const daily = d.time.map((date, i) => ({
     date,
@@ -82,9 +139,10 @@ export async function getWeather() {
     uvMax: d.uv_index_max[i],
     uvLabel: uvLabel(d.uv_index_max[i]),
     windMaxKmh: d.wind_speed_10m_max[i],
+    gustMaxKmh: d.wind_gusts_10m_max[i],
     sunrise: d.sunrise[i].slice(11),
     sunset: d.sunset[i].slice(11),
-  }));
+  })).slice(first);
 
   return {
     location: LOCATION.name,
@@ -97,7 +155,14 @@ export async function getWeather() {
       windKmh: c.wind_speed_10m,
       windDir: compass(c.wind_direction_10m),
       precipMm: c.precipitation,
+      gustKmh: c.wind_gusts_10m,
+      pressureHpa: c.pressure_msl,
+      dewPoint: c.dew_point_2m,
+      cloudCover: c.cloud_cover,
     },
+    hourly,
     daily,
+    rain,
+    sea,
   };
 }

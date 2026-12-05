@@ -17,6 +17,7 @@ import androidx.glance.action.clickable
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.updateAll
 import androidx.glance.background
+import androidx.glance.layout.Alignment
 import androidx.glance.layout.Column
 import androidx.glance.layout.ColumnScope
 import androidx.glance.layout.fillMaxSize
@@ -50,14 +51,16 @@ suspend fun loadReport(context: Context): Report? =
 
 /** Dark rounded panel shared by every widget; tapping it opens the app. */
 @Composable
-fun WidgetFrame(content: @Composable ColumnScope.() -> Unit) {
+fun WidgetFrame(compact: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
     Column(
         modifier = GlanceModifier
             .fillMaxSize()
             .background(ColorProvider(Palette.Card))
             .cornerRadius(22.dp)
-            .padding(12.dp)
+            .padding(if (compact) 8.dp else 12.dp)
             .clickable(actionStartActivity<MainActivity>()),
+        verticalAlignment = if (compact) Alignment.CenterVertically else Alignment.Top,
+        horizontalAlignment = if (compact) Alignment.CenterHorizontally else Alignment.Start,
         content = content,
     )
 }
@@ -89,9 +92,9 @@ fun WidgetLabel(text: String) {
 }
 
 /** Glance has no canvas, so the trend line is drawn to a bitmap and shown as an image. */
-fun sparkline(points: List<EnsoPoint>, color: Color, width: Int = 320, height: Int = 90): Bitmap {
+fun sparkline(points: List<EnsoPoint>, color: Color, width: Int = 320, height: Int = 90, weeks: Int = 104): Bitmap {
     val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
-    val recent = points.takeLast(104) // about two years of weekly readings
+    val recent = points.takeLast(weeks) // 104 weekly readings is about two years
     if (recent.size < 2) return bitmap
 
     val canvas = Canvas(bitmap)

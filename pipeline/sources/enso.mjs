@@ -23,6 +23,12 @@ export function parseWeekly(text) {
       date: `${m[3]}-${String(month + 1).padStart(2, '0')}-${m[1]}`,
       sst: Number(nums[4]),
       anom: Number(nums[5]),
+      regions: [
+        { name: 'Nino 1+2', where: 'off Peru', anom: Number(nums[1]) },
+        { name: 'Nino 3', where: 'east Pacific', anom: Number(nums[3]) },
+        { name: 'Nino 3.4', where: 'central Pacific', anom: Number(nums[5]) },
+        { name: 'Nino 4', where: 'west Pacific', anom: Number(nums[7]) },
+      ],
     });
   }
   return rows;
@@ -79,6 +85,52 @@ function summarise(status, strength, trend) {
 
 const round1 = (n) => Math.round(n * 10) / 10;
 
+// Groups the ONI record into events: at least five overlapping seasons in a row at or beyond
+// +/-0.5 (the usual NOAA definition), then keeps the strongest few by peak value.
+export function findEvents(oni, sign, keep) {
+  const events = [];
+  let run = [];
+  const close = (ongoing) => {
+    if (run.length >= 5) {
+      const peak = run.reduce((best, r) => (sign * r.value > sign * best.value ? r : best));
+      const start = run[0].year;
+      const end = run.at(-1).year;
+      events.push({
+        label: start === end ? String(start) : `${start}–${String(end).slice(2)}`,
+        peak: peak.value,
+        peakSeason: `${peak.season} ${peak.year}`,
+        seasons: run.length,
+        ongoing,
+      });
+    }
+    run = [];
+  };
+  for (const row of oni) {
+    if (sign * row.value >= 0.5) run.push(row);
+    else close(false);
+  }
+  close(true);
+  return events.sort((a, b) => sign * b.peak - sign * a.peak).slice(0, keep);
+}
+
+function compare(oniRows, latestOni) {
+  if (!latestOni) return null;
+  const earlier = oniRows.slice(0, -1).map((r) => r.value);
+  if (latestOni.value >= 0.5) {
+    const higher = earlier.filter((v) => v > latestOni.value).length;
+    return higher === 0
+      ? `The 3-month average of ${latestOni.value.toFixed(1)} °C is the highest in records back to 1950.`
+      : `The 3-month average of ${latestOni.value.toFixed(1)} °C has been exceeded in only ${higher} earlier seasons since 1950.`;
+  }
+  if (latestOni.value <= -0.5) {
+    const lower = earlier.filter((v) => v < latestOni.value).length;
+    return lower === 0
+      ? `The 3-month average of ${latestOni.value.toFixed(1)} °C is the lowest in records back to 1950.`
+      : `The 3-month average of ${latestOni.value.toFixed(1)} °C has been undercut in only ${lower} earlier seasons since 1950.`;
+  }
+  return null;
+}
+
 export async function getEnso() {
   const [weeklyText, oniText, soiText] = await Promise.all([
     fetchText(WEEKLY_URL),
@@ -102,8 +154,16 @@ export async function getEnso() {
   const cutoff = `${Number(latest.date.slice(0, 4)) - HISTORY_YEARS}${latest.date.slice(4)}`;
   const history = weekly.filter((r) => r.date >= cutoff).map((r) => ({ date: r.date, anom: r.anom }));
 
-  const oni = parseOni(oniText).at(-1) ?? null;
+  const oniRows = parseOni(oniText);
+  const oni = oniRows.at(-1) ?? null;
   const soiRows = parseSoi(soiText);
+
+  // How long the current status has held, counted in weekly readings.
+  let weeksInStatus = 0;
+  for (let i = weekly.length - 1; i >= 0; i--) {
+    if (classify(weekly[i].anom).status !== status) break;
+    weeksInStatus++;
+  }
 
   return {
     status,
@@ -119,6 +179,13 @@ export async function getEnso() {
       history,
     },
     oni,
+    weeksInStatus,
+    comparison: compare(oniRows, oni),
+    regions: latest.regions,
+    // Whole ONI record since 1950, one value per overlapping 3-month season, for the long chart.
+    oniSeries: { startYear: oniRows[0]?.year ?? 1950, values: oniRows.map((r) => r.value) },
+    strongestElNinos: findEvents(oniRows, 1, 5),
+    strongestLaNinas: findEvents(oniRows, -1, 3),
     soi: {
       latest: soiRows.at(-1) ?? null,
       history: soiRows.slice(-HISTORY_YEARS * 12),

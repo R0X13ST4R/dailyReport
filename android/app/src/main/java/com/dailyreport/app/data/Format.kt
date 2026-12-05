@@ -40,6 +40,26 @@ object Format {
     fun hoursSince(iso: String?): Long? =
         instant(iso)?.let { Duration.between(it, Instant.now()).toHours() }
 
+    /** "3 h ago", "2 d ago" for a headline's publish time. */
+    fun ago(iso: String?): String {
+        val then = instant(iso) ?: return ""
+        val minutes = Duration.between(then, Instant.now()).toMinutes().coerceAtLeast(0)
+        return when {
+            minutes < 60 -> "$minutes min ago"
+            minutes < 60 * 24 -> "${minutes / 60} h ago"
+            else -> "${minutes / (60 * 24)} d ago"
+        }
+    }
+
+    /** "18:00" -> "6 pm" */
+    fun hour(time: String): String {
+        val h = time.take(2).toIntOrNull() ?: return time
+        val twelve = if (h % 12 == 0) 12 else h % 12
+        return "$twelve ${if (h < 12) "am" else "pm"}"
+    }
+
+    fun whole(value: Double?, unit: String): String = value?.let { "${it.roundToInt()} $unit" } ?: "–"
+
     fun isStale(iso: String?): Boolean = (hoursSince(iso) ?: Long.MAX_VALUE) > STALE_AFTER_HOURS
 
     /** "2026-12-05" -> "Sat" (or "Today" for the current Bowen date). */

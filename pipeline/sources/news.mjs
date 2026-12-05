@@ -3,7 +3,7 @@
 import { fetchText } from '../lib/http.mjs';
 import { parseRssItems } from '../lib/rss.mjs';
 
-const PER_GROUP = 8;
+const PER_GROUP = 10;
 
 const GROUPS = [
   {

@@ -28,7 +28,41 @@ data class Section<T>(
 data class Weather(
     val location: String = "Bowen, QLD",
     val current: CurrentWeather = CurrentWeather(),
+    val hourly: List<HourForecast> = emptyList(),
     val daily: List<DayForecast> = emptyList(),
+    val rain: RainTotals? = null,
+    val sea: Sea? = null,
+)
+
+@Serializable
+data class HourForecast(
+    val time: String = "",
+    val temp: Double? = null,
+    val rainChance: Double? = null,
+    val rainMm: Double? = null,
+    val windKmh: Double? = null,
+    val text: String = "",
+    val icon: String = "cloud",
+)
+
+@Serializable
+data class RainTotals(
+    val last7Mm: Double? = null,
+    val last30Mm: Double? = null,
+    val monthToDateMm: Double? = null,
+    val wettestDay: RainDay? = null,
+    val history: List<RainDay> = emptyList(),
+)
+
+@Serializable
+data class RainDay(val date: String = "", val mm: Double = 0.0)
+
+@Serializable
+data class Sea(
+    val temp: Double? = null,
+    val waveHeightM: Double? = null,
+    val wavePeriodS: Double? = null,
+    val waveDir: String? = null,
 )
 
 @Serializable
@@ -42,6 +76,10 @@ data class CurrentWeather(
     val windKmh: Double? = null,
     val windDir: String = "",
     val precipMm: Double? = null,
+    val gustKmh: Double? = null,
+    val pressureHpa: Double? = null,
+    val dewPoint: Double? = null,
+    val cloudCover: Double? = null,
 )
 
 @Serializable
@@ -56,6 +94,7 @@ data class DayForecast(
     val uvMax: Double? = null,
     val uvLabel: String? = null,
     val windMaxKmh: Double? = null,
+    val gustMaxKmh: Double? = null,
     val sunrise: String = "",
     val sunset: String = "",
 )
@@ -68,7 +107,28 @@ data class Enso(
     val summary: String = "",
     val nino34: Nino34 = Nino34(),
     val oni: Oni? = null,
+    val weeksInStatus: Int = 0,
+    val comparison: String? = null,
+    val regions: List<NinoRegion> = emptyList(),
+    val oniSeries: OniSeries? = null,
+    val strongestElNinos: List<EnsoEvent> = emptyList(),
+    val strongestLaNinas: List<EnsoEvent> = emptyList(),
     val soi: Soi = Soi(),
+)
+
+@Serializable
+data class NinoRegion(val name: String = "", val where: String = "", val anom: Double = 0.0)
+
+@Serializable
+data class OniSeries(val startYear: Int = 1950, val values: List<Double> = emptyList())
+
+@Serializable
+data class EnsoEvent(
+    val label: String = "",
+    val peak: Double = 0.0,
+    val peakSeason: String = "",
+    val seasons: Int = 0,
+    val ongoing: Boolean = false,
 )
 
 @Serializable
@@ -130,6 +190,7 @@ data class Headline(
     val link: String = "",
     val source: String = "",
     val published: String? = null,
+    val image: String? = null,
 )
 
 @Serializable

@@ -22,6 +22,26 @@ function tagText(block, tag) {
   return decodeEntities(value).replace(/\s+/g, ' ').trim();
 }
 
+// Picture supplied by the feed itself (media:content, media:thumbnail or an image enclosure).
+// Inline <img> tags in article bodies are ignored: they are often promo banners.
+function imageUrl(block) {
+  const patterns = [
+    /<media:content\b[^>]*?\burl\s*=\s*["']([^"']+)["']/i,
+    /<media:thumbnail\b[^>]*?\burl\s*=\s*["']([^"']+)["']/i,
+    /<enclosure\b(?=[^>]*\btype\s*=\s*["']image\/)[^>]*?\burl\s*=\s*["']([^"']+)["']/i,
+  ];
+  for (const pattern of patterns) {
+    const m = block.match(pattern);
+    if (!m) continue;
+    let url = decodeEntities(m[1].trim());
+    if (!/^https:\/\//i.test(url)) continue;
+    // BBC thumbnails come at 240px wide; the same path serves a sharper 480px version.
+    url = url.replace(/(ichef\.bbci\.co\.uk\/ace\/standard\/)240\//, '$1480/');
+    return url;
+  }
+  return null;
+}
+
 export function parseRssItems(xml) {
   const items = [];
   for (const m of xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)) {
@@ -35,6 +55,7 @@ export function parseRssItems(xml) {
       title,
       link,
       published: Number.isFinite(time) ? new Date(time).toISOString() : null,
+      image: imageUrl(block),
     });
   }
   return items;
