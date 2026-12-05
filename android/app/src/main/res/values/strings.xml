@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Daily Report</string>
+    <string name="widget_weather_name">Bowen weather</string>
+    <string name="widget_weather_description">Temperature, conditions and rain chance for Bowen.</string>
+    <string name="widget_enso_name">El Nino status</string>
+    <string name="widget_enso_description">El Nino, Neutral or La Nina, with the latest reading and trend.</string>
+    <string name="widget_warnings_name">Warnings and cyclones</string>
+    <string name="widget_warnings_description">Active weather warnings and cyclones for the Bowen area.</string>
+    <string name="widget_summary_name">Daily summary</string>
+    <string name="widget_summary_description">Weather, El Nino, warnings and top headlines together.</string>
+</resources>

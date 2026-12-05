@@ -1,0 +1,13 @@
+{
+  "name": "daily-report-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Nightly job that gathers weather, El Nino, warnings and news into data/report.json",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build-report.mjs"
+  }
+}

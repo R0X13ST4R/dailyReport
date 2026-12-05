@@ -1,0 +1,96 @@
+package com.dailyreport.app.data
+
+import java.time.Duration
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.TextStyle
+import java.util.Locale
+import kotlin.math.roundToInt
+
+/** Small display helpers shared by the app screen and the widgets. */
+object Format {
+
+    private val BOWEN: ZoneId = ZoneId.of("Australia/Brisbane")
+    private val UPDATED = DateTimeFormatter.ofPattern("EEE d MMM, h:mm a", Locale.ENGLISH)
+    private val LONG_DATE = DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.ENGLISH)
+
+    const val STALE_AFTER_HOURS = 36L
+
+    fun degrees(value: Double?): String = value?.let { "${it.roundToInt()}°" } ?: "–"
+
+    fun percent(value: Double?): String = value?.let { "${it.roundToInt()}%" } ?: "–"
+
+    fun millimetres(value: Double?): String = value?.let { String.format(Locale.US, "%.1f mm", it) } ?: "–"
+
+    fun signed(value: Double?): String = value?.let { String.format(Locale.US, "%+.1f", it) } ?: "–"
+
+    fun today(): String = LocalDate.now(BOWEN).format(LONG_DATE)
+
+    private fun instant(iso: String?): Instant? = try {
+        if (iso.isNullOrBlank()) null else Instant.parse(iso)
+    } catch (e: Exception) {
+        null
+    }
+
+    fun updated(iso: String?): String =
+        instant(iso)?.atZone(BOWEN)?.format(UPDATED) ?: "never"
+
+    fun hoursSince(iso: String?): Long? =
+        instant(iso)?.let { Duration.between(it, Instant.now()).toHours() }
+
+    fun isStale(iso: String?): Boolean = (hoursSince(iso) ?: Long.MAX_VALUE) > STALE_AFTER_HOURS
+
+    /** "2026-12-05" -> "Sat" (or "Today" for the current Bowen date). */
+    fun dayName(date: String): String = try {
+        val day = LocalDate.parse(date)
+        if (day == LocalDate.now(BOWEN)) "Today"
+        else day.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.ENGLISH)
+    } catch (e: Exception) {
+        date
+    }
+
+    /** "05:19" -> "5:19 am" */
+    fun clock(time: String): String {
+        val parts = time.split(":")
+        val hour = parts.getOrNull(0)?.toIntOrNull() ?: return time
+        val minute = parts.getOrNull(1) ?: return time
+        val twelve = if (hour % 12 == 0) 12 else hour % 12
+        return "$twelve:$minute ${if (hour < 12) "am" else "pm"}"
+    }
+
+    fun weatherEmoji(icon: String): String = when (icon) {
+        "clear" -> "☀️"
+        "partly" -> "⛅"
+        "cloud" -> "☁️"
+        "fog" -> "🌫️"
+        "drizzle" -> "🌦️"
+        "rain" -> "🌧️"
+        "showers" -> "🌦️"
+        "storm" -> "⛈️"
+        "snow" -> "❄️"
+        else -> "☁️"
+    }
+
+    fun moonEmoji(name: String): String = when (name) {
+        "New moon" -> "🌑"
+        "Waxing crescent" -> "🌒"
+        "First quarter" -> "🌓"
+        "Waxing gibbous" -> "🌔"
+        "Full moon" -> "🌕"
+        "Waning gibbous" -> "🌖"
+        "Last quarter" -> "🌗"
+        "Waning crescent" -> "🌘"
+        else -> "🌙"
+    }
+
+    fun trendArrow(trend: String): String = when (trend) {
+        "rising" -> "↑"
+        "falling" -> "↓"
+        else -> "→"
+    }
+
+    fun ensoTitle(enso: Enso): String =
+        if (enso.strength != null) "${enso.strength} ${enso.status}" else enso.status
+}

@@ -1,0 +1,1721 @@
+{
+ "schema": 1,
+ "generatedAt": "2026-12-04T14:54:49.451Z",
+ "weather": {
+  "fetchedAt": "2026-12-04T14:54:49.451Z",
+  "stale": false,
+  "error": null,
+  "data": {
+   "location": "Bowen, QLD",
+   "current": {
+    "time": "2026-12-05T00:45",
+    "temp": 26.1,
+    "feelsLike": 28.7,
+    "humidity": 81,
+    "text": "Clear",
+    "icon": "clear",
+    "windKmh": 17.2,
+    "windDir": "ESE",
+    "precipMm": 0
+   },
+   "daily": [
+    {
+     "date": "2026-12-05",
+     "text": "Light drizzle",
+     "icon": "drizzle",
+     "max": 31,
+     "min": 25.2,
+     "rainMm": 0.2,
+     "rainChance": 34,
+     "uvMax": 9.65,
+     "uvLabel": "Very high",
+     "windMaxKmh": 24.4,
+     "sunrise": "05:19",
+     "sunset": "18:36"
+    },
+    {
+     "date": "2026-12-06",
+     "text": "Drizzle",
+     "icon": "drizzle",
+     "max": 30.7,
+     "min": 24.4,
+     "rainMm": 1.6,
+     "rainChance": 49,
+     "uvMax": 9.65,
+     "uvLabel": "Very high",
+     "windMaxKmh": 26.3,
+     "sunrise": "05:19",
+     "sunset": "18:36"
+    },
+    {
+     "date": "2026-12-07",
+     "text": "Light drizzle",
+     "icon": "drizzle",
+     "max": 30.2,
+     "min": 24.7,
+     "rainMm": 0.2,
+     "rainChance": 42,
+     "uvMax": 9.65,
+     "uvLabel": "Very high",
+     "windMaxKmh": 23.9,
+     "sunrise": "05:19",
+     "sunset": "18:37"
+    },
+    {
+     "date": "2026-12-08",
+     "text": "Mostly clear",
+     "icon": "clear",
+     "max": 30.9,
+     "min": 24.1,
+     "rainMm": 0,
+     "rainChance": 4,
+     "uvMax": 9.65,
+     "uvLabel": "Very high",
+     "windMaxKmh": 25.8,
+     "sunrise": "05:19",
+     "sunset": "18:37"
+    },
+    {
+     "date": "2026-12-09",
+     "text": "Overcast",
+     "icon": "cloud",
+     "max": 30.6,
+     "min": 23.8,
+     "rainMm": 0,
+     "rainChance": 2,
+     "uvMax": 9.65,
+     "uvLabel": "Very high",
+     "windMaxKmh": 18.1,
+     "sunrise": "05:20",
+     "sunset": "18:38"
+    },
+    {
+     "date": "2026-12-10",
+     "text": "Light drizzle",
+     "icon": "drizzle",
+     "max": 30.2,
+     "min": 26.5,
+     "rainMm": 0.6,
+     "rainChance": 6,
+     "uvMax": 9.7,
+     "uvLabel": "Very high",
+     "windMaxKmh": 16.1,
+     "sunrise": "05:20",
+     "sunset": "18:39"
+    },
+    {
+     "date": "2026-12-11",
+     "text": "Partly cloudy",
+     "icon": "partly",
+     "max": 30.9,
+     "min": 25.4,
+     "rainMm": 0,
+     "rainChance": 6,
+     "uvMax": 9.65,
+     "uvLabel": "Very high",
+     "windMaxKmh": 16.1,
+     "sunrise": "05:20",
+     "sunset": "18:39"
+    }
+   ]
+  }
+ },
+ "enso": {
+  "fetchedAt": "2026-12-04T14:54:49.451Z",
+  "stale": false,
+  "error": null,
+  "data": {
+   "status": "El Nino",
+   "strength": "Very strong",
+   "trend": "steady",
+   "summary": "Very strong El Nino conditions, holding steady. For north Queensland this usually means a later, drier wet season and fewer cyclones than average.",
+   "nino34": {
+    "date": "2026-11-25",
+    "anom": 3.4,
+    "sst": 30.1,
+    "fourWeekAverage": 3.3,
+    "changeOverMonth": 0,
+    "history": [
+     {
+      "date": "2021-12-01",
+      "anom": -0.9
+     },
+     {
+      "date": "2021-12-08",
+      "anom": -1.1
+     },
+     {
+      "date": "2021-12-15",
+      "anom": -1.1
+     },
+     {
+      "date": "2021-12-22",
+      "anom": -1
+     },
+     {
+      "date": "2021-12-29",
+      "anom": -1.1
+     },
+     {
+      "date": "2022-01-05",
+      "anom": -1
+     },
+     {
+      "date": "2022-01-12",
+      "anom": -0.8
+     },
+     {
+      "date": "2022-01-19",
+      "anom": -0.8
+     },
+     {
+      "date": "2022-01-26",
+      "anom": -0.7
+     },
+     {
+      "date": "2022-02-02",
+      "anom": -0.6
+     },
+     {
+      "date": "2022-02-09",
+      "anom": -0.6
+     },
+     {
+      "date": "2022-02-16",
+      "anom": -0.7
+     },
+     {
+      "date": "2022-02-23",
+      "anom": -0.8
+     },
+     {
+      "date": "2022-03-02",
+      "anom": -1
+     },
+     {
+      "date": "2022-03-09",
+      "anom": -0.9
+     },
+     {
+      "date": "2022-03-16",
+      "anom": -1
+     },
+     {
+      "date": "2022-03-23",
+      "anom": -0.9
+     },
+     {
+      "date": "2022-03-30",
+      "anom": -0.8
+     },
+     {
+      "date": "2022-04-06",
+      "anom": -0.9
+     },
+     {
+      "date": "2022-04-13",
+      "anom": -0.9
+     },
+     {
+      "date": "2022-04-20",
+      "anom": -1
+     },
+     {
+      "date": "2022-04-27",
+      "anom": -1.1
+     },
+     {
+      "date": "2022-05-04",
+      "anom": -1.2
+     },
+     {
+      "date": "2022-05-11",
+      "anom": -1.1
+     },
+     {
+      "date": "2022-05-18",
+      "anom": -1.1
+     },
+     {
+      "date": "2022-05-25",
+      "anom": -1
+     },
+     {
+      "date": "2022-06-01",
+      "anom": -0.9
+     },
+     {
+      "date": "2022-06-08",
+      "anom": -0.7
+     },
+     {
+      "date": "2022-06-15",
+      "anom": -0.6
+     },
+     {
+      "date": "2022-06-22",
+      "anom": -0.6
+     },
+     {
+      "date": "2022-06-29",
+      "anom": -0.6
+     },
+     {
+      "date": "2022-07-06",
+      "anom": -0.5
+     },
+     {
+      "date": "2022-07-13",
+      "anom": -0.6
+     },
+     {
+      "date": "2022-07-20",
+      "anom": -0.7
+     },
+     {
+      "date": "2022-07-27",
+      "anom": -0.7
+     },
+     {
+      "date": "2022-08-03",
+      "anom": -1
+     },
+     {
+      "date": "2022-08-10",
+      "anom": -1.1
+     },
+     {
+      "date": "2022-08-17",
+      "anom": -1.2
+     },
+     {
+      "date": "2022-08-24",
+      "anom": -0.9
+     },
+     {
+      "date": "2022-08-31",
+      "anom": -0.8
+     },
+     {
+      "date": "2022-09-07",
+      "anom": -1
+     },
+     {
+      "date": "2022-09-14",
+      "anom": -0.9
+     },
+     {
+      "date": "2022-09-21",
+      "anom": -0.9
+     },
+     {
+      "date": "2022-09-28",
+      "anom": -0.8
+     },
+     {
+      "date": "2022-10-05",
+      "anom": -0.8
+     },
+     {
+      "date": "2022-10-12",
+      "anom": -0.8
+     },
+     {
+      "date": "2022-10-19",
+      "anom": -0.8
+     },
+     {
+      "date": "2022-10-26",
+      "anom": -1
+     },
+     {
+      "date": "2022-11-02",
+      "anom": -1.1
+     },
+     {
+      "date": "2022-11-09",
+      "anom": -1
+     },
+     {
+      "date": "2022-11-16",
+      "anom": -0.8
+     },
+     {
+      "date": "2022-11-23",
+      "anom": -0.8
+     },
+     {
+      "date": "2022-11-30",
+      "anom": -1
+     },
+     {
+      "date": "2022-12-07",
+      "anom": -1
+     },
+     {
+      "date": "2022-12-14",
+      "anom": -0.9
+     },
+     {
+      "date": "2022-12-21",
+      "anom": -0.8
+     },
+     {
+      "date": "2022-12-28",
+      "anom": -0.7
+     },
+     {
+      "date": "2023-01-04",
+      "anom": -0.8
+     },
+     {
+      "date": "2023-01-11",
+      "anom": -0.7
+     },
+     {
+      "date": "2023-01-18",
+      "anom": -0.6
+     },
+     {
+      "date": "2023-01-25",
+      "anom": -0.6
+     },
+     {
+      "date": "2023-02-01",
+      "anom": -0.5
+     },
+     {
+      "date": "2023-02-08",
+      "anom": -0.5
+     },
+     {
+      "date": "2023-02-15",
+      "anom": -0.5
+     },
+     {
+      "date": "2023-02-22",
+      "anom": -0.3
+     },
+     {
+      "date": "2023-03-01",
+      "anom": -0.2
+     },
+     {
+      "date": "2023-03-08",
+      "anom": -0.1
+     },
+     {
+      "date": "2023-03-15",
+      "anom": 0.1
+     },
+     {
+      "date": "2023-03-22",
+      "anom": 0
+     },
+     {
+      "date": "2023-03-29",
+      "anom": 0
+     },
+     {
+      "date": "2023-04-05",
+      "anom": 0
+     },
+     {
+      "date": "2023-04-12",
+      "anom": 0.1
+     },
+     {
+      "date": "2023-04-19",
+      "anom": 0.3
+     },
+     {
+      "date": "2023-04-26",
+      "anom": 0.4
+     },
+     {
+      "date": "2023-05-03",
+      "anom": 0.4
+     },
+     {
+      "date": "2023-05-10",
+      "anom": 0.5
+     },
+     {
+      "date": "2023-05-17",
+      "anom": 0.5
+     },
+     {
+      "date": "2023-05-24",
+      "anom": 0.4
+     },
+     {
+      "date": "2023-05-31",
+      "anom": 0.8
+     },
+     {
+      "date": "2023-06-07",
+      "anom": 0.9
+     },
+     {
+      "date": "2023-06-14",
+      "anom": 0.9
+     },
+     {
+      "date": "2023-06-21",
+      "anom": 1
+     },
+     {
+      "date": "2023-06-28",
+      "anom": 0.9
+     },
+     {
+      "date": "2023-07-05",
+      "anom": 1
+     },
+     {
+      "date": "2023-07-12",
+      "anom": 1.1
+     },
+     {
+      "date": "2023-07-19",
+      "anom": 1.1
+     },
+     {
+      "date": "2023-07-26",
+      "anom": 1.2
+     },
+     {
+      "date": "2023-08-02",
+      "anom": 1.1
+     },
+     {
+      "date": "2023-08-09",
+      "anom": 1.2
+     },
+     {
+      "date": "2023-08-16",
+      "anom": 1.3
+     },
+     {
+      "date": "2023-08-23",
+      "anom": 1.5
+     },
+     {
+      "date": "2023-08-30",
+      "anom": 1.6
+     },
+     {
+      "date": "2023-09-06",
+      "anom": 1.6
+     },
+     {
+      "date": "2023-09-13",
+      "anom": 1.6
+     },
+     {
+      "date": "2023-09-20",
+      "anom": 1.7
+     },
+     {
+      "date": "2023-09-27",
+      "anom": 1.5
+     },
+     {
+      "date": "2023-10-04",
+      "anom": 1.5
+     },
+     {
+      "date": "2023-10-11",
+      "anom": 1.5
+     },
+     {
+      "date": "2023-10-18",
+      "anom": 1.6
+     },
+     {
+      "date": "2023-10-25",
+      "anom": 1.6
+     },
+     {
+      "date": "2023-11-01",
+      "anom": 1.8
+     },
+     {
+      "date": "2023-11-08",
+      "anom": 1.8
+     },
+     {
+      "date": "2023-11-15",
+      "anom": 1.9
+     },
+     {
+      "date": "2023-11-22",
+      "anom": 2.1
+     },
+     {
+      "date": "2023-11-29",
+      "anom": 2
+     },
+     {
+      "date": "2023-12-06",
+      "anom": 1.9
+     },
+     {
+      "date": "2023-12-13",
+      "anom": 2
+     },
+     {
+      "date": "2023-12-20",
+      "anom": 2
+     },
+     {
+      "date": "2023-12-27",
+      "anom": 2
+     },
+     {
+      "date": "2024-01-03",
+      "anom": 1.9
+     },
+     {
+      "date": "2024-01-10",
+      "anom": 1.9
+     },
+     {
+      "date": "2024-01-17",
+      "anom": 1.7
+     },
+     {
+      "date": "2024-01-24",
+      "anom": 1.7
+     },
+     {
+      "date": "2024-01-31",
+      "anom": 1.8
+     },
+     {
+      "date": "2024-02-07",
+      "anom": 1.7
+     },
+     {
+      "date": "2024-02-14",
+      "anom": 1.5
+     },
+     {
+      "date": "2024-02-21",
+      "anom": 1.5
+     },
+     {
+      "date": "2024-02-28",
+      "anom": 1.3
+     },
+     {
+      "date": "2024-03-06",
+      "anom": 1.4
+     },
+     {
+      "date": "2024-03-13",
+      "anom": 1.1
+     },
+     {
+      "date": "2024-03-20",
+      "anom": 1.3
+     },
+     {
+      "date": "2024-03-27",
+      "anom": 1
+     },
+     {
+      "date": "2024-04-03",
+      "anom": 1.2
+     },
+     {
+      "date": "2024-04-10",
+      "anom": 0.9
+     },
+     {
+      "date": "2024-04-17",
+      "anom": 0.7
+     },
+     {
+      "date": "2024-04-24",
+      "anom": 0.8
+     },
+     {
+      "date": "2024-05-01",
+      "anom": 0.5
+     },
+     {
+      "date": "2024-05-08",
+      "anom": 0.3
+     },
+     {
+      "date": "2024-05-15",
+      "anom": 0.2
+     },
+     {
+      "date": "2024-05-22",
+      "anom": 0.2
+     },
+     {
+      "date": "2024-05-29",
+      "anom": 0.1
+     },
+     {
+      "date": "2024-06-05",
+      "anom": 0.1
+     },
+     {
+      "date": "2024-06-12",
+      "anom": 0
+     },
+     {
+      "date": "2024-06-19",
+      "anom": 0.3
+     },
+     {
+      "date": "2024-06-26",
+      "anom": 0.4
+     },
+     {
+      "date": "2024-07-03",
+      "anom": 0.3
+     },
+     {
+      "date": "2024-07-10",
+      "anom": 0.3
+     },
+     {
+      "date": "2024-07-17",
+      "anom": 0.2
+     },
+     {
+      "date": "2024-07-24",
+      "anom": 0.1
+     },
+     {
+      "date": "2024-07-31",
+      "anom": -0.2
+     },
+     {
+      "date": "2024-08-07",
+      "anom": 0
+     },
+     {
+      "date": "2024-08-14",
+      "anom": -0.1
+     },
+     {
+      "date": "2024-08-21",
+      "anom": 0
+     },
+     {
+      "date": "2024-08-28",
+      "anom": -0.2
+     },
+     {
+      "date": "2024-09-04",
+      "anom": -0.1
+     },
+     {
+      "date": "2024-09-11",
+      "anom": -0.2
+     },
+     {
+      "date": "2024-09-18",
+      "anom": -0.5
+     },
+     {
+      "date": "2024-09-25",
+      "anom": -0.2
+     },
+     {
+      "date": "2024-10-02",
+      "anom": -0.3
+     },
+     {
+      "date": "2024-10-09",
+      "anom": -0.5
+     },
+     {
+      "date": "2024-10-16",
+      "anom": -0.3
+     },
+     {
+      "date": "2024-10-23",
+      "anom": -0.5
+     },
+     {
+      "date": "2024-10-30",
+      "anom": -0.2
+     },
+     {
+      "date": "2024-11-06",
+      "anom": -0.3
+     },
+     {
+      "date": "2024-11-13",
+      "anom": 0
+     },
+     {
+      "date": "2024-11-20",
+      "anom": -0.1
+     },
+     {
+      "date": "2024-11-27",
+      "anom": -0.3
+     },
+     {
+      "date": "2024-12-04",
+      "anom": -0.3
+     },
+     {
+      "date": "2024-12-11",
+      "anom": -0.6
+     },
+     {
+      "date": "2024-12-18",
+      "anom": -0.8
+     },
+     {
+      "date": "2024-12-25",
+      "anom": -1.1
+     },
+     {
+      "date": "2025-01-01",
+      "anom": -0.7
+     },
+     {
+      "date": "2025-01-08",
+      "anom": -0.7
+     },
+     {
+      "date": "2025-01-15",
+      "anom": -0.6
+     },
+     {
+      "date": "2025-01-22",
+      "anom": -0.9
+     },
+     {
+      "date": "2025-01-29",
+      "anom": -0.8
+     },
+     {
+      "date": "2025-02-05",
+      "anom": -0.6
+     },
+     {
+      "date": "2025-02-12",
+      "anom": -0.3
+     },
+     {
+      "date": "2025-02-19",
+      "anom": -0.3
+     },
+     {
+      "date": "2025-02-26",
+      "anom": -0.2
+     },
+     {
+      "date": "2025-03-05",
+      "anom": 0
+     },
+     {
+      "date": "2025-03-12",
+      "anom": 0.3
+     },
+     {
+      "date": "2025-03-19",
+      "anom": -0.1
+     },
+     {
+      "date": "2025-03-26",
+      "anom": 0.2
+     },
+     {
+      "date": "2025-04-02",
+      "anom": -0.1
+     },
+     {
+      "date": "2025-04-09",
+      "anom": -0.1
+     },
+     {
+      "date": "2025-04-16",
+      "anom": -0.2
+     },
+     {
+      "date": "2025-04-23",
+      "anom": 0
+     },
+     {
+      "date": "2025-04-30",
+      "anom": -0.1
+     },
+     {
+      "date": "2025-05-07",
+      "anom": 0.1
+     },
+     {
+      "date": "2025-05-14",
+      "anom": -0.1
+     },
+     {
+      "date": "2025-05-21",
+      "anom": -0.2
+     },
+     {
+      "date": "2025-05-28",
+      "anom": -0.1
+     },
+     {
+      "date": "2025-06-04",
+      "anom": 0
+     },
+     {
+      "date": "2025-06-11",
+      "anom": 0
+     },
+     {
+      "date": "2025-06-18",
+      "anom": 0.2
+     },
+     {
+      "date": "2025-06-25",
+      "anom": 0.1
+     },
+     {
+      "date": "2025-07-02",
+      "anom": 0
+     },
+     {
+      "date": "2025-07-09",
+      "anom": 0.1
+     },
+     {
+      "date": "2025-07-16",
+      "anom": -0.2
+     },
+     {
+      "date": "2025-07-23",
+      "anom": -0.2
+     },
+     {
+      "date": "2025-07-30",
+      "anom": -0.3
+     },
+     {
+      "date": "2025-08-06",
+      "anom": -0.3
+     },
+     {
+      "date": "2025-08-13",
+      "anom": -0.3
+     },
+     {
+      "date": "2025-08-20",
+      "anom": -0.4
+     },
+     {
+      "date": "2025-08-27",
+      "anom": -0.4
+     },
+     {
+      "date": "2025-09-03",
+      "anom": -0.3
+     },
+     {
+      "date": "2025-09-10",
+      "anom": -0.5
+     },
+     {
+      "date": "2025-09-17",
+      "anom": -0.4
+     },
+     {
+      "date": "2025-09-24",
+      "anom": -0.5
+     },
+     {
+      "date": "2025-10-01",
+      "anom": -0.5
+     },
+     {
+      "date": "2025-10-08",
+      "anom": -0.3
+     },
+     {
+      "date": "2025-10-15",
+      "anom": -0.6
+     },
+     {
+      "date": "2025-10-22",
+      "anom": -0.6
+     },
+     {
+      "date": "2025-10-29",
+      "anom": -0.6
+     },
+     {
+      "date": "2025-11-05",
+      "anom": -0.7
+     },
+     {
+      "date": "2025-11-12",
+      "anom": -0.8
+     },
+     {
+      "date": "2025-11-19",
+      "anom": -0.8
+     },
+     {
+      "date": "2025-11-26",
+      "anom": -0.6
+     },
+     {
+      "date": "2025-12-03",
+      "anom": -0.5
+     },
+     {
+      "date": "2025-12-10",
+      "anom": -0.7
+     },
+     {
+      "date": "2025-12-17",
+      "anom": -0.7
+     },
+     {
+      "date": "2025-12-24",
+      "anom": -0.7
+     },
+     {
+      "date": "2025-12-31",
+      "anom": -0.6
+     },
+     {
+      "date": "2026-01-07",
+      "anom": -0.7
+     },
+     {
+      "date": "2026-01-14",
+      "anom": -0.6
+     },
+     {
+      "date": "2026-01-21",
+      "anom": -0.4
+     },
+     {
+      "date": "2026-01-28",
+      "anom": -0.5
+     },
+     {
+      "date": "2026-02-04",
+      "anom": -0.4
+     },
+     {
+      "date": "2026-02-11",
+      "anom": -0.2
+     },
+     {
+      "date": "2026-02-18",
+      "anom": -0.1
+     },
+     {
+      "date": "2026-02-25",
+      "anom": -0.1
+     },
+     {
+      "date": "2026-03-04",
+      "anom": -0.1
+     },
+     {
+      "date": "2026-03-11",
+      "anom": -0.1
+     },
+     {
+      "date": "2026-03-18",
+      "anom": 0
+     },
+     {
+      "date": "2026-03-25",
+      "anom": 0.1
+     },
+     {
+      "date": "2026-04-01",
+      "anom": 0.1
+     },
+     {
+      "date": "2026-04-08",
+      "anom": 0.2
+     },
+     {
+      "date": "2026-04-15",
+      "anom": 0.5
+     },
+     {
+      "date": "2026-04-22",
+      "anom": 0.8
+     },
+     {
+      "date": "2026-04-29",
+      "anom": 0.9
+     },
+     {
+      "date": "2026-05-06",
+      "anom": 0.8
+     },
+     {
+      "date": "2026-05-13",
+      "anom": 0.9
+     },
+     {
+      "date": "2026-05-20",
+      "anom": 0.9
+     },
+     {
+      "date": "2026-05-27",
+      "anom": 1
+     },
+     {
+      "date": "2026-06-03",
+      "anom": 1.3
+     },
+     {
+      "date": "2026-06-10",
+      "anom": 1.5
+     },
+     {
+      "date": "2026-06-17",
+      "anom": 1.7
+     },
+     {
+      "date": "2026-06-24",
+      "anom": 1.8
+     },
+     {
+      "date": "2026-07-01",
+      "anom": 1.7
+     },
+     {
+      "date": "2026-07-08",
+      "anom": 2
+     },
+     {
+      "date": "2026-07-15",
+      "anom": 2.1
+     },
+     {
+      "date": "2026-07-22",
+      "anom": 2.2
+     },
+     {
+      "date": "2026-07-29",
+      "anom": 2.4
+     },
+     {
+      "date": "2026-08-05",
+      "anom": 2.5
+     },
+     {
+      "date": "2026-08-12",
+      "anom": 2.6
+     },
+     {
+      "date": "2026-08-19",
+      "anom": 2.6
+     },
+     {
+      "date": "2026-08-26",
+      "anom": 2.6
+     },
+     {
+      "date": "2026-09-02",
+      "anom": 2.8
+     },
+     {
+      "date": "2026-09-09",
+      "anom": 2.8
+     },
+     {
+      "date": "2026-09-16",
+      "anom": 3
+     },
+     {
+      "date": "2026-09-23",
+      "anom": 3.1
+     },
+     {
+      "date": "2026-09-30",
+      "anom": 3.2
+     },
+     {
+      "date": "2026-10-07",
+      "anom": 3.2
+     },
+     {
+      "date": "2026-10-14",
+      "anom": 3.2
+     },
+     {
+      "date": "2026-10-21",
+      "anom": 3.3
+     },
+     {
+      "date": "2026-10-28",
+      "anom": 3.4
+     },
+     {
+      "date": "2026-11-04",
+      "anom": 3.3
+     },
+     {
+      "date": "2026-11-11",
+      "anom": 3.2
+     },
+     {
+      "date": "2026-11-18",
+      "anom": 3.3
+     },
+     {
+      "date": "2026-11-25",
+      "anom": 3.4
+     }
+    ]
+   },
+   "oni": {
+    "season": "SON",
+    "year": 2026,
+    "value": 2.73
+   },
+   "soi": {
+    "latest": {
+     "month": "2026-11",
+     "value": -1.1
+    },
+    "history": [
+     {
+      "month": "2021-12",
+      "value": 1.5
+     },
+     {
+      "month": "2022-01",
+      "value": 0.5
+     },
+     {
+      "month": "2022-02",
+      "value": 1.1
+     },
+     {
+      "month": "2022-03",
+      "value": 1.8
+     },
+     {
+      "month": "2022-04",
+      "value": 1.7
+     },
+     {
+      "month": "2022-05",
+      "value": 1.4
+     },
+     {
+      "month": "2022-06",
+      "value": 1.7
+     },
+     {
+      "month": "2022-07",
+      "value": 0.8
+     },
+     {
+      "month": "2022-08",
+      "value": 1
+     },
+     {
+      "month": "2022-09",
+      "value": 1.6
+     },
+     {
+      "month": "2022-10",
+      "value": 1.7
+     },
+     {
+      "month": "2022-11",
+      "value": 0.3
+     },
+     {
+      "month": "2022-12",
+      "value": 2.1
+     },
+     {
+      "month": "2023-01",
+      "value": 1.4
+     },
+     {
+      "month": "2023-02",
+      "value": 1.4
+     },
+     {
+      "month": "2023-03",
+      "value": 0.2
+     },
+     {
+      "month": "2023-04",
+      "value": 0.2
+     },
+     {
+      "month": "2023-05",
+      "value": -1
+     },
+     {
+      "month": "2023-06",
+      "value": 0.3
+     },
+     {
+      "month": "2023-07",
+      "value": -0.3
+     },
+     {
+      "month": "2023-08",
+      "value": -0.8
+     },
+     {
+      "month": "2023-09",
+      "value": -1.3
+     },
+     {
+      "month": "2023-10",
+      "value": -0.5
+     },
+     {
+      "month": "2023-11",
+      "value": -0.8
+     },
+     {
+      "month": "2023-12",
+      "value": -0.2
+     },
+     {
+      "month": "2024-01",
+      "value": 0.5
+     },
+     {
+      "month": "2024-02",
+      "value": -1.4
+     },
+     {
+      "month": "2024-03",
+      "value": 0.4
+     },
+     {
+      "month": "2024-04",
+      "value": -0.2
+     },
+     {
+      "month": "2024-05",
+      "value": 0.5
+     },
+     {
+      "month": "2024-06",
+      "value": 0
+     },
+     {
+      "month": "2024-07",
+      "value": -0.7
+     },
+     {
+      "month": "2024-08",
+      "value": 0.9
+     },
+     {
+      "month": "2024-09",
+      "value": -0.1
+     },
+     {
+      "month": "2024-10",
+      "value": 0.5
+     },
+     {
+      "month": "2024-11",
+      "value": 0.5
+     },
+     {
+      "month": "2024-12",
+      "value": 1.2
+     },
+     {
+      "month": "2025-01",
+      "value": 0.2
+     },
+     {
+      "month": "2025-02",
+      "value": 0.5
+     },
+     {
+      "month": "2025-03",
+      "value": 1.7
+     },
+     {
+      "month": "2025-04",
+      "value": 0.5
+     },
+     {
+      "month": "2025-05",
+      "value": 0.4
+     },
+     {
+      "month": "2025-06",
+      "value": 0.3
+     },
+     {
+      "month": "2025-07",
+      "value": 0.6
+     },
+     {
+      "month": "2025-08",
+      "value": 0.4
+     },
+     {
+      "month": "2025-09",
+      "value": 0
+     },
+     {
+      "month": "2025-10",
+      "value": 1.1
+     },
+     {
+      "month": "2025-11",
+      "value": 1.1
+     },
+     {
+      "month": "2025-12",
+      "value": 0
+     },
+     {
+      "month": "2026-01",
+      "value": 1.1
+     },
+     {
+      "month": "2026-02",
+      "value": 1.4
+     },
+     {
+      "month": "2026-03",
+      "value": 1.2
+     },
+     {
+      "month": "2026-04",
+      "value": -0.6
+     },
+     {
+      "month": "2026-05",
+      "value": -0.9
+     },
+     {
+      "month": "2026-06",
+      "value": -1.4
+     },
+     {
+      "month": "2026-07",
+      "value": -2.4
+     },
+     {
+      "month": "2026-08",
+      "value": -1.1
+     },
+     {
+      "month": "2026-09",
+      "value": -2
+     },
+     {
+      "month": "2026-10",
+      "value": -1.1
+     },
+     {
+      "month": "2026-11",
+      "value": -1.1
+     }
+    ]
+   }
+  }
+ },
+ "warnings": {
+  "fetchedAt": "2026-12-04T14:54:49.451Z",
+  "stale": false,
+  "error": null,
+  "data": {
+   "page": "http://www.bom.gov.au/qld/warnings/",
+   "total": 9,
+   "relevantCount": 1,
+   "cycloneCount": 0,
+   "relevant": [
+    {
+     "title": "Heatwave Warning (QLD)",
+     "link": "http://www.bom.gov.au/qld/warnings/heatwave.shtml",
+     "issued": "2026-12-04T03:49:19.000Z",
+     "local": false,
+     "statewide": true,
+     "cyclone": false,
+     "cancelled": false
+    }
+   ],
+   "other": [
+    {
+     "title": "Minor Flood Warning for the Lower Condamine River",
+     "link": "http://www.bom.gov.au/qld/warnings/flood/lower-condamine.shtml",
+     "issued": "2026-12-04T00:07:47.000Z",
+     "local": false,
+     "statewide": false,
+     "cyclone": false,
+     "cancelled": false
+    },
+    {
+     "title": "Minor Flood Warning for the Upper Balonne River",
+     "link": "http://www.bom.gov.au/qld/warnings/flood/upper-balonne-and-maranoa-rivers.shtml",
+     "issued": "2026-12-04T01:03:45.000Z",
+     "local": false,
+     "statewide": false,
+     "cyclone": false,
+     "cancelled": false
+    },
+    {
+     "title": "Final Flood Warning for the Macintyre River",
+     "link": "http://www.bom.gov.au/qld/warnings/flood/border-rivers.shtml",
+     "issued": "2026-12-02T06:32:35.000Z",
+     "local": false,
+     "statewide": false,
+     "cyclone": false,
+     "cancelled": true
+    },
+    {
+     "title": "Initial Minor Flood Warning for the Moonie River",
+     "link": "http://www.bom.gov.au/qld/warnings/flood/moonie-river.shtml",
+     "issued": "2026-12-03T22:07:33.000Z",
+     "local": false,
+     "statewide": false,
+     "cyclone": false,
+     "cancelled": false
+    },
+    {
+     "title": "Minor Flood Warning for the Paroo River (QLD)",
+     "link": "http://www.bom.gov.au/qld/warnings/flood/paroo-river.shtml",
+     "issued": "2026-12-04T02:52:39.000Z",
+     "local": false,
+     "statewide": false,
+     "cyclone": false,
+     "cancelled": false
+    },
+    {
+     "title": "Moderate Flood Warning for the Bulloo River",
+     "link": "http://www.bom.gov.au/qld/warnings/flood/bulloo-river.shtml",
+     "issued": "2026-12-04T01:45:46.000Z",
+     "local": false,
+     "statewide": false,
+     "cyclone": false,
+     "cancelled": false
+    },
+    {
+     "title": "Final Flood Warning for the Barcoo River and Cooper Creek",
+     "link": "http://www.bom.gov.au/qld/warnings/flood/thomson-barcoo-cooper.shtml",
+     "issued": "2026-12-02T03:52:44.000Z",
+     "local": false,
+     "statewide": false,
+     "cyclone": false,
+     "cancelled": true
+    },
+    {
+     "title": "Final Flood Warning for the Diamantina River",
+     "link": "http://www.bom.gov.au/qld/warnings/flood/diamantina-river.shtml",
+     "issued": "2026-12-03T03:55:40.000Z",
+     "local": false,
+     "statewide": false,
+     "cyclone": false,
+     "cancelled": true
+    }
+   ]
+  }
+ },
+ "news": {
+  "fetchedAt": "2026-12-04T14:54:49.451Z",
+  "stale": false,
+  "error": null,
+  "data": {
+   "groups": [
+    {
+     "id": "australia",
+     "title": "Australia",
+     "items": [
+      {
+       "title": "Man who lunged at Chris Hemsworth charged with public nuisance",
+       "link": "https://www.abc.net.au/news/2026-12-04/man-charged-over-allegedly-jumping-at-chris-hemsworth/107464626",
+       "published": "2026-12-04T12:00:37.000Z",
+       "source": "ABC News"
+      },
+      {
+       "title": "Australian grocery giant Woolworths misled customers with fake discounts, court rules",
+       "link": "https://www.bbc.co.uk/news/articles/ckgj3wdp62glo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-04T05:10:30.000Z",
+       "source": "BBC News"
+      },
+      {
+       "title": "Ex-husband and in-laws guilty of killing Hong Kong influencer Abby Choi",
+       "link": "https://www.abc.net.au/news/2026-12-04/abby-choi-killers-found-guilty/107464492",
+       "published": "2026-12-04T10:50:31.000Z",
+       "source": "ABC News"
+      },
+      {
+       "title": "Grace Tame says Murdoch nephew's resignation after rape comments is 'vindication'",
+       "link": "https://www.bbc.co.uk/news/articles/cr15e0g0gwggo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-03T23:15:32.000Z",
+       "source": "BBC News"
+      },
+      {
+       "title": "Alleged DV attack reignites remote NT police station stoush",
+       "link": "https://www.abc.net.au/news/2026-12-04/scrymgour-demands-alpurrurulam-police-presence-after-alleged-dv/107455086",
+       "published": "2026-12-04T09:37:49.000Z",
+       "source": "ABC News"
+      },
+      {
+       "title": "England 'asked cameras to look for 2017-18 Ashes ball-tampering'",
+       "link": "https://www.bbc.co.uk/sport/cricket/articles/ckq6ev4nzgqqo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-03T09:16:36.000Z",
+       "source": "BBC News"
+      },
+      {
+       "title": "Five dead in incident at Russian nuclear centre, authorities say",
+       "link": "https://www.abc.net.au/news/2026-12-04/emergency-incident-at-russian-nuclear-research-centre-in-sarov/107464422",
+       "published": "2026-12-04T09:29:49.000Z",
+       "source": "ABC News"
+      },
+      {
+       "title": "Australian soldier awarded highest military honour for 'acts of gallantry' in Afghanistan",
+       "link": "https://www.bbc.co.uk/news/articles/cmvg2k2jv82vo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-03T01:06:20.000Z",
+       "source": "BBC News"
+      }
+     ]
+    },
+    {
+     "id": "world",
+     "title": "World",
+     "items": [
+      {
+       "title": "Trump defends Jensen Huang day after Nvidia CEO's grilling in Congress",
+       "link": "https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-04T14:36:12.000Z",
+       "source": "BBC News"
+      },
+      {
+       "title": "US-backed peacekeeping force to enter Gaza: What are the risks?",
+       "link": "https://www.aljazeera.com/news/2026/12/4/us-backed-peacekeeping-force-to-enter-gaza-what-are-the-risks?traffic_source=rss",
+       "published": "2026-12-04T14:06:02.000Z",
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "What we know about deadly accident at Russian nuclear centre",
+       "link": "https://www.bbc.co.uk/news/videos/cqkgmkv87g0vo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-04T14:19:25.000Z",
+       "source": "BBC News"
+      },
+      {
+       "title": "UK, France ambassadors summoned by Russia after ‘fake’ call",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/4/uk-france-ambassadors-summoned-by-russia-after-fake-call?traffic_source=rss",
+       "published": "2026-12-04T13:40:23.000Z",
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Remains of another 21 infants found at former mother-and-baby home",
+       "link": "https://www.bbc.co.uk/news/articles/c6jrezve7yw5o?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-04T13:37:02.000Z",
+       "source": "BBC News"
+      },
+      {
+       "title": "Russia lost 68,000 soldiers in November to gain 20sq km of Ukraine",
+       "link": "https://www.aljazeera.com/news/2026/12/4/russia-lost-68000-soldiers-in-november-to-gain-20sq-km-of-ukraine?traffic_source=rss",
+       "published": "2026-12-04T13:32:28.000Z",
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Five killed in explosives accident at Russian nuclear centre, officials say",
+       "link": "https://www.bbc.co.uk/news/articles/c8zx9325q13eo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-04T13:27:11.000Z",
+       "source": "BBC News"
+      },
+      {
+       "title": "Tech giants sound alarm over encryption tech: What you need to know",
+       "link": "https://www.aljazeera.com/news/2026/12/4/tech-giants-sound-alarm-over-encryption-tech-what-you-need-to-know?traffic_source=rss",
+       "published": "2026-12-04T13:23:17.000Z",
+       "source": "Al Jazeera"
+      }
+     ]
+    },
+    {
+     "id": "climate",
+     "title": "Weather & climate",
+     "items": [
+      {
+       "title": "Two people and dog rescued from fast moving floodwaters in Arizona",
+       "link": "https://www.bbc.co.uk/news/videos/c6lywzeeryxyo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-04T14:52:51.000Z",
+       "source": "BBC News"
+      },
+      {
+       "title": "Climate change has made powerful El Niño ‘6.5 times more likely’",
+       "link": "https://www.carbonbrief.org/climate-change-has-made-powerful-el-nino-6-5-times-more-likely",
+       "published": "2026-12-01T13:12:09.000Z",
+       "source": "Carbon Brief"
+      },
+      {
+       "title": "Dolphin sightings off west coast of Scotland reach record levels",
+       "link": "https://www.bbc.co.uk/news/articles/cxnv4g5n9qd9o?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-04T11:56:19.000Z",
+       "source": "BBC News"
+      },
+      {
+       "title": "Q&A: What does right-wing victory in Spain mean for climate and energy?",
+       "link": "https://www.carbonbrief.org/qa-what-does-right-wing-victory-in-spain-mean-for-climate-and-energy",
+       "published": "2026-11-30T16:53:56.000Z",
+       "source": "Carbon Brief"
+      },
+      {
+       "title": "'I can't go home', Nepal flood survivor recalls",
+       "link": "https://www.bbc.co.uk/news/videos/cj5y15zz9kp2o?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-04T11:37:49.000Z",
+       "source": "BBC News"
+      },
+      {
+       "title": "‘Sinking’ African megacities will expose seven million people to flooding by 2050",
+       "link": "https://www.carbonbrief.org/sinking-african-megacities-will-expose-seven-million-people-to-flooding-by-2050",
+       "published": "2026-11-27T19:00:00.000Z",
+       "source": "Carbon Brief"
+      },
+      {
+       "title": "Dolphin sightings hit record levels off west coast of Scotland",
+       "link": "https://www.bbc.co.uk/news/videos/c64gn3jd7gglo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-04T11:36:23.000Z",
+       "source": "BBC News"
+      },
+      {
+       "title": "Media reaction: Who is to blame for COP31 ‘failure’?",
+       "link": "https://www.carbonbrief.org/media-reaction-who-is-to-blame-for-cop31-failure",
+       "published": "2026-11-25T16:09:13.000Z",
+       "source": "Carbon Brief"
+      }
+     ]
+    }
+   ],
+   "feedErrors": []
+  }
+ },
+ "moon": {
+  "fetchedAt": "2026-12-04T14:54:49.451Z",
+  "stale": false,
+  "error": null,
+  "data": {
+   "name": "Waning crescent",
+   "fraction": 0.837,
+   "illumination": 24,
+   "ageDays": 24.7,
+   "daysToFull": 20,
+   "daysToNew": 5
+  }
+ }
+}
