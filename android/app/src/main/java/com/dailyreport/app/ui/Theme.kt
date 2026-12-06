@@ -1,17 +1,16 @@
 package com.dailyreport.app.ui
 
-import android.content.Context
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Typography
+import androidx.compose.ui.text.PlatformTextStyle
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 
 /** One complete set of colours for the app. */
 class Look(
-    val matte: Boolean,
     val background: Color,
     val card: Color,
     val cardRaised: Color,
@@ -25,13 +24,9 @@ class Look(
     val rain: Color,
 )
 
-/** The looks on offer and which one is in use. The choice is remembered on the phone. */
+/** The app's colours, kept in one place. */
 object Looks {
-    private const val PREFS = "settings"
-    private const val KEY = "matte"
-
     val Classic = Look(
-        matte = false,
         background = Color(0xFF0B0E13),
         card = Color(0xFF151A22),
         cardRaised = Color(0xFF1D242E),
@@ -45,35 +40,7 @@ object Looks {
         rain = Color(0xFF4CA6FF),
     )
 
-    /** Neutral greys with no blue tint and soft, dusty colours: nothing glows, nothing shines. */
-    val Matte = Look(
-        matte = true,
-        background = Color(0xFF111111),
-        card = Color(0xFF1B1B1B),
-        cardRaised = Color(0xFF262626),
-        text = Color(0xFFE0E0E0),
-        muted = Color(0xFF8A8A8A),
-        accent = Color(0xFF8FB0CC),
-        warm = Color(0xFFD4996A),
-        cool = Color(0xFF7C9FC7),
-        calm = Color(0xFF8DB592),
-        alert = Color(0xFFD07070),
-        rain = Color(0xFF7C9FC7),
-    )
-
-    /** Reading this while drawing makes the screen redraw when the look changes. */
-    var current: Look by mutableStateOf(Classic)
-        private set
-
-    fun load(context: Context) {
-        val matte = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY, false)
-        current = if (matte) Matte else Classic
-    }
-
-    fun toggle(context: Context) {
-        current = if (current.matte) Classic else Matte
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY, current.matte).apply()
-    }
+    val current: Look = Classic
 }
 
 /** The colours of the look in use. Every screen and widget takes its colours from here. */
@@ -107,5 +74,16 @@ fun DailyReportTheme(content: @Composable () -> Unit) {
         onSurface = Palette.Text,
         error = Palette.Alert,
     )
-    MaterialTheme(colorScheme = scheme, content = content)
+    // Material's default gives every line of text the spacing meant for 16 sp body text, which
+    // leaves small print with gaping lines and large numbers cramped. This ties line spacing to
+    // the size of the text and removes the extra letter spacing and font padding.
+    val base = Typography()
+    val typography = base.copy(
+        bodyLarge = base.bodyLarge.copy(
+            lineHeight = 1.3.em,
+            letterSpacing = 0.sp,
+            platformStyle = PlatformTextStyle(includeFontPadding = false),
+        ),
+    )
+    MaterialTheme(colorScheme = scheme, typography = typography, content = content)
 }

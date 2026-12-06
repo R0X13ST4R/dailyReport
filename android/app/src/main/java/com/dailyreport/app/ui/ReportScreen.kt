@@ -22,6 +22,16 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import com.dailyreport.app.widget.updateAllWidgets
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.text.font.FontFamily
@@ -95,8 +105,8 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
             HorizontalPager(state = pager, modifier = Modifier.fillMaxSize(), verticalAlignment = Alignment.Top) { page ->
                 val scroll = rememberScrollState()
                 Column(
-                    Modifier.fillMaxSize().verticalScroll(scroll).padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 16.dp, vertical = 14.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
                     if (page == TAB_HEALTH) {
                         // Health and water data live on the phone, so this works without a report.
@@ -125,29 +135,9 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
 
 @Composable
 private fun Header(report: Report?, error: String?) {
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val matte = Looks.current.matte
-    Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 4.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(Format.today(), color = Palette.Text, fontSize = 22.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-            // Switches between the classic and matte looks; the widgets follow.
-            Text(
-                if (matte) "Matte" else "Classic",
-                color = Palette.Muted,
-                fontSize = 11.sp,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier
-                    .clip(RoundedCornerShape(50))
-                    .border(1.dp, Palette.Muted.copy(alpha = 0.4f), RoundedCornerShape(50))
-                    .clickable {
-                        Looks.toggle(context)
-                        scope.launch { updateAllWidgets(context) }
-                    }
-                    .padding(horizontal = 12.dp, vertical = 6.dp),
-            )
-        }
-        Text("Updated ${Format.updated(report?.generatedAt)}", color = Palette.Muted, fontSize = 12.sp)
+    Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 6.dp)) {
+        Text(Format.today(), color = Palette.Text, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+        Text("Updated ${Format.updated(report?.generatedAt)}", color = Palette.Muted, fontSize = 12.sp, modifier = Modifier.padding(top = 2.dp))
         if (report != null && Format.isStale(report.generatedAt)) {
             Notice("This report is more than ${Format.STALE_AFTER_HOURS} hours old.")
         }
@@ -179,32 +169,46 @@ internal fun Card(
     onClick: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val matte = Looks.current.matte
-    // Matte cards are flatter: squarer corners, a hairline edge, and only a whisper of colour when tinted.
-    val shape = RoundedCornerShape(if (matte) 12.dp else 20.dp)
+    // Explanations inside a titled card stay hidden until its small "i" is tapped.
+    val notes = remember { NoteHolder() }
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(shape)
+            .clip(RoundedCornerShape(22.dp))
             .background(Palette.Card)
-            .background(tint?.copy(alpha = if (matte) 0.10f else 0.16f) ?: Color.Transparent)
-            .then(if (matte) Modifier.border(1.dp, Color.White.copy(alpha = 0.06f), shape) else Modifier)
+            .background(tint?.copy(alpha = 0.14f) ?: Color.Transparent)
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-            .padding(16.dp),
+            .padding(18.dp),
     ) {
         if (title != null) {
-            Row(Modifier.fillMaxWidth().padding(bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().padding(bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     title.uppercase(),
                     color = Palette.Muted,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Medium,
+                    letterSpacing = 0.9.sp,
                     modifier = Modifier.weight(1f),
                 )
                 if (stale) Text("not updated last night", color = Palette.Warm, fontSize = 11.sp)
+                if (notes.has) {
+                    Box(
+                        Modifier
+                            .padding(start = 8.dp)
+                            .size(22.dp)
+                            .clip(CircleShape)
+                            .background(if (notes.open) Palette.Accent else Palette.CardRaised)
+                            .clickable { notes.open = !notes.open },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("i", color = if (notes.open) Palette.Background else Palette.Muted, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    }
+                }
             }
         }
-        content()
+        CompositionLocalProvider(LocalNotes provides if (title != null) notes else null) {
+            content()
+        }
     }
 }
 
@@ -229,9 +233,23 @@ internal fun StatRow(vararg stats: Pair<String, String>) {
     }
 }
 
+/** Whether a card has explanations, and whether they are showing. */
+internal class NoteHolder {
+    var has by mutableStateOf(false)
+    var open by mutableStateOf(false)
+}
+
+internal val LocalNotes = compositionLocalOf<NoteHolder?> { null }
+
+/** A line of explanation. Inside a titled card it only shows once the card's "i" has been tapped. */
 @Composable
 internal fun Caption(text: String) {
-    Text(text, color = Palette.Muted, fontSize = 11.sp, modifier = Modifier.padding(top = 8.dp))
+    val holder = LocalNotes.current
+    if (holder != null) {
+        SideEffect { holder.has = true }
+        if (!holder.open) return
+    }
+    Text(text, color = Palette.Muted, fontSize = 12.sp, modifier = Modifier.padding(top = 10.dp))
 }
 
 @Composable

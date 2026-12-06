@@ -147,7 +147,7 @@ private fun ColumnScope.WaterContent(today: Int, goal: Int, week: List<Int>, str
             if (!size.isShort) WidgetLabel("Water today")
             WidgetText(Format.litres(today), size = if (size.isShort) 20.sp else 26.sp, color = amountColor, bold = true)
             WidgetText(
-                if (reached) "Goal reached 🎉" else "of ${Format.litres(goal)} · ${(fraction * 100).toInt()}%",
+                if (reached) "Goal reached" else "of ${Format.litres(goal)} · ${(fraction * 100).toInt()}%",
                 size = 12.sp,
                 color = Palette.Muted,
             )
@@ -206,7 +206,7 @@ class MoonWidgetReceiver : GlanceAppWidgetReceiver() {
 @Composable
 private fun ColumnScope.MoonContent(moon: Moon?, size: DpSize) {
     if (moon == null) {
-        WidgetText("🌙", size = 22.sp)
+        WidgetText("–", size = 22.sp, color = Palette.Muted)
         return
     }
     val texture = Art.moonTexture(LocalContext.current)
@@ -263,7 +263,7 @@ class SpaceWidgetReceiver : GlanceAppWidgetReceiver() {
 @Composable
 private fun ColumnScope.SpaceContent(space: Space?, size: DpSize) {
     if (space == null) {
-        WidgetText(if (size.isTiny) "🚀" else "Open the app to load space data", color = Palette.Muted, maxLines = 3)
+        WidgetText(if (size.isTiny) "–" else "Open the app to load space data", color = Palette.Muted, maxLines = 3)
         return
     }
     val launch = space.launches.firstOrNull { !Format.isPast(it.net) }
@@ -272,14 +272,14 @@ private fun ColumnScope.SpaceContent(space: Space?, size: DpSize) {
 
     // 1x1: a rocket and how long until the next launch.
     if (size.isTiny) {
-        WidgetText("🚀", size = 20.sp)
+        WidgetLabel("Launch")
         WidgetText(launch?.let { Format.countdown(it.net).removePrefix("in ") } ?: "–", size = 11.sp, bold = true, maxLines = 2)
         return
     }
     if (size.isShort) {
-        WidgetText("🚀 ${launch?.name ?: "No launch listed"} ${launch?.let { Format.countdown(it.net) }.orEmpty()}", size = 13.sp, bold = true)
+        WidgetText("${launch?.name ?: "No launch listed"} ${launch?.let { Format.countdown(it.net) }.orEmpty()}", size = 13.sp, bold = true)
         WidgetText(
-            pass?.let { "🛰️ Station pass ${it.day}, ${it.start}" } ?: "🛰️ No station passes soon",
+            pass?.let { "Station pass ${it.day}, ${it.start}" } ?: "No station passes soon",
             size = 11.sp,
             color = Palette.Muted,
         )
@@ -288,20 +288,20 @@ private fun ColumnScope.SpaceContent(space: Space?, size: DpSize) {
 
     WidgetLabel("Space tonight")
     if (launch != null) {
-        WidgetText("🚀 ${launch.name}", size = 14.sp, bold = true)
+        WidgetText("${launch.name}", size = 14.sp, bold = true)
         WidgetText("${Format.countdown(launch.net)} · ${launch.provider}", size = 11.sp, color = Palette.Accent)
     }
     Spacer(GlanceModifier.height(4.dp))
     if (pass != null) {
-        WidgetText("🛰️ Station: ${pass.day}, ${pass.start}", size = 13.sp, bold = true)
+        WidgetText("Station: ${pass.day}, ${pass.start}", size = 13.sp, bold = true)
         WidgetText("${pass.from} to ${pass.to}, ${pass.maxElevation}° high · ${pass.brightness}", size = 11.sp, color = Palette.Muted)
     } else {
-        WidgetText("🛰️ No station passes soon", size = 12.sp, color = Palette.Muted)
+        WidgetText("No station passes soon", size = 12.sp, color = Palette.Muted)
     }
     if (size.height >= 140.dp) {
         Spacer(GlanceModifier.height(4.dp))
         WidgetText(
-            if (planets.isEmpty()) "🪐 No planets visible tonight" else "🪐 " + planets.joinToString(", ") { it.name },
+            if (planets.isEmpty()) "No planets visible tonight" else planets.joinToString(", ") { it.name },
             size = 12.sp,
             maxLines = 2,
         )
@@ -309,15 +309,15 @@ private fun ColumnScope.SpaceContent(space: Space?, size: DpSize) {
     if (size.isTall) {
         space.weather?.let {
             Spacer(GlanceModifier.height(4.dp))
-            WidgetText("☀️ Kp ${it.kp} · ${it.level}", size = 12.sp, color = if (it.kp >= 5) Palette.Warm else Palette.Muted)
+            WidgetText("Kp ${it.kp} · ${it.level}", size = 12.sp, color = if (it.kp >= 5) Palette.Warm else Palette.Muted)
         }
         space.asteroids?.closest?.let {
-            WidgetText("☄️ ${it.name}: ${it.lunarDistances} Moon-distances", size = 12.sp, color = Palette.Muted)
+            WidgetText("${it.name}: ${it.lunarDistances} Moon-distances", size = 12.sp, color = Palette.Muted)
         }
         space.showers.firstOrNull()?.let {
-            WidgetText("🌠 ${it.name} in ${it.inDays} days", size = 12.sp, color = Palette.Muted)
+            WidgetText("${it.name} in ${it.inDays} days", size = 12.sp, color = Palette.Muted)
         }
-        space.crew?.let { WidgetText("👩‍🚀 ${it.count} people in space", size = 12.sp, color = Palette.Muted) }
+        space.crew?.let { WidgetText("${it.count} people in space", size = 12.sp, color = Palette.Muted) }
     }
 }
 
@@ -376,7 +376,7 @@ private fun openStory(headline: Headline) =
 @Composable
 private fun ColumnScope.NewsContent(stories: List<NewsStory>, size: DpSize) {
     if (stories.isEmpty()) {
-        WidgetText(if (size.isTiny) "📰" else "Open the app to load the news", color = Palette.Muted, maxLines = 3)
+        WidgetText(if (size.isTiny) "–" else "Open the app to load the news", color = Palette.Muted, maxLines = 3)
         return
     }
     val lead = stories.first()

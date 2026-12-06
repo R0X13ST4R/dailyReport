@@ -80,11 +80,11 @@ internal fun WarningsCard(section: Section<Warnings>) {
             return@Card
         }
         if (!active) {
-            Text("✅ All clear for Bowen", color = Palette.Calm, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+            Text("All clear for Bowen", color = Palette.Calm, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
         } else {
             data.relevant.forEach { warning ->
                 Text(
-                    (if (warning.cyclone) "🌀 " else "⚠️ ") + warning.title,
+                    (if (warning.cyclone) "Cyclone: " else "") + warning.title,
                     color = Palette.Text,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -164,10 +164,10 @@ private fun HourlyCard(weather: Weather) {
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         Text(Format.hour(hour.time), color = Palette.Muted, fontSize = 12.sp)
-                        Text(Format.weatherEmoji(hour.icon), fontSize = 20.sp, modifier = Modifier.padding(vertical = 3.dp))
+                        WeatherIcon(hour.icon, night = !hour.isDay, size = 26.dp, modifier = Modifier.padding(vertical = 3.dp))
                         Text(Format.degrees(hour.temp), color = Palette.Text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                         Spacer(Modifier.height(curveHeight))
-                        Text("💧 ${Format.percent(hour.rainChance)}", color = Palette.Rain, fontSize = 11.sp)
+                        Text("${Format.percent(hour.rainChance)}", color = Palette.Rain, fontSize = 11.sp)
                         Text(hour.windKmh?.let { "${it.toInt()} km/h" } ?: "", color = Palette.Muted, fontSize = 10.sp)
                     }
                 }
@@ -188,7 +188,7 @@ private fun ForecastCard(weather: Weather) {
         days.forEach { day ->
             Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(Format.dayName(day.date), color = Palette.Text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.width(52.dp))
-                Text(Format.weatherEmoji(day.icon), fontSize = 20.sp, modifier = Modifier.width(34.dp))
+                Box(Modifier.width(34.dp)) { WeatherIcon(day.icon, night = false, size = 26.dp) }
                 Text(
                     if ((day.rainChance ?: 0.0) >= 20) Format.percent(day.rainChance) else "",
                     color = Palette.Rain,

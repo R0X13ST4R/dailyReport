@@ -353,7 +353,7 @@ private fun TodayHealthCard(day: HealthDay?, syncing: Boolean) {
                 }
                 Row {
                     Stat("Floors", day?.floors?.let { whole(it) } ?: "–", Modifier.weight(1f))
-                    Stat("Heart now-ish", day?.avgHr?.let { "$it bpm avg" } ?: "–", Modifier.weight(1f))
+                    Stat("Average heart rate", day?.avgHr?.let { "$it bpm" } ?: "–", Modifier.weight(1f))
                 }
             }
         }
@@ -688,7 +688,7 @@ private fun RecordsCard(days: List<DayView>) {
                     Text(label, color = Palette.Text, fontSize = 14.sp)
                     Text(date, color = Palette.Muted, fontSize = 11.sp)
                 }
-                Text("🏆 $value", color = Palette.Accent, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                Text("$value", color = Palette.Accent, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             }
         }
         Caption("Step-goal streak: $streak day${if (streak == 1) "" else "s"} of ${whole(STEP_GOAL.toDouble())} or more. Records cover the days saved on this phone.")

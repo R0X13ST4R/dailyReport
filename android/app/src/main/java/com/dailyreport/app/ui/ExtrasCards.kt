@@ -20,6 +20,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.Path
+import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -138,8 +141,6 @@ internal fun HolidayCard(holiday: Holiday?) {
     if (holiday == null) return
     Card(title = "Next public holiday") {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("🎉", fontSize = 30.sp)
-            Spacer(Modifier.width(12.dp))
             Column {
                 Text(holiday.name, color = Palette.Text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
                 Text(
@@ -160,7 +161,7 @@ internal fun HolidayCard(holiday: Holiday?) {
 internal fun FactCard(fact: Fact?) {
     if (fact == null) return
     Card(title = "Fact of the day") {
-        Text("💡 ${fact.text}", color = Palette.Text, fontSize = 16.sp)
+        Text("${fact.text}", color = Palette.Text, fontSize = 16.sp)
     }
 }
 
@@ -181,7 +182,7 @@ internal fun TriviaCard(trivia: Trivia?) {
                 else -> Palette.CardRaised
             }
             Text(
-                (if (answered && i == trivia.correct) "✅ " else if (answered && i == picked) "❌ " else "") + answer,
+                (if (answered && i == trivia.correct) "" else if (answered && i == picked) "" else "") + answer,
                 color = Palette.Text,
                 fontSize = 15.sp,
                 modifier = Modifier
@@ -365,7 +366,18 @@ internal fun PlanesCard() {
             else -> list.take(8).forEachIndexed { index, plane ->
                 if (index > 0) Line()
                 Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text("✈️", fontSize = 18.sp)
+                    // A small arrow pointing the way the aircraft is flying (up is north).
+                    Canvas(Modifier.size(18.dp)) {
+                        rotate(plane.heading?.toFloat() ?: 0f) {
+                            val arrow = Path()
+                            arrow.moveTo(size.width / 2, 0f)
+                            arrow.lineTo(size.width * 0.88f, size.height)
+                            arrow.lineTo(size.width / 2, size.height * 0.72f)
+                            arrow.lineTo(size.width * 0.12f, size.height)
+                            arrow.close()
+                            drawPath(arrow, Palette.Accent)
+                        }
+                    }
                     Spacer(Modifier.width(10.dp))
                     Column(Modifier.weight(1f)) {
                         Text(plane.callsign.ifEmpty { "Unknown" }, color = Palette.Text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)

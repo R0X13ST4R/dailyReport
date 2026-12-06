@@ -91,7 +91,7 @@ internal fun WaterTodayCard(water: WaterState, change: (() -> Unit) -> Unit) {
                 Text(Format.litres(water.today), color = Palette.Text, fontSize = 44.sp, fontWeight = FontWeight.Light)
                 Text("of ${Format.litres(water.goal)} · ${(fraction * 100).toInt()}%", color = Palette.Muted, fontSize = 15.sp)
                 Text(
-                    if (left == 0) "Goal reached 🎉" else "$serves more bottle${if (serves == 1) "" else "s"} to go",
+                    if (left == 0) "Goal reached" else "$serves more bottle${if (serves == 1) "" else "s"} to go",
                     color = if (left == 0) Palette.Calm else Palette.Accent,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -233,7 +233,7 @@ internal fun WaterSummaryCard(onClick: () -> Unit) {
                     fontWeight = FontWeight.SemiBold,
                 )
                 Text(
-                    if (fraction >= 1f) "Goal reached 🎉" else "${(fraction * 100).toInt()}% · streak ${water.streak} days",
+                    if (fraction >= 1f) "Goal reached" else "${(fraction * 100).toInt()}% · streak ${water.streak} days",
                     color = Palette.Muted,
                     fontSize = 13.sp,
                 )

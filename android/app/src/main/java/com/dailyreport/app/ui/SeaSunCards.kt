@@ -399,8 +399,8 @@ internal fun SunCard(weather: Weather?) {
                 )
             }
             Row(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
-                Text("🌅 ${Format.clock(today.sunrise)}", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                Text("${Format.clock(today.sunset)} 🌇", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                Text("↑ ${Format.clock(today.sunrise)}", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                Text("${Format.clock(today.sunset)} ↓", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             }
         }
 

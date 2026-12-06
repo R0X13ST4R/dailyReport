@@ -179,7 +179,7 @@ private fun IssCard(space: Space) {
             return@Card
         }
         val next = passes.first()
-        Text("🛰️ ${next.day}, ${next.start}", color = Palette.Text, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+        Text("${next.day}, ${next.start}", color = Palette.Text, fontSize = 20.sp, fontWeight = FontWeight.Bold)
         Text(Format.countdown(next.iso), color = Palette.Accent, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
         Text(
             "Rises in the ${next.from}, crosses to the ${next.to}, ${next.maxElevation}° high at ${next.peak}. " +
@@ -220,7 +220,7 @@ private fun LaunchesCard(launches: List<Launch>) {
             Text(next.name, color = Palette.Text, fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 6.dp))
             Text("${next.provider} · ${next.rocket}", color = Palette.Muted, fontSize = 14.sp)
             Text(
-                "🚀 ${Format.countdown(next.net)}" + if (next.firm) "" else " (date not firm)",
+                "Lifts off ${Format.countdown(next.net)}" + if (next.firm) "" else " (date not firm)",
                 color = Palette.Accent,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -253,7 +253,7 @@ private fun CrewCard(crew: Crew) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("${crew.count}", color = Palette.Text, fontSize = 52.sp, fontWeight = FontWeight.Light)
             Spacer(Modifier.width(14.dp))
-            Text("👩‍🚀 people are living off the planet today.", color = Palette.Muted, fontSize = 14.sp)
+            Text("people are living off the planet today.", color = Palette.Muted, fontSize = 14.sp)
         }
         Spacer(Modifier.height(6.dp))
         // Two names to a row; each opens that person's Wikipedia page.
@@ -304,10 +304,10 @@ private fun SpaceWeatherCard(weather: SpaceWeather) {
                 modifier = Modifier.padding(top = 10.dp),
             )
         }
-        Text("🌌 ${weather.aurora}", color = Palette.Text, fontSize = 14.sp, modifier = Modifier.padding(top = 6.dp))
+        Text("${weather.aurora}", color = Palette.Text, fontSize = 14.sp, modifier = Modifier.padding(top = 6.dp))
         weather.flare?.let {
             Text(
-                "☀️ Latest solar flare: class ${it.`class`} (${it.note}), ${it.`when`}.",
+                "Latest solar flare: class ${it.`class`} (${it.note}), ${it.`when`}.",
                 color = Palette.Muted,
                 fontSize = 13.sp,
                 modifier = Modifier.padding(top = 6.dp),
@@ -339,7 +339,7 @@ private fun AsteroidsCard(asteroids: Asteroids) {
     Card(title = "Asteroids passing Earth") {
         asteroids.closest?.let {
             Text(
-                "☄️ Closest this month: ${it.name}",
+                "Closest this month: ${it.name}",
                 color = Palette.Text,
                 fontSize = 17.sp,
                 fontWeight = FontWeight.Bold,
@@ -397,7 +397,7 @@ private fun ShowersCard(space: Space) {
             if (index > 0) Divider()
             Column(Modifier.fillMaxWidth().opens(wiki("${shower.name} meteor shower")).padding(vertical = 9.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("🌠 ${shower.name}", color = Palette.Text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                    Text("${shower.name}", color = Palette.Text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
                     Text(if (shower.inDays == 0) "tonight" else "in ${shower.inDays} days", color = Palette.Accent, fontSize = 13.sp)
                 }
                 Text(

@@ -295,3 +295,10 @@ internal fun WaveStrip(waveHeightM: Double?, modifier: Modifier = Modifier) {
 internal fun Picture(bitmap: android.graphics.Bitmap, description: String, modifier: Modifier = Modifier) {
     Image(bitmap = remember(bitmap) { bitmap.asImageBitmap() }, contentDescription = description, modifier = modifier)
 }
+
+/** One of the app's drawn weather symbols. */
+@Composable
+internal fun WeatherIcon(icon: String, night: Boolean, size: androidx.compose.ui.unit.Dp, modifier: Modifier = Modifier) {
+    val pixels = with(androidx.compose.ui.platform.LocalDensity.current) { size.roundToPx() }
+    Picture(com.dailyreport.app.art.WeatherIcons.draw(icon, night, pixels), icon, modifier.size(size))
+}
