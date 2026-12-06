@@ -142,10 +142,14 @@ internal fun HealthTab() {
         weather = HealthStore.weather(context)
     }
 
+    val (water, changeWater) = rememberWater()
+    // 0 is the overview of everything; 1 is the Sleep view.
+    var view by rememberSaveable { mutableIntStateOf(0) }
+
     val today = LocalDate.now()
     val byDate = remember(log) { log.days.associateBy { it.date } }
     // The last year, oldest first, ending today.
-    val days = remember(log, weather, reload) {
+    val days = remember(log, weather, reload, water.today) {
         (364 downTo 0).map { back ->
             val date = today.minusDays(back.toLong())
             val key = date.toString()
@@ -153,6 +157,17 @@ internal fun HealthTab() {
         }
     }
     val connected = granted?.isNotEmpty() == true
+
+    if (connected) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Choice("Overview", view == 0) { view = 0 }
+            Choice("Sleep", view == 1) { view = 1 }
+        }
+        if (view == 1) {
+            SleepSection(log.days.filter { (it.sleepMin ?: 0) > 0 })
+            return
+        }
+    }
 
     if (!connected) {
         ConnectCard(
@@ -164,12 +179,12 @@ internal fun HealthTab() {
         TodayHealthCard(byDate[today.toString()], syncing)
     }
 
-    // The water counter lives here now, between today's numbers and the rest.
-    WaterTab()
+    // Today's water sits near the top; the rest of the water cards are at the bottom.
+    WaterTodayCard(water, changeWater)
 
     if (connected) {
         if (log.days.isEmpty() && !syncing) NoDataCard()
-        SleepCard(days)
+        SleepCard(days) { view = 1 }
         HeartCard(days, heart)
         VitalsCard(days)
     }
@@ -179,6 +194,9 @@ internal fun HealthTab() {
         RecordsCard(days)
         WeatherCompareCard(days)
         WorkoutsCard(log)
+    }
+    WaterHistoryCards(water, changeWater)
+    if (connected) {
         Card {
             val synced = if (log.syncedAt > 0) Format.ago(Instant.ofEpochMilli(log.syncedAt).toString()) else ""
             Text(
@@ -346,14 +364,14 @@ private fun TodayHealthCard(day: HealthDay?, syncing: Boolean) {
 // ---------- Sleep ----------
 
 @Composable
-private fun SleepCard(days: List<DayView>) {
+private fun SleepCard(days: List<DayView>, onOpen: () -> Unit) {
     val latest = days.lastOrNull { (it.health?.sleepMin ?: 0) > 0 } ?: return
     val sleep = latest.health ?: return
     val total = sleep.sleepMin ?: return
     val isLastNight = latest.date == LocalDate.now()
     val week = days.takeLast(7).mapNotNull { it.health?.sleepMin?.takeIf { m -> m > 0 } }
 
-    Card(title = if (isLastNight) "Sleep last night" else "Sleep · ${SHORT_DATE.format(latest.date)}") {
+    Card(title = if (isLastNight) "Sleep last night" else "Sleep · ${SHORT_DATE.format(latest.date)}", onClick = onOpen) {
         Text(hm(total), color = Palette.Text, fontSize = 36.sp, fontWeight = FontWeight.Light)
         val times = listOfNotNull(sleep.bedtime?.let { "in bed $it" }, sleep.wake?.let { "up $it" }).joinToString(" · ")
         if (times.isNotEmpty()) Text(times, color = Palette.Muted, fontSize = 13.sp)
@@ -386,6 +404,7 @@ private fun SleepCard(days: List<DayView>) {
             }
         }
         if (week.size >= 2) Caption("Average over the last 7 days: ${hm(week.average().roundToInt())} a night.")
+        Text("See the full night and compare ›", color = Palette.Accent, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 8.dp))
     }
 }
 

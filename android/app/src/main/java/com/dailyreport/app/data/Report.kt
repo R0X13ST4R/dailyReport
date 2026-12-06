@@ -294,6 +294,7 @@ data class Launch(
     val status: String = "",
     val firm: Boolean = false,
     val image: String? = null,
+    val link: String? = null,
 )
 
 @Serializable

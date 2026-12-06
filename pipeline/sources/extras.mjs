@@ -200,7 +200,8 @@ export async function getExtras(now = new Date()) {
     attempt('spaceNews', spaceNews),
     attempt('onThisDay', () => onThisDay(today)),
     attempt('fact', fact),
-    attempt('trivia', () => trivia(today)),
+    // The trivia question was removed from the app at the user's request.
+    Promise.resolve(null),
     attempt('holiday', () => nextHoliday(today)),
   ]);
 

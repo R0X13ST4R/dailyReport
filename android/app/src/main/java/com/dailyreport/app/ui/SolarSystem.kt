@@ -48,6 +48,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -122,7 +123,12 @@ internal class OrreryView(
     /** 0 to 1 and back, for the gentle pulse of the rings. */
     val pulse: Float,
     val labels: Boolean,
+    /** Dashed sight lines from Earth, and the extra line of text under visible planets. */
+    val detail: Boolean = true,
 )
+
+/** A name waiting to be written beside something, once it is known where there is room. */
+private class Label(val text: String, val sub: String?, val x: Float, val y: Float, val r: Float, val color: Color, val bold: Boolean, val priority: Int)
 
 /** Where something was drawn, so a tap can be matched to it. */
 internal class Hit(val name: String, val centre: Offset, val radius: Float)
@@ -369,7 +375,7 @@ internal fun DrawScope.drawSolarSystem(
     // Sight lines from Earth to each planet visible tonight.
     val earthIndex = bodies.indexOf(Orrery.EARTH)
     val earthScreen = screens[earthIndex]
-    if (view.markers && earthScreen != null) {
+    if (view.markers && view.detail && earthScreen != null) {
         val dashes = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 6.dp.toPx()))
         bodies.forEachIndexed { index, body ->
             val s = screens[index]
@@ -380,6 +386,7 @@ internal fun DrawScope.drawSolarSystem(
     }
 
     // The Sun and planets, farthest first so nearer ones cover them. Index -1 is the Sun.
+    val labels = mutableListOf<Label>()
     val order = (listOf(-1) + bodies.indices).sortedBy { if (it < 0) sunCamera[2] else cameras[it][2] }
     for (index in order) {
         if (index < 0) {
@@ -391,7 +398,7 @@ internal fun DrawScope.drawSolarSystem(
                 s,
             )
             drawCircle(Color(0xFFFFF4CC), r, s)
-            if (view.labels) caption("Sun", s.x, s.y + r + 14.sp.toPx(), Palette.Muted, 11f)
+            if (view.detail) labels += Label("Sun", null, s.x, s.y, r, Palette.Muted, false, 0)
             hits?.add(Hit("Sun", s, max(r, 22.dp.toPx())))
             continue
         }
@@ -456,8 +463,8 @@ internal fun DrawScope.drawSolarSystem(
                 val disc = Path().apply { addOval(Rect(center = s, radius = r)) }
                 clipPath(disc) {
                     val band = Color(0xFF8A5A3C).copy(alpha = 0.28f)
-                    drawRect(band, topLeft = Offset(s.x - r, s.y - r * 0.50f), size = androidx.compose.ui.geometry.Size(r * 2, r * 0.20f))
-                    drawRect(band, topLeft = Offset(s.x - r, s.y + r * 0.12f), size = androidx.compose.ui.geometry.Size(r * 2, r * 0.24f))
+                    drawRect(band, topLeft = Offset(s.x - r, s.y - r * 0.50f), size = Size(r * 2, r * 0.20f))
+                    drawRect(band, topLeft = Offset(s.x - r, s.y + r * 0.12f), size = Size(r * 2, r * 0.24f))
                 }
             }
         }
@@ -472,13 +479,54 @@ internal fun DrawScope.drawSolarSystem(
                 style = Stroke(2.dp.toPx()),
             )
         }
-        if (view.labels) {
-            val extra = if (body.name == "Saturn") r * 1.0f else 0f
-            val line = s.y + r + extra + 14.sp.toPx()
-            caption(body.name, s.x, line, if (visibleTonight || index == focusIndex) Palette.Text else Palette.Muted, 11f, bold = visibleTonight)
-            if (visibleTonight && info != null) caption(info.`when`, s.x, line + 12.sp.toPx(), VISIBLE_GREEN, 9.5f)
-        }
+        labels += Label(
+            text = body.name,
+            sub = if (view.detail && visibleTonight && info != null) info.`when` else null,
+            x = s.x,
+            y = s.y,
+            r = if (body.name == "Saturn") r * 2.1f else r,
+            color = if (visibleTonight || index == focusIndex) Palette.Text else Palette.Muted,
+            bold = visibleTonight,
+            priority = if (index == focusIndex) 3 else if (visibleTonight) 2 else 1,
+        )
         hits?.add(Hit(body.name, s, max(r, 22.dp.toPx())))
+    }
+
+    // Names go on last, most important first. Each is tried below, above, right and left of its
+    // planet, and is left out altogether if every spot would cover a planet or another name.
+    if (view.labels) {
+        val namePaint = Paint(Paint.ANTI_ALIAS_FLAG)
+        namePaint.textSize = 11.sp.toPx()
+        namePaint.textAlign = Paint.Align.CENTER
+        namePaint.setShadowLayer(5f, 0f, 0f, android.graphics.Color.BLACK)
+        val subPaint = Paint(namePaint)
+        subPaint.textSize = 9.5f.sp.toPx()
+        subPaint.color = VISIBLE_GREEN.toArgb()
+        val lineHeight = 13.sp.toPx()
+        val gap = 3.dp.toPx()
+        val discs = labels.map { Rect(center = Offset(it.x, it.y), radius = it.r + 1.dp.toPx()) }
+        val taken = mutableListOf<Rect>()
+        for (label in labels.sortedByDescending { it.priority }) {
+            namePaint.isFakeBoldText = label.bold
+            namePaint.color = label.color.toArgb()
+            val width = max(namePaint.measureText(label.text), label.sub?.let { subPaint.measureText(it) } ?: 0f) + 6.dp.toPx()
+            val height = lineHeight * (if (label.sub != null) 2 else 1) + 2.dp.toPx()
+            val spots = listOf(
+                Offset(label.x - width / 2, label.y + label.r + gap),
+                Offset(label.x - width / 2, label.y - label.r - gap - height),
+                Offset(label.x + label.r + gap, label.y - height / 2),
+                Offset(label.x - label.r - gap - width, label.y - height / 2),
+            )
+            val spot = spots.firstOrNull { corner ->
+                val box = Rect(corner, Size(width, height))
+                box.left >= 0 && box.top >= 0 && box.right <= size.width && box.bottom <= size.height &&
+                    taken.none { it.overlaps(box) } && discs.none { it.overlaps(box) }
+            } ?: continue
+            taken += Rect(spot, Size(width, height))
+            val canvas = drawContext.canvas.nativeCanvas
+            canvas.drawText(label.text, spot.x + width / 2, spot.y + lineHeight * 0.85f, namePaint)
+            if (label.sub != null) canvas.drawText(label.sub, spot.x + width / 2, spot.y + lineHeight * 1.8f, subPaint)
+        }
     }
 }
 
@@ -554,7 +602,7 @@ internal fun SolarSystemPreview(planets: List<Planet>) {
         if (!open) {
             Canvas(Modifier.fillMaxSize()) {
                 drawSolarSystem(
-                    OrreryView(now, yaw, 34f, 17.5f, null, trueScale = false, markers = true, pulse = pulse, labels = true),
+                    OrreryView(now, yaw, 50f, 17.5f, null, trueScale = false, markers = true, pulse = pulse, labels = true, detail = false),
                     byName,
                     texture,
                     cache,
@@ -564,7 +612,7 @@ internal fun SolarSystemPreview(planets: List<Planet>) {
             EarthInset(now, texture, Modifier.align(Alignment.TopEnd).padding(8.dp))
         }
         Text(
-            "Tap to explore in 3D",
+            "Green rings: visible tonight · tap to explore",
             color = Palette.Background,
             fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold,

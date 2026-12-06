@@ -62,6 +62,10 @@ data class HealthDay(
     val remMin: Int? = null,
     val lightMin: Int? = null,
     val awakeMin: Int? = null,
+    /** In bed but unsettled, where the watch reports it separately from fully awake. */
+    val restlessMin: Int? = null,
+    /** The night minute by minute: every stretch of each sleep stage, in order. */
+    val segments: List<SleepSegment> = emptyList(),
     val bedtime: String? = null,
     val wake: String? = null,
     val restingHr: Int? = null,
@@ -76,6 +80,20 @@ data class HealthDay(
     val bodyFat: Double? = null,
     val vo2Max: Double? = null,
 )
+
+/** One stretch of a sleep stage. Times are seconds since 1970; [stage] is one of the STAGE codes. */
+@Serializable
+data class SleepSegment(val start: Long, val end: Long, val stage: Int) {
+    companion object {
+        const val AWAKE = 0
+        const val RESTLESS = 1
+        const val REM = 2
+        const val LIGHT = 3
+        const val DEEP = 4
+        /** Asleep, with no detail about how deeply. */
+        const val ASLEEP = 5
+    }
+}
 
 @Serializable
 data class Workout(val start: String, val minutes: Int, val name: String)
@@ -187,6 +205,8 @@ object HealthStore {
             remMin = if (new.sleepMin != null) new.remMin else old.remMin,
             lightMin = if (new.sleepMin != null) new.lightMin else old.lightMin,
             awakeMin = if (new.sleepMin != null) new.awakeMin else old.awakeMin,
+            restlessMin = if (new.sleepMin != null) new.restlessMin else old.restlessMin,
+            segments = if (new.sleepMin != null && new.segments.isNotEmpty()) new.segments else old.segments,
             bedtime = new.bedtime ?: old.bedtime,
             wake = new.wake ?: old.wake,
             restingHr = new.restingHr ?: old.restingHr,
@@ -278,6 +298,8 @@ object HealthStore {
             val back: Long = when {
                 log.days.isEmpty() && HealthPermission.PERMISSION_READ_HEALTH_DATA_HISTORY in granted -> 365
                 log.days.isEmpty() -> 30
+                // Nights saved before the app kept sleep stages are read again once, to fill them in.
+                log.days.none { it.segments.isNotEmpty() } -> 30
                 else -> (ChronoUnit.DAYS.between(Instant.ofEpochMilli(log.syncedAt).atZone(zone).toLocalDate(), today) + 2).coerceIn(2, 60)
             }
             val firstDay = today.minusDays(back)
@@ -334,20 +356,33 @@ object HealthStore {
                 var rem = 0L
                 var light = 0L
                 var awake = 0L
-                for (session in sessions) {
+                var restless = 0L
+                val segments = mutableListOf<SleepSegment>()
+                for (session in sessions.sortedBy { it.startTime }) {
                     if (session.stages.isEmpty()) {
                         asleep += Duration.between(session.startTime, session.endTime).toMinutes()
+                        segments += SleepSegment(session.startTime.epochSecond, session.endTime.epochSecond, SleepSegment.ASLEEP)
                         continue
                     }
-                    for (stage in session.stages) {
+                    for (stage in session.stages.sortedBy { it.startTime }) {
                         val minutes = Duration.between(stage.startTime, stage.endTime).toMinutes()
-                        when (stage.stage) {
-                            SleepSessionRecord.STAGE_TYPE_DEEP -> { deep += minutes; asleep += minutes }
-                            SleepSessionRecord.STAGE_TYPE_REM -> { rem += minutes; asleep += minutes }
-                            SleepSessionRecord.STAGE_TYPE_LIGHT -> { light += minutes; asleep += minutes }
-                            SleepSessionRecord.STAGE_TYPE_AWAKE, SleepSessionRecord.STAGE_TYPE_AWAKE_IN_BED, SleepSessionRecord.STAGE_TYPE_OUT_OF_BED -> awake += minutes
+                        val kind = when (stage.stage) {
+                            SleepSessionRecord.STAGE_TYPE_DEEP -> SleepSegment.DEEP
+                            SleepSessionRecord.STAGE_TYPE_REM -> SleepSegment.REM
+                            SleepSessionRecord.STAGE_TYPE_LIGHT -> SleepSegment.LIGHT
+                            SleepSessionRecord.STAGE_TYPE_AWAKE, SleepSessionRecord.STAGE_TYPE_OUT_OF_BED -> SleepSegment.AWAKE
+                            SleepSessionRecord.STAGE_TYPE_AWAKE_IN_BED -> SleepSegment.RESTLESS
+                            else -> SleepSegment.ASLEEP
+                        }
+                        when (kind) {
+                            SleepSegment.DEEP -> { deep += minutes; asleep += minutes }
+                            SleepSegment.REM -> { rem += minutes; asleep += minutes }
+                            SleepSegment.LIGHT -> { light += minutes; asleep += minutes }
+                            SleepSegment.AWAKE -> awake += minutes
+                            SleepSegment.RESTLESS -> restless += minutes
                             else -> asleep += minutes
                         }
+                        segments += SleepSegment(stage.startTime.epochSecond, stage.endTime.epochSecond, kind)
                     }
                 }
                 // Bed and wake times come from the longest sleep of the day, not from a nap.
@@ -359,6 +394,8 @@ object HealthStore {
                         remMin = rem.toInt(),
                         lightMin = light.toInt(),
                         awakeMin = awake.toInt(),
+                        restlessMin = restless.toInt(),
+                        segments = segments,
                         bedtime = CLOCK.format(main.startTime.atZone(zone)),
                         wake = CLOCK.format(main.endTime.atZone(zone)),
                     )

@@ -1,41 +1,30 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-06T03:47:57.538Z",
+ "generatedAt": "2026-12-06T04:31:37.729Z",
  "weather": {
-  "fetchedAt": "2026-12-06T03:47:57.538Z",
+  "fetchedAt": "2026-12-06T04:31:37.729Z",
   "stale": false,
   "error": null,
   "data": {
    "location": "Bowen, QLD",
    "current": {
-    "time": "2026-12-06T13:45",
-    "temp": 30.3,
-    "feelsLike": 33.2,
-    "humidity": 61,
-    "text": "Light drizzle",
-    "icon": "drizzle",
-    "windKmh": 24.3,
+    "time": "2026-12-06T14:30",
+    "temp": 30.1,
+    "feelsLike": 32.5,
+    "humidity": 62,
+    "text": "Clear",
+    "icon": "clear",
+    "windKmh": 25.4,
     "windDir": "E",
-    "windDeg": 89,
+    "windDeg": 90,
     "isDay": true,
-    "precipMm": 0.05,
-    "gustKmh": 51.5,
-    "pressureHpa": 1013.8,
-    "dewPoint": 21.9,
-    "cloudCover": 22
+    "precipMm": 0,
+    "gustKmh": 53.3,
+    "pressureHpa": 1013.3,
+    "dewPoint": 22.1,
+    "cloudCover": 14
    },
    "hourly": [
-    {
-     "time": "13:00",
-     "temp": 30.3,
-     "rainChance": 63,
-     "rainMm": 0.3,
-     "windKmh": 23.2,
-     "isDay": true,
-     "uv": 9.65,
-     "text": "Light drizzle",
-     "icon": "drizzle"
-    },
     {
      "time": "14:00",
      "temp": 30.2,
@@ -288,6 +277,17 @@
      "uv": 9.4,
      "text": "Clear",
      "icon": "clear"
+    },
+    {
+     "time": "13:00",
+     "temp": 29.7,
+     "rainChance": 16,
+     "rainMm": 0,
+     "windKmh": 22.6,
+     "isDay": true,
+     "uv": 9.6,
+     "text": "Mostly clear",
+     "icon": "clear"
     }
    ],
    "daily": [
@@ -529,22 +529,22 @@
     ]
    },
    "sea": {
-    "temp": 29.1,
-    "waveHeightM": 0.6,
+    "temp": 29.2,
+    "waveHeightM": 0.62,
     "wavePeriodS": 3.2,
     "waveDir": "E"
    },
    "air": {
-    "aqi": 23,
+    "aqi": 24,
     "label": "Good",
-    "pm25": 5.8,
-    "pm10": 9.1,
+    "pm25": 5.6,
+    "pm10": 8.6,
     "dust": 0
    }
   }
  },
  "enso": {
-  "fetchedAt": "2026-12-06T03:47:57.538Z",
+  "fetchedAt": "2026-12-06T04:31:37.729Z",
   "stale": false,
   "error": null,
   "data": {
@@ -2872,7 +2872,7 @@
   }
  },
  "warnings": {
-  "fetchedAt": "2026-12-06T03:47:57.538Z",
+  "fetchedAt": "2026-12-06T04:31:37.729Z",
   "stale": false,
   "error": null,
   "data": {
@@ -2948,7 +2948,7 @@
     {
      "title": "Heatwave Warning (QLD)",
      "link": "http://www.bom.gov.au/qld/warnings/heatwave.shtml",
-     "issued": "2026-12-05T04:10:19.000Z",
+     "issued": "2026-12-06T04:00:07.000Z",
      "local": false,
      "statewide": false,
      "cyclone": false,
@@ -2958,7 +2958,7 @@
   }
  },
  "news": {
-  "fetchedAt": "2026-12-06T03:47:57.538Z",
+  "fetchedAt": "2026-12-06T04:31:37.729Z",
   "stale": false,
   "error": null,
   "data": {
@@ -2968,10 +2968,10 @@
      "title": "Australia",
      "items": [
       {
-       "title": "Authorities try to locate missing man in WA's north",
-       "link": "https://www.abc.net.au/news/2026-12-06/police-search-missing-man-wa-michael-polyakov/107467268",
-       "published": "2026-12-06T03:45:34.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/6e64cf7cbb57821e3b52797e72e4bdc3?impolicy=wcms_crop_resize&cropH=1022&cropW=1816&xPos=0&yPos=699&width=862&height=485",
+       "title": "Police investigating suspected hit-and-run death on Stuart Highway",
+       "link": "https://www.abc.net.au/news/2026-12-06/suspected-hit-and-run-death-stuart-highway-tennant-creek/107467446",
+       "published": "2026-12-06T04:12:07.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/1a42f6b4240590c81c25b279f484fd9d?impolicy=wcms_crop_resize&cropH=1152&cropW=2048&xPos=0&yPos=0&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -2982,10 +2982,10 @@
        "source": "BBC News"
       },
       {
-       "title": "Christmas tradition to close for SA brewery site redevelopment work",
-       "link": "https://www.abc.net.au/news/2026-12-06/river-torrens-christmas-lights-display-to-close-for-two-years/107467180",
-       "published": "2026-12-06T03:24:09.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/d70af11e3f0843e3ed82f851451616e9?impolicy=wcms_crop_resize&cropH=1080&cropW=1920&xPos=0&yPos=0&width=862&height=485",
+       "title": "Nikita Tszyu shakes off headbutt allegation to win US boxing debut",
+       "link": "https://www.abc.net.au/news/2026-12-06/nikita-tszyu-beats-roberto-valenzuela-by-unanimous-decision/107467358",
+       "published": "2026-12-06T04:10:52.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/ebf86b9d86857502e29b8486a276d5de?impolicy=wcms_crop_resize&cropH=2172&cropW=3862&xPos=0&yPos=77&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -2996,10 +2996,10 @@
        "source": "BBC News"
       },
       {
-       "title": "Bears board to meet after coach Mal Meninga charged with drink driving",
-       "link": "https://www.abc.net.au/news/2026-12-06/mal-meninga-perth-bears-coach-drink-driving/107467398",
-       "published": "2026-12-06T03:06:12.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/f1b0ee63f61dc4e17a5a94856c1ec8f5?impolicy=wcms_crop_resize&cropH=2813&cropW=5000&xPos=0&yPos=260&width=862&height=485",
+       "title": "Authorities try to locate missing man in WA's north",
+       "link": "https://www.abc.net.au/news/2026-12-06/police-search-missing-man-wa-michael-polyakov/107467268",
+       "published": "2026-12-06T03:45:34.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/6e64cf7cbb57821e3b52797e72e4bdc3?impolicy=wcms_crop_resize&cropH=1022&cropW=1816&xPos=0&yPos=699&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3010,10 +3010,10 @@
        "source": "BBC News"
       },
       {
-       "title": "Two people die after charter boat capsizes off Bellarine Peninsula",
-       "link": "https://www.abc.net.au/news/2026-12-06/charter-boat-barwon-heads-deaths-victoria-police/107467296",
-       "published": "2026-12-06T02:00:08.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/d2be3a0182ff5b0ff924351c51a536c1?impolicy=wcms_crop_resize&cropH=941&cropW=1673&xPos=125&yPos=139&width=862&height=485",
+       "title": "Christmas tradition to close for SA brewery site redevelopment work",
+       "link": "https://www.abc.net.au/news/2026-12-06/river-torrens-christmas-lights-display-to-close-for-two-years/107467180",
+       "published": "2026-12-06T03:24:09.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/d70af11e3f0843e3ed82f851451616e9?impolicy=wcms_crop_resize&cropH=1080&cropW=1920&xPos=0&yPos=0&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3024,10 +3024,10 @@
        "source": "BBC News"
       },
       {
-       "title": "Amputation or experimental surgery? A tough decision for this boy's parents",
-       "link": "https://www.abc.net.au/news/health/2026-12-06/sarcoma-cancer-treatment-leg-grow/107442816",
-       "published": "2026-12-06T01:49:21.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/04440c2fc7baead143e5b05ae5312933?impolicy=wcms_crop_resize&cropH=1701&cropW=3024&xPos=0&yPos=1131&width=862&height=485",
+       "title": "Bears board to meet after coach Mal Meninga charged with drink driving",
+       "link": "https://www.abc.net.au/news/2026-12-06/mal-meninga-perth-bears-coach-drink-driving/107467398",
+       "published": "2026-12-06T03:06:12.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/f1b0ee63f61dc4e17a5a94856c1ec8f5?impolicy=wcms_crop_resize&cropH=2813&cropW=5000&xPos=0&yPos=260&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3038,10 +3038,10 @@
        "source": "BBC News"
       },
       {
-       "title": "British spy chief warns AI could have 'catastrophic risks'",
-       "link": "https://www.abc.net.au/news/2026-12-06/british-spy-chief-blaise-metreweli-warns-of-ai-risks/107467186",
-       "published": "2026-12-06T01:46:41.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/c0a87b7ae2037da187a9360d9e0db4e2?impolicy=wcms_crop_resize&cropH=2813&cropW=5000&xPos=0&yPos=0&width=862&height=485",
+       "title": "Two people die after charter boat capsizes off Bellarine Peninsula",
+       "link": "https://www.abc.net.au/news/2026-12-06/charter-boat-barwon-heads-deaths-victoria-police/107467296",
+       "published": "2026-12-06T02:00:08.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/d2be3a0182ff5b0ff924351c51a536c1?impolicy=wcms_crop_resize&cropH=941&cropW=1673&xPos=125&yPos=139&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3052,10 +3052,10 @@
        "source": "BBC News"
       },
       {
-       "title": "What fans and critics are saying about the cosy new Pride and Prejudice",
-       "link": "https://www.abc.net.au/news/2026-12-06/pride-and-prejudice-2026-emma-corrin-jack-lowden/107463064",
-       "published": "2026-12-06T01:45:05.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/442540744bd45ac9efc0659bec199a73?impolicy=wcms_crop_resize&cropH=2812&cropW=4999&xPos=0&yPos=0&width=862&height=485",
+       "title": "Amputation or experimental surgery? A tough decision for this boy's parents",
+       "link": "https://www.abc.net.au/news/health/2026-12-06/sarcoma-cancer-treatment-leg-grow/107442816",
+       "published": "2026-12-06T01:49:21.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/04440c2fc7baead143e5b05ae5312933?impolicy=wcms_crop_resize&cropH=1701&cropW=3024&xPos=0&yPos=1131&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3066,10 +3066,10 @@
        "source": "BBC News"
       },
       {
-       "title": "Poems capture devastation and beauty of life and death in paediatric ICU",
-       "link": "https://www.abc.net.au/news/2026-12-06/doctor-poetry-captures-life-and-death-in-paediatric-icu/107457662",
-       "published": "2026-12-06T01:33:11.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/66bf136b60ca1add3e4df39ed4c10980?impolicy=wcms_crop_resize&cropH=1152&cropW=2048&xPos=0&yPos=79&width=862&height=485",
+       "title": "British spy chief warns AI could have 'catastrophic risks'",
+       "link": "https://www.abc.net.au/news/2026-12-06/british-spy-chief-blaise-metreweli-warns-of-ai-risks/107467186",
+       "published": "2026-12-06T01:46:41.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/c0a87b7ae2037da187a9360d9e0db4e2?impolicy=wcms_crop_resize&cropH=2813&cropW=5000&xPos=0&yPos=0&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3080,10 +3080,10 @@
        "source": "BBC News"
       },
       {
-       "title": "AI smoke camera won't replace existing fire detection in new trial",
-       "link": "https://www.abc.net.au/news/2026-12-06/artificial-intelligence-cameras-bushfire-smoke-western-australia/107458174",
-       "published": "2026-12-06T01:01:35.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/9a9e4593fa54205ba9364cc973e305c4?impolicy=wcms_crop_resize&cropH=1080&cropW=1920&xPos=0&yPos=0&width=862&height=485",
+       "title": "What fans and critics are saying about the cosy new Pride and Prejudice",
+       "link": "https://www.abc.net.au/news/2026-12-06/pride-and-prejudice-2026-emma-corrin-jack-lowden/107463064",
+       "published": "2026-12-06T01:45:05.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/442540744bd45ac9efc0659bec199a73?impolicy=wcms_crop_resize&cropH=2812&cropW=4999&xPos=0&yPos=0&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3094,10 +3094,10 @@
        "source": "BBC News"
       },
       {
-       "title": "Union says blaze at fire station a 'damning' indictment of former Vic govt",
-       "link": "https://www.abc.net.au/news/2026-12-06/fire-truck-catches-alight-clayton-station-melbourne/107467106",
-       "published": "2026-12-06T00:39:10.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/cd7aed7810cba131febdcbbb0195a39e?impolicy=wcms_crop_resize&cropH=686&cropW=1220&xPos=275&yPos=858&width=862&height=485",
+       "title": "Poems capture devastation and beauty of life and death in paediatric ICU",
+       "link": "https://www.abc.net.au/news/2026-12-06/doctor-poetry-captures-life-and-death-in-paediatric-icu/107457662",
+       "published": "2026-12-06T01:33:11.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/66bf136b60ca1add3e4df39ed4c10980?impolicy=wcms_crop_resize&cropH=1152&cropW=2048&xPos=0&yPos=79&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3108,10 +3108,10 @@
        "source": "BBC News"
       },
       {
-       "title": "Dingo pup's lucky rescue from collapsed den in Simpson Desert",
-       "link": "https://www.abc.net.au/news/2026-12-06/outback-adventurers-rescue-dingo-stuck-in-simpson-desert/107462574",
-       "published": "2026-12-06T00:28:35.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/58f7b939359153c96c8a5d87da01dcfc?impolicy=wcms_crop_resize&cropH=1458&cropW=2592&xPos=0&yPos=2122&width=862&height=485",
+       "title": "AI smoke camera won't replace existing fire detection in new trial",
+       "link": "https://www.abc.net.au/news/2026-12-06/artificial-intelligence-cameras-bushfire-smoke-western-australia/107458174",
+       "published": "2026-12-06T01:01:35.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/9a9e4593fa54205ba9364cc973e305c4?impolicy=wcms_crop_resize&cropH=1080&cropW=1920&xPos=0&yPos=0&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3122,10 +3122,10 @@
        "source": "BBC News"
       },
       {
-       "title": "Triathlete Mick Bray set to retire after 37 Ironman events",
-       "link": "https://www.abc.net.au/news/2026-12-06/busselton-triathlete-mick-bray-retire-ironman/107463682",
-       "published": "2026-12-06T00:05:02.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/c0a60734e9a0ef3700fc664cf8105fec?impolicy=wcms_crop_resize&cropH=664&cropW=1181&xPos=0&yPos=66&width=862&height=485",
+       "title": "Union says blaze at fire station a 'damning' indictment of former Vic govt",
+       "link": "https://www.abc.net.au/news/2026-12-06/fire-truck-catches-alight-clayton-station-melbourne/107467106",
+       "published": "2026-12-06T00:39:10.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/cd7aed7810cba131febdcbbb0195a39e?impolicy=wcms_crop_resize&cropH=686&cropW=1220&xPos=275&yPos=858&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3136,10 +3136,10 @@
        "source": "BBC News"
       },
       {
-       "title": "WBBL final a thriller but sides declare pitch a fizzer",
-       "link": "https://www.abc.net.au/news/2026-12-06/wbbl-final-a-thriller-but-sides-declare-pitch-a-fizzer/107467084",
-       "published": "2026-12-05T23:58:16.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/5ab42a248ee7d9b0e500a947ce92e24d?impolicy=wcms_crop_resize&cropH=2530&cropW=4498&xPos=0&yPos=234&width=862&height=485",
+       "title": "Dingo pup's lucky rescue from collapsed den in Simpson Desert",
+       "link": "https://www.abc.net.au/news/2026-12-06/outback-adventurers-rescue-dingo-stuck-in-simpson-desert/107462574",
+       "published": "2026-12-06T00:28:35.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/58f7b939359153c96c8a5d87da01dcfc?impolicy=wcms_crop_resize&cropH=1458&cropW=2592&xPos=0&yPos=2122&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3150,10 +3150,10 @@
        "source": "BBC News"
       },
       {
-       "title": "Fire fighting on Tasmanian east coast disrupted by high winds",
-       "link": "https://www.abc.net.au/news/2026-12-06/fire-crews-conduct-back-burning-tasmania-east-coast-sunday/107466994",
-       "published": "2026-12-05T23:49:38.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/972ca5090823fdc0b27c9ff088c2e540?impolicy=wcms_crop_resize&cropH=864&cropW=1536&xPos=0&yPos=689&width=862&height=485",
+       "title": "Triathlete Mick Bray set to retire after 37 Ironman events",
+       "link": "https://www.abc.net.au/news/2026-12-06/busselton-triathlete-mick-bray-retire-ironman/107463682",
+       "published": "2026-12-06T00:05:02.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/c0a60734e9a0ef3700fc664cf8105fec?impolicy=wcms_crop_resize&cropH=664&cropW=1181&xPos=0&yPos=66&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3164,10 +3164,10 @@
        "source": "BBC News"
       },
       {
-       "title": "PM says it is 'in the country's interests' for him to remain as leader",
-       "link": "https://www.abc.net.au/news/2026-12-06/prime-minister-anthony-albanese-to-contest-2028-election/107467048",
-       "published": "2026-12-05T23:21:30.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/98991a469dffce157eebf3bf348e64ed?impolicy=wcms_crop_resize&cropH=1080&cropW=1920&xPos=0&yPos=0&width=862&height=485",
+       "title": "WBBL final a thriller but sides declare pitch a fizzer",
+       "link": "https://www.abc.net.au/news/2026-12-06/wbbl-final-a-thriller-but-sides-declare-pitch-a-fizzer/107467084",
+       "published": "2026-12-05T23:58:16.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/5ab42a248ee7d9b0e500a947ce92e24d?impolicy=wcms_crop_resize&cropH=2530&cropW=4498&xPos=0&yPos=234&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3178,10 +3178,10 @@
        "source": "BBC News"
       },
       {
-       "title": "Man accused of assaulting woman critical after Brisbane CBD crash",
-       "link": "https://www.abc.net.au/news/2026-12-06/man-accused-of-assaulting-woman-critical-after-brisbane-crash/107467020",
-       "published": "2026-12-05T23:21:27.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/d320c6a2519cf6d5cff68739814ad509?impolicy=wcms_crop_resize&cropH=1701&cropW=3024&xPos=0&yPos=944&width=862&height=485",
+       "title": "Fire fighting on Tasmanian east coast disrupted by high winds",
+       "link": "https://www.abc.net.au/news/2026-12-06/fire-crews-conduct-back-burning-tasmania-east-coast-sunday/107466994",
+       "published": "2026-12-05T23:49:38.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/972ca5090823fdc0b27c9ff088c2e540?impolicy=wcms_crop_resize&cropH=864&cropW=1536&xPos=0&yPos=689&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3192,10 +3192,10 @@
        "source": "BBC News"
       },
       {
-       "title": "Mangione pens apology letter to CEO's family, asks judge for 25-year sentence",
-       "link": "https://www.abc.net.au/news/2026-12-06/mangione-asks-for-no-more-than-25-year-sentence-for-ceo-killing/107467000",
-       "published": "2026-12-05T23:07:20.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/fa16d0331fff16ed2886905d20221c8a?impolicy=wcms_crop_resize&cropH=2250&cropW=4000&xPos=0&yPos=208&width=862&height=485",
+       "title": "PM says it is 'in the country's interests' for him to remain as leader",
+       "link": "https://www.abc.net.au/news/2026-12-06/prime-minister-anthony-albanese-to-contest-2028-election/107467048",
+       "published": "2026-12-05T23:21:30.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/98991a469dffce157eebf3bf348e64ed?impolicy=wcms_crop_resize&cropH=1080&cropW=1920&xPos=0&yPos=0&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3204,6 +3204,20 @@
        "published": "2026-10-30T06:10:50.000Z",
        "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/6d2d/live/a92012d0-d436-11f1-93e1-3b657b665bcf.jpg",
        "source": "BBC News"
+      },
+      {
+       "title": "Woman critical after alleged attack, two seriously injured in Brisbane CBD crash",
+       "link": "https://www.abc.net.au/news/2026-12-06/man-accused-of-assaulting-woman-critical-after-brisbane-crash/107467020",
+       "published": "2026-12-05T23:21:27.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/aba62bec935ee72455eba5f649099d8c?impolicy=wcms_crop_resize&cropH=2813&cropW=5000&xPos=0&yPos=260&width=862&height=485",
+       "source": "ABC News"
+      },
+      {
+       "title": "Mangione pens apology letter to CEO's family, asks judge for 25-year sentence",
+       "link": "https://www.abc.net.au/news/2026-12-06/mangione-asks-for-no-more-than-25-year-sentence-for-ceo-killing/107467000",
+       "published": "2026-12-05T23:07:20.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/fa16d0331fff16ed2886905d20221c8a?impolicy=wcms_crop_resize&cropH=2250&cropW=4000&xPos=0&yPos=208&width=862&height=485",
+       "source": "ABC News"
       },
       {
        "title": "Human remains found after suspected shark attack on NSW south coast",
@@ -3275,9 +3289,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Hegseth calls Fort Hood execution by firing squad ‘justice’",
-       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/6/hegseth-calls-fort-hood-execution-by-firing-squad?traffic_source=rss",
-       "published": "2026-12-06T02:51:02.000Z",
+       "title": "Flash floods injure at least five, displace dozens in Portugal’s Azores",
+       "link": "https://www.aljazeera.com/news/2026/12/6/flash-floods-injure-at-least-five-displace-dozens-in-portugals-azores?traffic_source=rss",
+       "published": "2026-12-06T03:40:01.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -3289,9 +3303,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Israeli ultra-Orthodox leaders discuss Eisenkot’s coalition proposal",
-       "link": "https://www.aljazeera.com/news/2026/12/6/israeli-ultra-orthodox-leaders-discuss-eisenkots-coalition-proposal?traffic_source=rss",
-       "published": "2026-12-06T02:28:16.000Z",
+       "title": "Hegseth calls Fort Hood execution by firing squad ‘justice’",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/6/hegseth-calls-fort-hood-execution-by-firing-squad?traffic_source=rss",
+       "published": "2026-12-06T02:51:02.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -3303,9 +3317,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Grenade injures Lebanese security forces during Hezbollah protests",
-       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/6/aje-onl-nf_grenade-injures-lebanese-security-forces-hezbollah-051226?traffic_source=rss",
-       "published": "2026-12-06T02:19:56.000Z",
+       "title": "Israeli ultra-Orthodox leaders discuss Eisenkot’s coalition proposal",
+       "link": "https://www.aljazeera.com/news/2026/12/6/israeli-ultra-orthodox-leaders-discuss-eisenkots-coalition-proposal?traffic_source=rss",
+       "published": "2026-12-06T02:28:16.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -3317,9 +3331,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Fears of another rebel takeover in DRC grow as fighting nears Uvira",
-       "link": "https://www.aljazeera.com/news/2026/12/6/fears-of-another-rebel-takeover-in-drc-grow-as-fighting-nears-uvira?traffic_source=rss",
-       "published": "2026-12-06T02:02:16.000Z",
+       "title": "Grenade injures Lebanese security forces during Hezbollah protests",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/6/aje-onl-nf_grenade-injures-lebanese-security-forces-hezbollah-051226?traffic_source=rss",
+       "published": "2026-12-06T02:19:56.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -3331,23 +3345,23 @@
        "source": "BBC News"
       },
       {
-       "title": "Why are Israeli quadcopters dropping cigarettes on Gaza?",
-       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/6/why-are-israeli-quadcopters-dropping-cigarettes-on-gaza?traffic_source=rss",
-       "published": "2026-12-06T02:00:38.000Z",
+       "title": "Fears of another rebel takeover in DRC grow as fighting nears Uvira",
+       "link": "https://www.aljazeera.com/news/2026/12/6/fears-of-another-rebel-takeover-in-drc-grow-as-fighting-nears-uvira?traffic_source=rss",
+       "published": "2026-12-06T02:02:16.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
       {
-       "title": "Hezbollah says it is launching political movement to defend its existence",
+       "title": "Hezbollah says it is launching political campaign to defend its existence",
        "link": "https://www.bbc.co.uk/news/articles/cklyezl0e366o?at_medium=RSS&at_campaign=rss",
        "published": "2026-12-05T18:55:01.000Z",
        "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/464a/live/ddbe78a0-f0cf-11f1-a094-5fdc692f3e33.jpg",
        "source": "BBC News"
       },
       {
-       "title": "France to slash Russian tourist visas by half in 2027",
-       "link": "https://www.aljazeera.com/news/2026/12/6/france-to-slash-russian-tourist-visas-by-half-in-2027?traffic_source=rss",
-       "published": "2026-12-06T01:31:54.000Z",
+       "title": "Why are Israeli quadcopters dropping cigarettes on Gaza?",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/6/why-are-israeli-quadcopters-dropping-cigarettes-on-gaza?traffic_source=rss",
+       "published": "2026-12-06T02:00:38.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -3359,9 +3373,9 @@
        "source": "BBC News"
       },
       {
-       "title": "New Yorkers march to honour Chinese chef killed in subway attack",
-       "link": "https://www.aljazeera.com/news/2026/12/6/new-yorkers-march-to-honour-chinese-chef-killed-in-subway-attack?traffic_source=rss",
-       "published": "2026-12-06T01:04:55.000Z",
+       "title": "France to slash Russian tourist visas by half in 2027",
+       "link": "https://www.aljazeera.com/news/2026/12/6/france-to-slash-russian-tourist-visas-by-half-in-2027?traffic_source=rss",
+       "published": "2026-12-06T01:31:54.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -3373,9 +3387,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Cars swept away as floods devastate Portugal’s Azores",
-       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/6/cars-swept-away-as-floods-devastate-portugals-azores?traffic_source=rss",
-       "published": "2026-12-06T00:21:19.000Z",
+       "title": "New Yorkers march to honour Chinese chef killed in subway attack",
+       "link": "https://www.aljazeera.com/news/2026/12/6/new-yorkers-march-to-honour-chinese-chef-killed-in-subway-attack?traffic_source=rss",
+       "published": "2026-12-06T01:04:55.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -3387,9 +3401,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Iran war live: IRGC says five tankers on fire; Hezbollah protests in Beirut",
-       "link": "https://www.aljazeera.com/news/liveblog/2026/12/6/iran-war-live-irgc-says-5-ships-on-fire-hezbollah-protests-in-beirut?traffic_source=rss",
-       "published": "2026-12-06T00:00:00.000Z",
+       "title": "Cars swept away as floods devastate Portugal’s Azores",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/6/cars-swept-away-as-floods-devastate-portugals-azores?traffic_source=rss",
+       "published": "2026-12-06T00:21:19.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -3401,9 +3415,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Full stop saves Palestine Action protester from ‘terrorism’ arrest",
-       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/5/full-stop-saves-palestine-action-protester-from-terrorism-arrest?traffic_source=rss",
-       "published": "2026-12-05T23:47:47.000Z",
+       "title": "Iran war live: IRGC says five tankers on fire; Hezbollah protests in Beirut",
+       "link": "https://www.aljazeera.com/news/liveblog/2026/12/6/iran-war-live-irgc-says-5-ships-on-fire-hezbollah-protests-in-beirut?traffic_source=rss",
+       "published": "2026-12-06T00:00:00.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -3415,9 +3429,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Bethlehem Christmas tree lights up during troubled times",
-       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/5/bethlehem-christmas-tree-lights-up-during-troubled-times?traffic_source=rss",
-       "published": "2026-12-05T23:39:45.000Z",
+       "title": "Full stop saves Palestine Action protester from ‘terrorism’ arrest",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/5/full-stop-saves-palestine-action-protester-from-terrorism-arrest?traffic_source=rss",
+       "published": "2026-12-05T23:47:47.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -3429,9 +3443,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Five oil tankers catch fire in Strait of Hormuz, Iran says",
-       "link": "https://www.aljazeera.com/news/2026/12/5/five-oil-tankers-catch-fire-in-strait-of-hormuz-irgc-navy-says?traffic_source=rss",
-       "published": "2026-12-05T23:34:18.000Z",
+       "title": "Bethlehem Christmas tree lights up during troubled times",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/5/bethlehem-christmas-tree-lights-up-during-troubled-times?traffic_source=rss",
+       "published": "2026-12-05T23:39:45.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -3443,9 +3457,9 @@
        "source": "BBC News"
       },
       {
-       "title": "How Google Maps is failing Palestinians",
-       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/5/how-google-maps-is-failing-palestinians?traffic_source=rss",
-       "published": "2026-12-05T22:38:26.000Z",
+       "title": "Five oil tankers catch fire in Strait of Hormuz, Iran says",
+       "link": "https://www.aljazeera.com/news/2026/12/5/five-oil-tankers-catch-fire-in-strait-of-hormuz-irgc-navy-says?traffic_source=rss",
+       "published": "2026-12-05T23:34:18.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -3457,9 +3471,9 @@
        "source": "BBC News"
       },
       {
-       "title": "As F-16 downed near Hormuz, how many US aircraft impacted in Iran war?",
-       "link": "https://www.aljazeera.com/news/2026/12/5/as-f-16-downed-near-hormuz-how-many-us-aircraft-impacted-in-iran-war?traffic_source=rss",
-       "published": "2026-12-05T22:16:18.000Z",
+       "title": "How Google Maps is failing Palestinians",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/5/how-google-maps-is-failing-palestinians?traffic_source=rss",
+       "published": "2026-12-05T22:38:26.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -3471,9 +3485,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Who is Mike Waltz, Donald Trump’s new White House press secretary?",
-       "link": "https://www.aljazeera.com/news/2026/12/5/who-is-mike-waltz-donald-trumps-new-white-house-press-secretary?traffic_source=rss",
-       "published": "2026-12-05T21:46:35.000Z",
+       "title": "As F-16 downed near Hormuz, how many US aircraft impacted in Iran war?",
+       "link": "https://www.aljazeera.com/news/2026/12/5/as-f-16-downed-near-hormuz-how-many-us-aircraft-impacted-in-iran-war?traffic_source=rss",
+       "published": "2026-12-05T22:16:18.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -3485,9 +3499,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Pro-Palestine marchers rally in Rome amid worries over anti-Semitism law",
-       "link": "https://www.aljazeera.com/news/2026/12/5/pro-palestine-marchers-rally-in-rome-amid-worries-over-anti-semitism-law?traffic_source=rss",
-       "published": "2026-12-05T21:44:31.000Z",
+       "title": "Who is Mike Waltz, Donald Trump’s new White House press secretary?",
+       "link": "https://www.aljazeera.com/news/2026/12/5/who-is-mike-waltz-donald-trumps-new-white-house-press-secretary?traffic_source=rss",
+       "published": "2026-12-05T21:46:35.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -3499,9 +3513,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Al Mayadeen correspondent struck by rubber bullets live on air",
-       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/5/al-mayadeen-correspondent-struck-by-rubber-bullets-live-on-air?traffic_source=rss",
-       "published": "2026-12-05T21:37:14.000Z",
+       "title": "Pro-Palestine marchers rally in Rome amid worries over anti-Semitism law",
+       "link": "https://www.aljazeera.com/news/2026/12/5/pro-palestine-marchers-rally-in-rome-amid-worries-over-anti-semitism-law?traffic_source=rss",
+       "published": "2026-12-05T21:44:31.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -3513,9 +3527,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Iran’s national identity in the face of the US-Israeli War",
-       "link": "https://www.aljazeera.com/video/upfront/2026/12/5/irans-national-identity-in-the-face-of-the-us-israeli-war?traffic_source=rss",
-       "published": "2026-12-05T21:11:39.000Z",
+       "title": "Al Mayadeen correspondent struck by rubber bullets live on air",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/5/al-mayadeen-correspondent-struck-by-rubber-bullets-live-on-air?traffic_source=rss",
+       "published": "2026-12-05T21:37:14.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -3527,9 +3541,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Man United fans block team bus, delaying Coventry match",
-       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/5/man-united-fans-block-team-bus-delaying-coventry-match?traffic_source=rss",
-       "published": "2026-12-05T20:52:02.000Z",
+       "title": "Iran’s national identity in the face of the US-Israeli War",
+       "link": "https://www.aljazeera.com/video/upfront/2026/12/5/irans-national-identity-in-the-face-of-the-us-israeli-war?traffic_source=rss",
+       "published": "2026-12-05T21:11:39.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -3541,9 +3555,9 @@
        "source": "BBC News"
       },
       {
-       "title": "US Army executes Nidal Hasan by firing squad at Fort Hood",
-       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/5/us-army-executes-nidal-hasan-by-firing-squad-at-fort-hood?traffic_source=rss",
-       "published": "2026-12-05T20:34:40.000Z",
+       "title": "Man United fans block team bus, delaying Coventry match",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/5/man-united-fans-block-team-bus-delaying-coventry-match?traffic_source=rss",
+       "published": "2026-12-05T20:52:02.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -3555,9 +3569,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Protesters carry ‘coffins’ in march against UK immigration reforms",
-       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/5/protesters-carry-coffins-in-march-against-uk-immigration-reforms?traffic_source=rss",
-       "published": "2026-12-05T20:34:22.000Z",
+       "title": "US Army executes Nidal Hasan by firing squad at Fort Hood",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/5/us-army-executes-nidal-hasan-by-firing-squad-at-fort-hood?traffic_source=rss",
+       "published": "2026-12-05T20:34:40.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -3567,6 +3581,13 @@
        "published": "2026-12-04T14:19:25.000Z",
        "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/4fa8/live/27791600-effc-11f1-99a1-253766e7ad8b.jpg",
        "source": "BBC News"
+      },
+      {
+       "title": "Protesters carry ‘coffins’ in march against UK immigration reforms",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/5/protesters-carry-coffins-in-march-against-uk-immigration-reforms?traffic_source=rss",
+       "published": "2026-12-05T20:34:22.000Z",
+       "image": null,
+       "source": "Al Jazeera"
       },
       {
        "title": "Hezbollah supporters block roads in protest over disarmament",
@@ -3807,7 +3828,7 @@
       },
       {
        "title": "BBC Inside Science",
-       "link": "https://www.bbc.co.uk/sounds/play/w3ct978p?at_medium=RSS&at_campaign=rss",
+       "link": "https://www.bbc.co.uk/sounds/play/live:bbc_world_service?at_medium=RSS&at_campaign=rss",
        "published": "2026-12-03T21:00:00.000Z",
        "image": "https://ichef.bbci.co.uk/images/ic/240x135/p0m1ww2j.jpg",
        "source": "BBC News"
@@ -4567,14 +4588,14 @@
   }
  },
  "moon": {
-  "fetchedAt": "2026-12-06T03:47:57.538Z",
+  "fetchedAt": "2026-12-06T04:31:37.729Z",
   "stale": false,
   "error": null,
   "data": {
    "name": "Waning crescent",
-   "fraction": 0.889,
+   "fraction": 0.89,
    "illumination": 12,
-   "ageDays": 26.2,
+   "ageDays": 26.3,
    "daysToFull": 18,
    "daysToNew": 3,
    "waxing": false,
@@ -4603,7 +4624,7 @@
   }
  },
  "space": {
-  "fetchedAt": "2026-12-06T03:47:57.538Z",
+  "fetchedAt": "2026-12-06T04:31:37.729Z",
   "stale": false,
   "error": null,
   "data": {
@@ -4679,7 +4700,7 @@
      "from": "NW",
      "to": "SE",
      "brightness": "Very bright, high overhead",
-     "iso": "2026-12-06T09:26:57.571Z"
+     "iso": "2026-12-06T09:26:57.767Z"
     },
     {
      "day": "Tue 8 Dec",
@@ -4690,7 +4711,7 @@
      "from": "SW",
      "to": "NE",
      "brightness": "Very bright, high overhead",
-     "iso": "2026-12-07T18:29:57.571Z"
+     "iso": "2026-12-07T18:29:57.767Z"
     },
     {
      "day": "Tue 8 Dec",
@@ -4701,7 +4722,7 @@
      "from": "W",
      "to": "S",
      "brightness": "Low in the sky",
-     "iso": "2026-12-08T09:28:37.571Z"
+     "iso": "2026-12-08T09:28:37.767Z"
     },
     {
      "day": "Wed 9 Dec",
@@ -4712,7 +4733,7 @@
      "from": "SSW",
      "to": "ENE",
      "brightness": "Bright",
-     "iso": "2026-12-08T17:41:57.571Z"
+     "iso": "2026-12-08T17:41:57.767Z"
     },
     {
      "day": "Thu 10 Dec",
@@ -4723,14 +4744,14 @@
      "from": "S",
      "to": "E",
      "brightness": "Low in the sky",
-     "iso": "2026-12-09T16:54:37.571Z"
+     "iso": "2026-12-09T16:54:37.767Z"
     }
    ],
    "showers": [
     {
      "name": "Geminids",
      "peak": "Tue 15 Dec",
-     "inDays": 9,
+     "inDays": 8,
      "ratePerHour": 120,
      "moonLit": 28,
      "moonNote": "Some moonlight.",
@@ -4739,7 +4760,7 @@
     {
      "name": "Quadrantids",
      "peak": "Tue 5 Jan",
-     "inDays": 30,
+     "inDays": 29,
      "ratePerHour": 110,
      "moonLit": 12,
      "moonNote": "Dark skies: little moonlight.",
@@ -4748,7 +4769,7 @@
     {
      "name": "Lyrids",
      "peak": "Fri 23 Apr",
-     "inDays": 138,
+     "inDays": 137,
      "ratePerHour": 18,
      "moonLit": 98,
      "moonNote": "Bright moon will wash out the faint ones.",
@@ -4780,7 +4801,8 @@
      "when": "Tue 8 Dec, 1:50 am",
      "status": "Go for Launch",
      "firm": true,
-     "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_20241020164113.jpeg"
+     "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_20241020164113.jpeg",
+     "link": "https://spacelaunchnow.app/launch/falcon-9-block-5-oneweb-21"
     },
     {
      "name": "Unknown Payload",
@@ -4792,7 +4814,8 @@
      "when": "Thu 10 Dec, 9:25 am",
      "status": "Go for Launch",
      "firm": true,
-     "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long_march_4b_l_image_20251209044050.jpeg"
+     "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long_march_4b_l_image_20251209044050.jpeg",
+     "link": "https://spacelaunchnow.app/launch/long-march-4b-unknown-payload"
     },
     {
      "name": "SatNet LEO Group TBD?",
@@ -4804,7 +4827,8 @@
      "when": "Thu 10 Dec, 5:00 pm",
      "status": "To Be Confirmed",
      "firm": true,
-     "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/cz-12_on_its_la_image_20241128132937.jpg"
+     "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/cz-12_on_its_la_image_20241128132937.jpg",
+     "link": "https://spacelaunchnow.app/launch/long-march-12-satnet-leo-group-tbd"
     },
     {
      "name": "NROL-53",
@@ -4816,7 +4840,8 @@
      "when": "Fri 11 Dec, 12:01 am",
      "status": "Go for Launch",
      "firm": true,
-     "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_image_20230807133459.jpeg"
+     "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_image_20230807133459.jpeg",
+     "link": "https://spacelaunchnow.app/launch/falcon-9-block-5-nrol-53"
     },
     {
      "name": "USSF-xxx (\"TH-4\")",
@@ -4828,7 +4853,8 @@
      "when": "Sun 13 Dec, 10:20 am",
      "status": "To Be Confirmed",
      "firm": true,
-     "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_20260816171423.jpg"
+     "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_20260816171423.jpg",
+     "link": "https://spacelaunchnow.app/launch/falcon-9-block-5-ussf-xxx-th-4"
     },
     {
      "name": "Metop-SG B1",
@@ -4840,7 +4866,8 @@
      "when": "Fri 18 Dec, 10:36 am",
      "status": "Go for Launch",
      "firm": true,
-     "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_20240711132056.jpeg"
+     "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/ariane_62_lifto_image_20240711132056.jpeg",
+     "link": "https://spacelaunchnow.app/launch/ariane-62-metop-sg-b1"
     }
    ],
    "crew": {
@@ -5243,13 +5270,13 @@
   }
  },
  "extras": {
-  "fetchedAt": "2026-12-06T03:47:57.538Z",
+  "fetchedAt": "2026-12-06T04:31:37.729Z",
   "stale": false,
   "error": null,
   "data": {
    "date": "2026-12-06",
    "wildlife": {
-    "total": 4892,
+    "total": 4893,
     "sightings": [
      {
       "name": "Brahminy Kite",
@@ -5605,18 +5632,7 @@
     "text": "Mexico City sinks about 10 inches a year",
     "source": "djtech.net"
    },
-   "trivia": {
-    "category": "Entertainment: Film",
-    "difficulty": "hard",
-    "question": "Who Voices the Devil on Devil's Flight in Final Destination 3?",
-    "answers": [
-     "Ian McKinley",
-     "Kevin Fischer",
-     "Tony Todd",
-     "Wendy Christensen"
-    ],
-    "correct": 2
-   },
+   "trivia": null,
    "holiday": {
     "name": "Christmas Day",
     "date": "2026-12-25",

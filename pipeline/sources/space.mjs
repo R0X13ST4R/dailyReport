@@ -228,6 +228,7 @@ async function launches(now) {
         // "TBD" style dates are placeholders, not a firm time.
         firm: ['Go', 'TBC'].includes(l.status?.abbrev ?? ''),
         image: typeof l.image === 'string' && l.image.startsWith('https://') ? l.image : null,
+        link: l.slug ? `https://spacelaunchnow.app/launch/${l.slug}` : null,
       };
     });
 }

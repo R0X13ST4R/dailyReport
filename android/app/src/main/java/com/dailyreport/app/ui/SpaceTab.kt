@@ -1,6 +1,9 @@
 package com.dailyreport.app.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.foundation.clickable
+import android.net.Uri
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -64,6 +67,37 @@ internal fun SpaceTab(report: Report) {
     FireballsCard(space)
 }
 
+private const val ISS_PASSES = "https://www.heavens-above.com/PassSummary.aspx?satid=25544&lat=-20.01&lng=148.25&loc=Bowen&alt=0&tz=AEST"
+private const val AURORA = "https://www.sws.bom.gov.au/Aurora"
+private const val ECLIPSES = "https://www.timeanddate.com/eclipse/list.html"
+private const val FIREBALLS = "https://cneos.jpl.nasa.gov/fireballs/"
+
+/** Wikipedia's article for a subject, or its search results when there is no exact match. */
+private fun wiki(subject: String): String = "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=" + Uri.encode(subject)
+
+/** NASA JPL's page for one asteroid. */
+private fun asteroidPage(name: String): String = "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=" + Uri.encode(name)
+
+/** Makes a row open a web page when tapped, the way headlines do. */
+@Composable
+private fun Modifier.opens(address: String?): Modifier {
+    if (address.isNullOrEmpty()) return this
+    val uri = LocalUriHandler.current
+    return clickable {
+        try {
+            uri.openUri(address)
+        } catch (e: Exception) {
+            // No browser to open it with.
+        }
+    }
+}
+
+/** A "more on the web" line at the foot of a card. */
+@Composable
+private fun MoreLink(label: String, address: String) {
+    Text("$label ↗", color = Palette.Accent, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.opens(address).padding(top = 10.dp, bottom = 2.dp))
+}
+
 @Composable
 private fun Divider() {
     Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.CardRaised))
@@ -92,7 +126,7 @@ private fun SkyTonightCard(space: Space) {
         }
         space.planets.forEachIndexed { index, planet ->
             if (index > 0) Divider()
-            Row(Modifier.fillMaxWidth().padding(vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().opens(wiki("${planet.name} planet")).padding(vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
                 // A fixed-width slot, so the names line up whatever the size of the dot.
                 Box(Modifier.width(22.dp), contentAlignment = Alignment.Center) {
                     Box(
@@ -143,12 +177,13 @@ private fun IssCard(space: Space) {
         passes.drop(1).forEach { pass ->
             Spacer(Modifier.height(8.dp))
             Divider()
-            Row(Modifier.fillMaxWidth().padding(top = 8.dp)) {
+            Row(Modifier.fillMaxWidth().opens(ISS_PASSES).padding(top = 8.dp)) {
                 Text("${pass.day}, ${pass.start}", color = Palette.Text, fontSize = 14.sp, modifier = Modifier.weight(1f))
                 Text("${pass.from} → ${pass.to} · ${pass.maxElevation}°", color = Palette.Muted, fontSize = 13.sp)
             }
         }
         Caption("It looks like a bright star gliding steadily across the sky, with no flashing lights. 90° is straight overhead.")
+        MoreLink("Every pass, with sky charts", ISS_PASSES)
     }
 }
 
@@ -157,6 +192,7 @@ private fun LaunchesCard(launches: List<Launch>) {
     if (launches.isEmpty()) return
     val next = launches.first()
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Palette.Card)) {
+        Column(Modifier.opens(next.link)) {
         if (next.image != null) {
             AsyncImage(
                 model = next.image,
@@ -177,11 +213,14 @@ private fun LaunchesCard(launches: List<Launch>) {
                 modifier = Modifier.padding(top = 6.dp),
             )
             Text("${next.`when`} Bowen time · ${next.site}", color = Palette.Muted, fontSize = 13.sp)
+            }
+        }
+        Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp)) {
 
             launches.drop(1).forEach { launch ->
                 Spacer(Modifier.height(10.dp))
                 Divider()
-                Row(Modifier.fillMaxWidth().padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.fillMaxWidth().opens(launch.link).padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(launch.name, color = Palette.Text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text("${launch.provider} · ${launch.rocket}", color = Palette.Muted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -202,7 +241,23 @@ private fun CrewCard(crew: Crew) {
             Spacer(Modifier.width(14.dp))
             Text("👩‍🚀 people are living off the planet today.", color = Palette.Muted, fontSize = 14.sp)
         }
-        Text(crew.people.joinToString(" · ") { it.name }, color = Palette.Text, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp))
+        Spacer(Modifier.height(6.dp))
+        // Two names to a row; each opens that person's Wikipedia page.
+        crew.people.chunked(2).forEach { pair ->
+            Row(Modifier.fillMaxWidth()) {
+                pair.forEach { person ->
+                    Text(
+                        "${person.name} ↗",
+                        color = Palette.Text,
+                        fontSize = 13.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f).opens(wiki("${person.name} astronaut")).padding(vertical = 6.dp),
+                    )
+                }
+                if (pair.size == 1) Spacer(Modifier.weight(1f))
+            }
+        }
     }
 }
 
@@ -259,6 +314,7 @@ private fun SpaceWeatherCard(weather: SpaceWeather) {
             )
             Caption("The Sun runs on an 11-year cycle. More sunspots mean more flares and more chance of aurora.")
         }
+        MoreLink("Live aurora watch for Australia", AURORA)
     }
 }
 
@@ -279,12 +335,12 @@ private fun AsteroidsCard(asteroids: Asteroids) {
                     "${it.minM}–${it.maxM} m across, ${it.speedKmS} km/s. ${it.`when`}.",
                 color = Palette.Muted,
                 fontSize = 13.sp,
-                modifier = Modifier.padding(bottom = 8.dp),
+                modifier = Modifier.opens(asteroidPage(it.name)).padding(bottom = 8.dp),
             )
         }
         coming.forEach { rock ->
             Divider()
-            Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().opens(asteroidPage(rock.name)).padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(rock.name, color = Palette.Text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                     Text("${rock.`when`} · ${rock.minM}–${rock.maxM} m", color = Palette.Muted, fontSize = 12.sp)
@@ -302,7 +358,7 @@ private fun FireballsCard(space: Space) {
     Card(title = "Recent fireballs") {
         space.fireballs.forEachIndexed { index, fireball ->
             if (index > 0) Divider()
-            Row(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+            Row(Modifier.fillMaxWidth().opens(FIREBALLS).padding(vertical = 8.dp)) {
                 Column(Modifier.weight(1f)) {
                     Text(fireball.`when`, color = Palette.Text, fontSize = 14.sp)
                     Text(fireball.where, color = Palette.Muted, fontSize = 12.sp)
@@ -325,7 +381,7 @@ private fun ShowersCard(space: Space) {
     Card(title = "Meteor showers coming up") {
         space.showers.forEachIndexed { index, shower ->
             if (index > 0) Divider()
-            Column(Modifier.fillMaxWidth().padding(vertical = 9.dp)) {
+            Column(Modifier.fillMaxWidth().opens(wiki("${shower.name} meteor shower")).padding(vertical = 9.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("🌠 ${shower.name}", color = Palette.Text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
                     Text(if (shower.inDays == 0) "tonight" else "in ${shower.inDays} days", color = Palette.Accent, fontSize = 13.sp)
@@ -347,7 +403,7 @@ private fun EclipsesCard(space: Space) {
     Card(title = "Next eclipses") {
         space.eclipses.forEachIndexed { index, eclipse ->
             if (index > 0) Divider()
-            Column(Modifier.fillMaxWidth().padding(vertical = 9.dp)) {
+            Column(Modifier.fillMaxWidth().opens(ECLIPSES).padding(vertical = 9.dp)) {
                 Text(eclipse.type, color = Palette.Text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                 Text("${eclipse.`when`} · in ${eclipse.inDays} days", color = Palette.Accent, fontSize = 13.sp)
                 Text(eclipse.note, color = Palette.Muted, fontSize = 13.sp)

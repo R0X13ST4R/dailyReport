@@ -74,10 +74,10 @@ internal fun rememberWater(): Pair<WaterState, (() -> Unit) -> Unit> {
     return state to change
 }
 
+/** Today's drum with the add and undo buttons. */
 @Composable
-internal fun WaterTab() {
+internal fun WaterTodayCard(water: WaterState, change: (() -> Unit) -> Unit) {
     val context = LocalContext.current
-    val (water, change) = rememberWater()
     val fraction = water.today.toFloat() / water.goal
     val glass = remember(water.today, water.goal) { Art.drum(fraction, 520, 600) }
     val left = (water.goal - water.today).coerceAtLeast(0)
@@ -111,6 +111,12 @@ internal fun WaterTab() {
         Caption("Tapping the water widget on your home screen also adds ${WaterStore.SERVE_ML} ml.")
     }
 
+}
+
+/** The 200 litre drum, the 7 and 30 day charts and the goal setting. */
+@Composable
+internal fun WaterHistoryCards(water: WaterState, change: (() -> Unit) -> Unit) {
+    val context = LocalContext.current
     // The long game: every bottle ever logged goes into a 200 L drum.
     val inDrum = water.total % WaterStore.BIG_DRUM_ML
     val drumsFilled = water.total / WaterStore.BIG_DRUM_ML

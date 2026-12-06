@@ -397,7 +397,6 @@ internal fun TodayExtras(extras: Extras?) {
     if (extras == null) return
     HolidayCard(extras.holiday)
     WildlifeCard(extras.wildlife)
-    TriviaCard(extras.trivia)
     FactCard(extras.fact)
     OnThisDayCard(extras.onThisDay)
 }
