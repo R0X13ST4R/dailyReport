@@ -369,16 +369,19 @@ internal fun PlanesCard() {
                     Spacer(Modifier.width(10.dp))
                     Column(Modifier.weight(1f)) {
                         Text(plane.callsign.ifEmpty { "Unknown" }, color = Palette.Text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                        Text(
+                        // Two short lines, so nothing wraps mid-phrase on a narrow screen.
+                        listOf(
                             listOfNotNull(
                                 plane.country.ifEmpty { null },
                                 plane.altitudeM?.let { String.format(Locale.US, "%,d m up", it.toInt()) },
+                            ),
+                            listOfNotNull(
                                 plane.speedKmh?.let { "${it.toInt()} km/h" },
                                 plane.heading?.let { "heading ${Live.compass(it)}" },
-                            ).joinToString(" · "),
-                            color = Palette.Muted,
-                            fontSize = 12.sp,
-                        )
+                            ),
+                        ).filter { it.isNotEmpty() }.forEach { parts ->
+                            Text(parts.joinToString(" · "), color = Palette.Muted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
                     }
                     Text("${plane.distanceKm.toInt()} km ${plane.bearing}", color = Palette.Accent, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                 }

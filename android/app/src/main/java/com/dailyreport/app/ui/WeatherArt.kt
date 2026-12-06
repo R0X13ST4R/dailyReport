@@ -142,7 +142,9 @@ internal fun SkyHero(weather: Weather, moonFraction: Double?, onClick: (() -> Un
                     val span = w + 200.dp.toPx()
                     val cx = ((slow * (1 + i * 0.35f) + i * 0.29f) % 1f) * span - 120.dp.toPx()
                     val cy = h * (0.20f + 0.13f * (i % 3))
-                    cloud(cx, cy, 0.8f + 0.25f * (i % 2), tint.copy(alpha = 0.55f + 0.1f * (i % 2)))
+                    // Clouds fade out over the left of the card, where the temperature is written.
+                    val clear = ((cx - w * 0.30f) / (w * 0.22f)).coerceIn(0f, 1f)
+                    cloud(cx, cy, 0.8f + 0.25f * (i % 2), tint.copy(alpha = (0.55f + 0.1f * (i % 2)) * clear))
                 }
             }
             if (now.icon in WET) {
