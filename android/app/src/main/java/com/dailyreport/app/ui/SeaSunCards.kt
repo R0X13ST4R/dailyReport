@@ -322,11 +322,11 @@ internal fun SunCard(weather: Weather?) {
     val sky = sunFromBowen(now)
 
     Card(title = "Sun") {
-        Box(Modifier.fillMaxWidth().height(200.dp).clip(RoundedCornerShape(16.dp))) {
+        Box(Modifier.fillMaxWidth().height(230.dp).clip(RoundedCornerShape(16.dp))) {
             Canvas(Modifier.fillMaxSize()) {
-                val horizon = size.height * 0.74f
+                val horizon = size.height * 0.76f
                 val pad = size.width * 0.09f
-                val lift = size.height * 0.50f
+                val lift = size.height * 0.40f
                 val top = lerp(if (up) Color(0xFF2F7FD6) else Color(0xFF050A16), Color(0xFF3A2F6B), nearEdge)
                 val low = lerp(if (up) Color(0xFFA9D6F7) else Color(0xFF14213F), Color(0xFFFF8A4C), nearEdge)
                 drawRect(Brush.verticalGradient(listOf(top, low), endY = horizon), size = Size(size.width, horizon))
@@ -348,10 +348,12 @@ internal fun SunCard(weather: Weather?) {
                 // The first and last hour of daylight, when the light is golden.
                 val golden = (60f / dayLength).coerceAtMost(0.5f)
                 for (band in listOf(0f to golden, 1f - golden to 1f)) {
+                    // A warm glow rising from the horizon, strongest at the ground.
+                    val glowTop = horizon - lift * 0.9f
                     drawRect(
-                        Color(0xFFFFC857).copy(alpha = 0.10f),
-                        topLeft = Offset(onArc(band.first).x, 0f),
-                        size = Size(onArc(band.second).x - onArc(band.first).x, horizon),
+                        Brush.verticalGradient(listOf(Color.Transparent, Color(0xFFFFC857).copy(alpha = 0.38f)), startY = glowTop, endY = horizon),
+                        topLeft = Offset(onArc(band.first).x, glowTop),
+                        size = Size(onArc(band.second).x - onArc(band.first).x, horizon - glowTop),
                     )
                 }
                 // The whole day's path dashed, then the part already travelled in solid gold.
@@ -426,6 +428,6 @@ internal fun SunCard(weather: Weather?) {
                 Modifier.weight(1f),
             )
         }
-        Caption("The shaded bands are the golden hours after sunrise and before sunset, when the light is soft and warm.")
+        Caption("The warm glow at each end marks the golden hours after sunrise and before sunset, when the light is soft.")
     }
 }

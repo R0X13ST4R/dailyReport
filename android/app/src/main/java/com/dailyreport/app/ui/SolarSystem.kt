@@ -484,7 +484,8 @@ internal fun DrawScope.drawSolarSystem(
             sub = if (view.detail && visibleTonight && info != null) info.`when` else null,
             x = s.x,
             y = s.y,
-            r = if (body.name == "Saturn") r * 2.1f else r,
+            // Room for Saturn's rings, and for the green ring round a visible planet.
+            r = (if (body.name == "Saturn") r * 2.1f else r) + (if (visibleTonight) 9.dp.toPx() else 0f),
             color = if (visibleTonight || index == focusIndex) Palette.Text else Palette.Muted,
             bold = visibleTonight,
             priority = if (index == focusIndex) 3 else if (visibleTonight) 2 else 1,
@@ -611,18 +612,19 @@ internal fun SolarSystemPreview(planets: List<Planet>) {
             }
         }
         Text(
-            "Green rings: visible tonight · tap to explore",
+            "Explore in 3D",
             color = Palette.Background,
             fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold,
             modifier = Modifier
-                .align(Alignment.BottomCenter)
+                .align(Alignment.BottomEnd)
                 .padding(10.dp)
                 .clip(RoundedCornerShape(50))
                 .background(Palette.Accent)
                 .padding(horizontal = 14.dp, vertical = 6.dp),
         )
     }
+    Text("Green rings mark the planets you can see tonight. The red dot on Earth is Bowen.", color = Palette.Muted, fontSize = 11.sp, modifier = Modifier.padding(top = 6.dp))
     if (open) SolarSystemExplorer(byName, texture, onClose = { open = false })
 }
 
