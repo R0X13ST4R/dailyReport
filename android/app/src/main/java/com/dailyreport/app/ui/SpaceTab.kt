@@ -85,6 +85,8 @@ private fun Pill(text: String, color: Color) {
 private fun SkyTonightCard(space: Space) {
     if (space.planets.isEmpty()) return
     Card(title = "Planets tonight from Bowen") {
+        SolarSystemPreview(space.planets)
+        Spacer(Modifier.height(12.dp))
         space.night?.let {
             Text("Dark from ${it.dark} to ${it.light}", color = Palette.Muted, fontSize = 13.sp, modifier = Modifier.padding(bottom = 6.dp))
         }
