@@ -13,7 +13,8 @@
 
         <activity
             android:name=".ui.MainActivity"
-            android:exported="true">
+            android:exported="true"
+            android:launchMode="singleTop">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -114,6 +115,18 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/space_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.RadarWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_radar_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/radar_widget_info" />
         </receiver>
 
     </application>

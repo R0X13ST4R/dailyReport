@@ -46,7 +46,7 @@ internal fun BomdOutCard() {
     Card(title = "BOM'D OUT live radar") {
         Box(Modifier.fillMaxWidth().height(460.dp).clip(RoundedCornerShape(14.dp)).background(Palette.CardRaised)) {
             // While the map is open full screen the small one is removed, so only one copy runs.
-            if (!fullScreen) BomdOutView(Modifier.fillMaxSize())
+            if (!fullScreen && !Shortcuts.openRadar) BomdOutView(Modifier.fillMaxSize())
         }
         Row(Modifier.fillMaxWidth().padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Text("Drag and pinch to move the map.", color = Palette.Muted, fontSize = 12.sp, modifier = Modifier.weight(1f))
@@ -64,24 +64,33 @@ internal fun BomdOutCard() {
         }
     }
 
-    if (fullScreen) {
-        Dialog(onDismissRequest = { fullScreen = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-            Box(Modifier.fillMaxSize().background(Palette.Background).statusBarsPadding()) {
-                BomdOutView(Modifier.fillMaxSize())
-                Text(
-                    "Close",
-                    color = Palette.Background,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(10.dp)
-                        .clip(RoundedCornerShape(50))
-                        .background(Palette.Accent)
-                        .clickable { fullScreen = false }
-                        .padding(horizontal = 16.dp, vertical = 8.dp),
-                )
-            }
+    if (fullScreen) BomdOutFullScreen(onClose = { fullScreen = false })
+}
+
+/** Set from outside the screen (a widget tap) to ask for something to be opened. */
+internal object Shortcuts {
+    var openRadar by mutableStateOf(false)
+}
+
+/** The map over the whole screen, with a Close button. */
+@Composable
+internal fun BomdOutFullScreen(onClose: () -> Unit) {
+    Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Box(Modifier.fillMaxSize().background(Palette.Background).statusBarsPadding()) {
+            BomdOutView(Modifier.fillMaxSize())
+            Text(
+                "Close",
+                color = Palette.Background,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(10.dp)
+                    .clip(RoundedCornerShape(50))
+                    .background(Palette.Accent)
+                    .clickable(onClick = onClose)
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+            )
         }
     }
 }

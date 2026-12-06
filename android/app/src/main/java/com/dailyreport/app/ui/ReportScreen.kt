@@ -50,6 +50,9 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
     val scope = rememberCoroutineScope()
     val goTo: (Int) -> Unit = { page -> scope.launch { pager.animateScrollToPage(page) } }
 
+    // Set when the radar widget is tapped: the map opens full screen over whichever tab is showing.
+    if (Shortcuts.openRadar) BomdOutFullScreen(onClose = { Shortcuts.openRadar = false })
+
     Column(Modifier.fillMaxSize().background(Palette.Background).safeDrawingPadding()) {
         Header(report, error)
         TabRow(
@@ -63,8 +66,17 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
                     onClick = { goTo(index) },
                     selectedContentColor = Palette.Accent,
                     unselectedContentColor = Palette.Muted,
-                    text = { Text(title, fontSize = 13.sp, softWrap = false, fontWeight = FontWeight.SemiBold, maxLines = 1) },
-                )
+                ) {
+                    // Laid out by hand: the standard tab's side padding cut off "Weather" on a phone.
+                    Text(
+                        title,
+                        fontSize = 13.sp,
+                        softWrap = false,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1,
+                        modifier = Modifier.padding(vertical = 14.dp),
+                    )
+                }
             }
         }
         PullToRefreshBox(isRefreshing = refreshing, onRefresh = onRefresh, modifier = Modifier.fillMaxSize()) {

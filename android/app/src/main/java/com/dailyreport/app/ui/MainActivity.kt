@@ -1,6 +1,7 @@
 package com.dailyreport.app.ui
 
 import android.app.Application
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -52,6 +53,7 @@ class ReportViewModel(app: Application) : AndroidViewModel(app) {
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) handleShortcut(intent)
         setContent {
             DailyReportTheme {
                 val model: ReportViewModel = viewModel()
@@ -63,5 +65,19 @@ class MainActivity : ComponentActivity() {
                 )
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleShortcut(intent)
+    }
+
+    private fun handleShortcut(intent: Intent?) {
+        if (intent?.getStringExtra(EXTRA_OPEN) == OPEN_RADAR) Shortcuts.openRadar = true
+    }
+
+    companion object {
+        const val EXTRA_OPEN = "open"
+        const val OPEN_RADAR = "radar"
     }
 }

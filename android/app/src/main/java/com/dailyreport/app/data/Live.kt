@@ -56,8 +56,8 @@ object Live {
     /** Radar tile for a frame: 256 px, colour scheme 2, smoothed, with snow shown. */
     fun radarTile(frame: Frame, zoom: Int, x: Int, y: Int): String = "${frame.tilePrefix}/256/$zoom/$x/$y/2/1_1.png"
 
-    /** Dark base map tile underneath the radar (CARTO, from OpenStreetMap data). */
-    fun mapTile(zoom: Int, x: Int, y: Int): String = "https://basemaps.cartocdn.com/dark_all/$zoom/$x/$y.png"
+    /** Standard OpenStreetMap tile, used as the base map under the radar snapshot. */
+    fun mapTile(zoom: Int, x: Int, y: Int): String = "https://tile.openstreetmap.org/$zoom/$x/$y.png"
 
     /** Where a place falls on the web-map tile grid, as fractional tile numbers. */
     fun tilePosition(lat: Double, lon: Double, zoom: Int): Pair<Double, Double> {

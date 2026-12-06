@@ -90,12 +90,15 @@ private fun SkyTonightCard(space: Space) {
         space.planets.forEachIndexed { index, planet ->
             if (index > 0) Divider()
             Row(Modifier.fillMaxWidth().padding(vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    Modifier
-                        .size(if (planet.name == "Jupiter" || planet.name == "Saturn") 22.dp else 16.dp)
-                        .clip(CircleShape)
-                        .background((PLANET_COLORS[planet.name] ?: Palette.Muted).copy(alpha = if (planet.visible) 1f else 0.3f)),
-                )
+                // A fixed-width slot, so the names line up whatever the size of the dot.
+                Box(Modifier.width(22.dp), contentAlignment = Alignment.Center) {
+                    Box(
+                        Modifier
+                            .size(if (planet.name == "Jupiter" || planet.name == "Saturn") 22.dp else 16.dp)
+                            .clip(CircleShape)
+                            .background((PLANET_COLORS[planet.name] ?: Palette.Muted).copy(alpha = if (planet.visible) 1f else 0.3f)),
+                    )
+                }
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {

@@ -17,4 +17,6 @@
     <string name="widget_moon_description">Tonight\'s moon, drawn at its exact phase.</string>
     <string name="widget_space_name">Space tonight</string>
     <string name="widget_space_description">Next space station pass, next rocket launch, planets and solar storm level.</string>
+    <string name="widget_radar_name">BOM\'D OUT radar</string>
+    <string name="widget_radar_description">Rain radar around Bowen. Tap for the live map.</string>
 </resources>
