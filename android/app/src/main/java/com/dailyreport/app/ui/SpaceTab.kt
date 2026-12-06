@@ -50,17 +50,18 @@ internal fun SpaceTab(report: Report) {
         return
     }
     if (section?.stale == true) Text("Space data was not updated last night.", color = Palette.Warm, fontSize = 12.sp)
+    // Order chosen by the user.
     SkyTonightCard(space)
-    IssCard(space)
-    PlanesCard()
     LaunchesCard(space.launches.filterNot { Format.isPast(it.net) })
+    ShowersCard(space)
+    space.weather?.let { SpaceWeatherCard(it) }
+    IssCard(space)
+    EclipsesCard(space)
+    PlanesCard()
     space.crew?.let { CrewCard(it) }
     SpaceNewsCard(report.extras?.data?.spaceNews.orEmpty())
-    space.weather?.let { SpaceWeatherCard(it) }
     space.asteroids?.let { AsteroidsCard(it) }
     FireballsCard(space)
-    ShowersCard(space)
-    EclipsesCard(space)
 }
 
 @Composable
