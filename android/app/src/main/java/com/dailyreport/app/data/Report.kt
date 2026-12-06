@@ -253,6 +253,8 @@ data class Planet(
     val direction: String? = null,
     val altitude: Int? = null,
     val bestTime: String? = null,
+    val from: String? = null,
+    val until: String? = null,
 )
 
 @Serializable

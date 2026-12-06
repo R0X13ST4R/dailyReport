@@ -602,14 +602,13 @@ internal fun SolarSystemPreview(planets: List<Planet>) {
         if (!open) {
             Canvas(Modifier.fillMaxSize()) {
                 drawSolarSystem(
-                    OrreryView(now, yaw, 50f, 17.5f, null, trueScale = false, markers = true, pulse = pulse, labels = true, detail = false),
+                    OrreryView(now, yaw, 50f, 11.5f, null, trueScale = false, markers = true, pulse = pulse, labels = true, detail = false),
                     byName,
                     texture,
                     cache,
                     null,
                 )
             }
-            EarthInset(now, texture, Modifier.align(Alignment.TopEnd).padding(8.dp))
         }
         Text(
             "Green rings: visible tonight · tap to explore",

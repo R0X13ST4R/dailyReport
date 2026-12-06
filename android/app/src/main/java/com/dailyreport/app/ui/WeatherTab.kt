@@ -239,47 +239,7 @@ private fun RainCard(weather: Weather) {
     }
 }
 
-@Composable
-private fun SeaCard(weather: Weather) {
-    val sea = weather.sea ?: return
-    Card(title = "Sea off Bowen") {
-        WaveStrip(sea.waveHeightM)
-        Spacer(Modifier.height(12.dp))
-        StatRow(
-            "Water temp" to (sea.temp?.let { String.format(java.util.Locale.US, "%.1f°", it) } ?: "–"),
-            "Waves" to (sea.waveHeightM?.let { String.format(java.util.Locale.US, "%.1f m", it) } ?: "–"),
-            "Wave period" to (sea.wavePeriodS?.let { "${it.toInt()} s" } ?: "–"),
-            "From" to (sea.waveDir ?: "–"),
-        )
-        Caption("Water at 26.5° or warmer can sustain tropical cyclones.")
-    }
-}
-
 /** The sun's arc for today, with the sun placed where it is now. */
-@Composable
-internal fun SunCard(weather: Weather?) {
-    val today = weather?.daily?.firstOrNull() ?: return
-    val progress = Format.dayProgress(today.sunrise, today.sunset)
-    // Rounded so the picture is only redrawn when the sun has visibly moved.
-    val step = (progress * 200).toInt()
-    val picture = remember(step) { Art.sunArc(progress, 900, 300) }
-    Card(title = "Sun") {
-        Picture(picture, "The sun's path today", Modifier.fillMaxWidth().height(110.dp))
-        Row(Modifier.fillMaxWidth()) {
-            Stat("🌅 Sunrise", Format.clock(today.sunrise), Modifier.weight(1f))
-            Stat("Daylight", Format.dayLength(today.sunrise, today.sunset), Modifier.weight(1f))
-            Stat("🌇 Sunset", Format.clock(today.sunset), Modifier.weight(1f))
-        }
-        Caption(
-            when {
-                progress < 0f -> "The sun is not up yet."
-                progress > 1f -> "The sun has set."
-                else -> "${(progress * 100).toInt()}% of the way through daylight."
-            }
-        )
-    }
-}
-
 /** Tonight's moon drawn at its exact phase, with the dates of the next four main phases. */
 @Composable
 internal fun MoonCard(moon: Moon?) {

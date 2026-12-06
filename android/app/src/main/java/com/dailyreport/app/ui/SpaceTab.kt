@@ -24,6 +24,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -124,35 +125,48 @@ private fun SkyTonightCard(space: Space) {
         space.night?.let {
             Text("Dark from ${it.dark} to ${it.light}", color = Palette.Muted, fontSize = 13.sp, modifier = Modifier.padding(bottom = 6.dp))
         }
-        space.planets.forEachIndexed { index, planet ->
-            if (index > 0) Divider()
-            Row(Modifier.fillMaxWidth().opens(wiki("${planet.name} planet")).padding(vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
-                // A fixed-width slot, so the names line up whatever the size of the dot.
-                Box(Modifier.width(22.dp), contentAlignment = Alignment.Center) {
+        // One tidy line per planet: name, when to look, and where. Visible ones first.
+        Row(Modifier.fillMaxWidth().padding(bottom = 4.dp)) {
+            Text("PLANET", color = Palette.Muted, fontSize = 10.sp, modifier = Modifier.weight(1.25f))
+            Text("LOOK", color = Palette.Muted, fontSize = 10.sp, modifier = Modifier.weight(1.5f))
+            Text("BEST AT", color = Palette.Muted, fontSize = 10.sp, textAlign = TextAlign.End, modifier = Modifier.weight(1.25f))
+        }
+        space.planets.sortedByDescending { it.visible }.forEach { planet ->
+            Divider()
+            Row(Modifier.fillMaxWidth().opens(wiki("${planet.name} planet")).padding(vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.weight(1.25f), verticalAlignment = Alignment.CenterVertically) {
                     Box(
                         Modifier
-                            .size(if (planet.name == "Jupiter" || planet.name == "Saturn") 22.dp else 16.dp)
+                            .size(10.dp)
                             .clip(CircleShape)
                             .background((PLANET_COLORS[planet.name] ?: Palette.Muted).copy(alpha = if (planet.visible) 1f else 0.3f)),
                     )
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        planet.name,
+                        color = if (planet.visible) Palette.Text else Palette.Muted,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1,
+                    )
                 }
-                Spacer(Modifier.width(12.dp))
-                Column(Modifier.weight(1f)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            planet.name,
-                            color = if (planet.visible) Palette.Text else Palette.Muted,
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                        Spacer(Modifier.width(8.dp))
-                        if (planet.visible) Pill(planet.`when`, Palette.Accent)
+                if (planet.visible) {
+                    Column(Modifier.weight(1.5f)) {
+                        Text(planet.`when`, color = Palette.Accent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                        val window = listOfNotNull(planet.from, planet.until).joinToString(" – ")
+                        if (window.isNotEmpty()) Text(window, color = Palette.Muted, fontSize = 11.sp, maxLines = 1)
                     }
-                    Text(planet.detail, color = Palette.Muted, fontSize = 13.sp)
+                    Column(Modifier.weight(1.25f), horizontalAlignment = Alignment.End) {
+                        Text(planet.bestTime ?: "–", color = Palette.Text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                        val where = listOfNotNull(planet.altitude?.let { "$it° up" }, planet.direction).joinToString(" · ")
+                        if (where.isNotEmpty()) Text(where, color = Palette.Muted, fontSize = 11.sp, maxLines = 1)
+                    }
+                } else {
+                    Text("Not visible tonight", color = Palette.Muted, fontSize = 12.sp, modifier = Modifier.weight(2.75f))
                 }
             }
         }
-        Caption("Venus and Jupiter are the brightest things in the sky after the Moon. Planets shine steadily; stars twinkle.")
+        Caption("Up is degrees above the horizon (90° is overhead). Planets shine steadily; stars twinkle. Tap a planet to read about it.")
     }
 }
 
@@ -192,13 +206,13 @@ private fun LaunchesCard(launches: List<Launch>) {
     if (launches.isEmpty()) return
     val next = launches.first()
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Palette.Card)) {
-        Column(Modifier.opens(next.link)) {
+        Column(Modifier.fillMaxWidth().opens(next.link)) {
         if (next.image != null) {
             AsyncImage(
                 model = next.image,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).background(Palette.CardRaised),
+                modifier = Modifier.fillMaxWidth().aspectRatio(4f / 3f).background(Palette.CardRaised),
             )
         }
         Column(Modifier.padding(16.dp)) {
