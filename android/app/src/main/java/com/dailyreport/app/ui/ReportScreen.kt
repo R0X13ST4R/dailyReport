@@ -22,6 +22,15 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
+import com.dailyreport.app.widget.updateAllWidgets
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.foundation.shape.CutCornerShape
+import androidx.compose.foundation.border
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
@@ -55,12 +64,35 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
     if (Shortcuts.openRadar) BomdOutFullScreen(onClose = { Shortcuts.openRadar = false })
     if (Shortcuts.showHealthPrivacy) HealthPrivacyDialog(onClose = { Shortcuts.showHealthPrivacy = false })
 
-    Column(Modifier.fillMaxSize().background(Palette.Background).safeDrawingPadding()) {
+    val sciFi = Looks.current.sciFi
+    val gridLine = Palette.Accent.copy(alpha = 0.05f)
+    Column(
+        Modifier
+            .fillMaxSize()
+            .background(Palette.Background)
+            // The sci-fi look has a faint grid behind everything, like a console screen.
+            .drawBehind {
+                if (sciFi) {
+                    val step = 28.dp.toPx()
+                    var x = 0f
+                    while (x < size.width) {
+                        drawLine(gridLine, Offset(x, 0f), Offset(x, size.height), strokeWidth = 1f)
+                        x += step
+                    }
+                    var y = 0f
+                    while (y < size.height) {
+                        drawLine(gridLine, Offset(0f, y), Offset(size.width, y), strokeWidth = 1f)
+                        y += step
+                    }
+                }
+            }
+            .safeDrawingPadding(),
+    ) {
         Header(report, error)
         UpdateBanner()
         TabRow(
             selectedTabIndex = pager.currentPage,
-            containerColor = Palette.Background,
+            containerColor = if (sciFi) Color.Transparent else Palette.Background,
             contentColor = Palette.Accent,
         ) {
             TABS.forEachIndexed { index, title ->
@@ -72,8 +104,10 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
                 ) {
                     // Laid out by hand: the standard tab's side padding cut off "Weather" on a phone.
                     Text(
-                        title,
-                        fontSize = 13.sp,
+                        if (sciFi) title.uppercase() else title,
+                        fontSize = if (sciFi) 12.sp else 13.sp,
+                        fontFamily = if (sciFi) FontFamily.Monospace else null,
+                        letterSpacing = if (sciFi) 1.sp else TextUnit.Unspecified,
                         softWrap = false,
                         fontWeight = FontWeight.SemiBold,
                         maxLines = 1,
@@ -116,9 +150,43 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
 
 @Composable
 private fun Header(report: Report?, error: String?) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val sciFi = Looks.current.sciFi
     Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 4.dp)) {
-        Text(Format.today(), color = Palette.Text, fontSize = 22.sp, fontWeight = FontWeight.Bold)
-        Text("Updated ${Format.updated(report?.generatedAt)}", color = Palette.Muted, fontSize = 12.sp)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                if (sciFi) Format.today().uppercase() else Format.today(),
+                color = if (sciFi) Palette.Accent else Palette.Text,
+                fontSize = if (sciFi) 19.sp else 22.sp,
+                fontWeight = FontWeight.Bold,
+                fontFamily = if (sciFi) FontFamily.Monospace else null,
+                letterSpacing = if (sciFi) 1.sp else TextUnit.Unspecified,
+                modifier = Modifier.weight(1f),
+            )
+            // Switches between the classic and sci-fi looks; the widgets follow.
+            Text(
+                if (sciFi) "◈ SCI-FI" else "◇ Classic",
+                color = Palette.Accent,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.SemiBold,
+                fontFamily = if (sciFi) FontFamily.Monospace else null,
+                modifier = Modifier
+                    .clip(if (sciFi) CutCornerShape(6.dp) else RoundedCornerShape(50))
+                    .border(1.dp, Palette.Accent.copy(alpha = 0.5f), if (sciFi) CutCornerShape(6.dp) else RoundedCornerShape(50))
+                    .clickable {
+                        Looks.toggle(context)
+                        scope.launch { updateAllWidgets(context) }
+                    }
+                    .padding(horizontal = 10.dp, vertical = 6.dp),
+            )
+        }
+        Text(
+            if (sciFi) "// SYNC ${Format.updated(report?.generatedAt).uppercase()}" else "Updated ${Format.updated(report?.generatedAt)}",
+            color = Palette.Muted,
+            fontSize = if (sciFi) 11.sp else 12.sp,
+            fontFamily = if (sciFi) FontFamily.Monospace else null,
+        )
         if (report != null && Format.isStale(report.generatedAt)) {
             Notice("This report is more than ${Format.STALE_AFTER_HOURS} hours old.")
         }
@@ -150,21 +218,37 @@ internal fun Card(
     onClick: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val sciFi = Looks.current.sciFi
+    // Sci-fi panels have two cut corners, a thin glowing edge and a faint top-to-bottom sheen.
+    val shape = if (sciFi) CutCornerShape(topStart = 16.dp, bottomEnd = 16.dp) else RoundedCornerShape(20.dp)
+    val edge = tint ?: Palette.Accent
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .background(tint?.copy(alpha = 0.16f) ?: Palette.Card)
+            .clip(shape)
+            .then(
+                if (sciFi) {
+                    Modifier
+                        .background(Brush.verticalGradient(listOf(Palette.CardRaised.copy(alpha = 0.92f), Palette.Card.copy(alpha = 0.92f))))
+                        .background(tint?.copy(alpha = 0.14f) ?: Color.Transparent)
+                        .border(1.dp, Brush.linearGradient(listOf(edge.copy(alpha = 0.75f), edge.copy(alpha = 0.12f))), shape)
+                } else {
+                    Modifier.background(tint?.copy(alpha = 0.16f) ?: Palette.Card)
+                }
+            )
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .padding(16.dp),
     ) {
         if (title != null) {
             Row(Modifier.fillMaxWidth().padding(bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (sciFi) Text("▸ ", color = Palette.Accent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                 Text(
                     title.uppercase(),
-                    color = Palette.Muted,
-                    fontSize = 12.sp,
+                    color = if (sciFi) Palette.Accent.copy(alpha = 0.85f) else Palette.Muted,
+                    fontSize = if (sciFi) 11.sp else 12.sp,
                     fontWeight = FontWeight.SemiBold,
+                    fontFamily = if (sciFi) FontFamily.Monospace else null,
+                    letterSpacing = if (sciFi) 1.5.sp else TextUnit.Unspecified,
                     modifier = Modifier.weight(1f),
                 )
                 if (stale) Text("not updated last night", color = Palette.Warm, fontSize = 11.sp)
