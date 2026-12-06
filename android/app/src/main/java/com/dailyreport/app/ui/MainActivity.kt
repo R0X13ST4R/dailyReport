@@ -74,6 +74,11 @@ class MainActivity : ComponentActivity() {
 
     private fun handleShortcut(intent: Intent?) {
         if (intent?.getStringExtra(EXTRA_OPEN) == OPEN_RADAR) Shortcuts.openRadar = true
+        // Android opens the app this way when asked why it wants health data.
+        val action = intent?.action
+        if (action == "androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" || action == "android.intent.action.VIEW_PERMISSION_USAGE") {
+            Shortcuts.showHealthPrivacy = true
+        }
     }
 
     companion object {

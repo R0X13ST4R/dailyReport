@@ -20,7 +20,7 @@ internal fun TodayTab(report: Report, goTo: (Int) -> Unit) {
         SkyHero(weather, report.moon?.data?.fraction, onClick = { goTo(TAB_WEATHER) })
     }
     EnsoStatusCard(report.enso, detailed = false, onClick = { goTo(TAB_WEATHER) })
-    WaterSummaryCard(onClick = { goTo(TAB_WATER) })
+    WaterSummaryCard(onClick = { goTo(TAB_HEALTH) })
 
     val top = report.news?.data?.groups.orEmpty().mapNotNull { it.items.firstOrNull() }
     if (top.isNotEmpty()) {

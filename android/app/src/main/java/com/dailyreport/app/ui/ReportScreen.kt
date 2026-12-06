@@ -40,8 +40,9 @@ internal const val TAB_TODAY = 0
 internal const val TAB_WEATHER = 1
 internal const val TAB_NEWS = 2
 internal const val TAB_SPACE = 3
-internal const val TAB_WATER = 4
-private val TABS = listOf("Today", "Weather", "News", "Space", "Water")
+/** Health holds the watch data and the water counter. */
+internal const val TAB_HEALTH = 4
+private val TABS = listOf("Today", "Weather", "News", "Space", "Health")
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
@@ -52,6 +53,7 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
 
     // Set when the radar widget is tapped: the map opens full screen over whichever tab is showing.
     if (Shortcuts.openRadar) BomdOutFullScreen(onClose = { Shortcuts.openRadar = false })
+    if (Shortcuts.showHealthPrivacy) HealthPrivacyDialog(onClose = { Shortcuts.showHealthPrivacy = false })
 
     Column(Modifier.fillMaxSize().background(Palette.Background).safeDrawingPadding()) {
         Header(report, error)
@@ -86,9 +88,9 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
                     Modifier.fillMaxSize().verticalScroll(scroll).padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    if (page == TAB_WATER) {
-                        // The water log lives on the phone, so it works without a report.
-                        WaterTab()
+                    if (page == TAB_HEALTH) {
+                        // Health and water data live on the phone, so this works without a report.
+                        HealthTab()
                     } else if (report == null) {
                         Card {
                             Text(

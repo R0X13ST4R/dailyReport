@@ -70,6 +70,7 @@ internal fun BomdOutCard() {
 /** Set from outside the screen (a widget tap) to ask for something to be opened. */
 internal object Shortcuts {
     var openRadar by mutableStateOf(false)
+    var showHealthPrivacy by mutableStateOf(false)
 }
 
 /** The map over the whole screen, with a Close button. */
