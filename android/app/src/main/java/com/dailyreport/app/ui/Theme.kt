@@ -11,7 +11,7 @@ import androidx.compose.ui.graphics.Color
 
 /** One complete set of colours for the app. */
 class Look(
-    val sciFi: Boolean,
+    val matte: Boolean,
     val background: Color,
     val card: Color,
     val cardRaised: Color,
@@ -28,10 +28,10 @@ class Look(
 /** The looks on offer and which one is in use. The choice is remembered on the phone. */
 object Looks {
     private const val PREFS = "settings"
-    private const val KEY = "sci_fi"
+    private const val KEY = "matte"
 
     val Classic = Look(
-        sciFi = false,
+        matte = false,
         background = Color(0xFF0B0E13),
         card = Color(0xFF151A22),
         cardRaised = Color(0xFF1D242E),
@@ -45,20 +45,20 @@ object Looks {
         rain = Color(0xFF4CA6FF),
     )
 
-    /** Near-black blue with neon cyan, like a ship's console. */
-    val SciFi = Look(
-        sciFi = true,
-        background = Color(0xFF02050B),
-        card = Color(0xFF07111E),
-        cardRaised = Color(0xFF0D1F33),
-        text = Color(0xFFD9F7FF),
-        muted = Color(0xFF6391AD),
-        accent = Color(0xFF00E5FF),
-        warm = Color(0xFFFFA726),
-        cool = Color(0xFF4D8DFF),
-        calm = Color(0xFF39FFA0),
-        alert = Color(0xFFFF3D71),
-        rain = Color(0xFF4D8DFF),
+    /** Neutral greys with no blue tint and soft, dusty colours: nothing glows, nothing shines. */
+    val Matte = Look(
+        matte = true,
+        background = Color(0xFF111111),
+        card = Color(0xFF1B1B1B),
+        cardRaised = Color(0xFF262626),
+        text = Color(0xFFE0E0E0),
+        muted = Color(0xFF8A8A8A),
+        accent = Color(0xFF8FB0CC),
+        warm = Color(0xFFD4996A),
+        cool = Color(0xFF7C9FC7),
+        calm = Color(0xFF8DB592),
+        alert = Color(0xFFD07070),
+        rain = Color(0xFF7C9FC7),
     )
 
     /** Reading this while drawing makes the screen redraw when the look changes. */
@@ -66,13 +66,13 @@ object Looks {
         private set
 
     fun load(context: Context) {
-        val sciFi = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY, false)
-        current = if (sciFi) SciFi else Classic
+        val matte = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY, false)
+        current = if (matte) Matte else Classic
     }
 
     fun toggle(context: Context) {
-        current = if (current.sciFi) Classic else SciFi
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY, current.sciFi).apply()
+        current = if (current.matte) Classic else Matte
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY, current.matte).apply()
     }
 }
 
