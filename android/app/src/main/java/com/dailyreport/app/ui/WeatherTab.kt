@@ -47,22 +47,25 @@ internal fun WeatherTab(report: Report) {
     val section = report.weather
     val weather = section?.data
     val moon = report.moon?.data
-    report.warnings?.let { WarningsCard(it) }
+    // Order chosen by the user: live radar first, then conditions now, then the forecasts.
+    BomdOutCard()
     if (weather == null) {
         Card(title = "Bowen", stale = section?.stale ?: false) { Unavailable() }
     } else {
         if (section?.stale == true) Text("Weather was not updated last night.", color = Palette.Warm, fontSize = 12.sp)
-        SkyHero(weather, moon?.fraction)
-        BomdOutCard()
         DialsCard(weather)
         AirCard(weather.air)
+    }
+    MoonCard(moon)
+    report.warnings?.let { WarningsCard(it) }
+    if (weather != null) {
+        SkyHero(weather, moon?.fraction)
         HourlyCard(weather)
         ForecastCard(weather)
         RainCard(weather)
         SeaCard(weather)
     }
     SunCard(weather)
-    MoonCard(moon)
     EnsoSection(report)
 }
 
