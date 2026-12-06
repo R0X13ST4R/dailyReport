@@ -9,6 +9,7 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.dailyreport.app.data.ReportRepository
+import com.dailyreport.app.data.Updater
 import com.dailyreport.app.widget.updateAllWidgets
 import java.util.concurrent.TimeUnit
 
@@ -21,6 +22,12 @@ class RefreshWorker(context: Context, params: WorkerParameters) : CoroutineWorke
     override suspend fun doWork(): Result {
         val outcome = ReportRepository.refresh(applicationContext)
         updateAllWidgets(applicationContext)
+        // Installs a waiting app update if Android allows it without asking and the app is not open.
+        try {
+            Updater.installInBackground(applicationContext)
+        } catch (e: Exception) {
+            // An update problem must never fail the report refresh.
+        }
         return if (outcome.isSuccess) Result.success() else Result.retry()
     }
 

@@ -7,8 +7,9 @@ on:
       - ".github/workflows/android.yml"
   workflow_dispatch:
 
+# Write access is for publishing the APK to the "latest" release, which the app's updater reads.
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -25,6 +26,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
+
+      # Every build gets a higher number than the one before, which is how the app spots an update.
+      - name: Number this build
+        run: |
+          echo "VERSION_CODE=$((1000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
+          echo "VERSION_NAME=build $GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
 
       - name: Build debug APK
         working-directory: android
@@ -45,3 +52,16 @@ jobs:
           name: daily-report-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+      # The APK goes up first and the version file last, so the app never sees a new version
+      # number before the matching APK is there.
+      - name: Publish for the in-app updater
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk daily-report.apk
+          echo "{\"versionCode\": $VERSION_CODE, \"versionName\": \"$VERSION_NAME\"}" > version.json
+          gh release view latest >/dev/null 2>&1 || gh release create latest --title "Latest build" --notes "The newest build of the app. The app's own updater installs from here."
+          gh release upload latest daily-report.apk --clobber
+          gh release upload latest version.json --clobber

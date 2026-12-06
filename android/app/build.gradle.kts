@@ -16,8 +16,10 @@ android {
         applicationId = "com.dailyreport.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 16
-        versionName = "1.15"
+        // Set by the cloud build, which numbers every build higher than the last so the
+        // in-app updater can tell when a newer one exists.
+        versionCode = (System.getenv("VERSION_CODE") ?: "1").toInt()
+        versionName = System.getenv("VERSION_NAME") ?: "local build"
         buildConfigField("String", "REPORT_URL", "\"$reportUrl\"")
     }
 

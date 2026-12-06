@@ -57,6 +57,7 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
 
     Column(Modifier.fillMaxSize().background(Palette.Background).safeDrawingPadding()) {
         Header(report, error)
+        UpdateBanner()
         TabRow(
             selectedTabIndex = pager.currentPage,
             containerColor = Palette.Background,
