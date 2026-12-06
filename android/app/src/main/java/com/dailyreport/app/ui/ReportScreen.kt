@@ -81,8 +81,9 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
         }
         PullToRefreshBox(isRefreshing = refreshing, onRefresh = onRefresh, modifier = Modifier.fillMaxSize()) {
             HorizontalPager(state = pager, modifier = Modifier.fillMaxSize(), verticalAlignment = Alignment.Top) { page ->
+                val scroll = rememberScrollState()
                 Column(
-                    Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+                    Modifier.fillMaxSize().verticalScroll(scroll).padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     if (page == TAB_WATER) {
@@ -100,7 +101,7 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
                             TAB_TODAY -> TodayTab(report, goTo)
                             TAB_WEATHER -> WeatherTab(report)
                             TAB_SPACE -> SpaceTab(report)
-                            else -> NewsTab(report)
+                            else -> NewsTab(report, scroll)
                         }
                     }
                     Spacer(Modifier.height(8.dp))

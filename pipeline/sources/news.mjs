@@ -3,7 +3,10 @@
 import { fetchText } from '../lib/http.mjs';
 import { parseRssItems } from '../lib/rss.mjs';
 
-const PER_GROUP = 10;
+// The app shows a few headlines at first and reveals more as the reader scrolls, so each group
+// carries everything the feeds offer tonight plus older stories kept from previous nights.
+const MAX_PER_GROUP = 150;
+const KEEP_DAYS = 14;
 
 const GROUPS = [
   {
@@ -55,7 +58,7 @@ async function loadFeed(feed) {
 function interleave(lists, seen) {
   const picked = [];
   const queues = lists.map((list) => [...list]);
-  while (picked.length < PER_GROUP && queues.some((q) => q.length)) {
+  while (queues.some((q) => q.length)) {
     for (const queue of queues) {
       while (queue.length) {
         const item = queue.shift();
@@ -66,13 +69,27 @@ function interleave(lists, seen) {
         picked.push(item);
         break;
       }
-      if (picked.length >= PER_GROUP) break;
     }
   }
   return picked;
 }
 
-export async function getNews() {
+/** Stories from earlier nights that tonight's feeds no longer list, newest first. */
+function carriedOver(previousGroup, seen, now) {
+  const cutoff = new Date(now.getTime() - KEEP_DAYS * 86400000).toISOString();
+  const kept = [];
+  for (const item of previousGroup?.items ?? []) {
+    if (!item?.title || !item?.link || !item.published || item.published < cutoff) continue;
+    const key = normalise(item.title);
+    if (seen.has(key) || seen.has(item.link)) continue;
+    seen.add(key);
+    seen.add(item.link);
+    kept.push(item);
+  }
+  return kept.sort((a, b) => b.published.localeCompare(a.published));
+}
+
+export async function getNews(previous = null, now = new Date()) {
   const seen = new Set();
   const groups = [];
   const errors = [];
@@ -89,6 +106,12 @@ export async function getNews() {
 
   if (groups.every((g) => g.items.length === 0)) {
     throw new Error(`No news feeds returned headlines. ${errors.join('; ')}`);
+  }
+
+  // Tonight's stories lead; older ones follow, so scrolling down goes back in time.
+  for (const group of groups) {
+    const old = carriedOver(previous?.groups?.find((g) => g.id === group.id), seen, now);
+    group.items = [...group.items, ...old].slice(0, MAX_PER_GROUP);
   }
   return { groups, feedErrors: errors };
 }

@@ -41,7 +41,7 @@ async function main() {
   let fresh = 0;
 
   const names = Object.keys(SECTIONS);
-  const results = await Promise.allSettled(names.map((name) => SECTIONS[name]()));
+  const results = await Promise.allSettled(names.map((name) => (name === 'news' ? getNews(previous?.news?.data) : SECTIONS[name]())));
 
   results.forEach((result, i) => {
     const name = names[i];

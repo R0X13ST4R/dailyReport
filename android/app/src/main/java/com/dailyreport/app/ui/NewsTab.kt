@@ -1,5 +1,6 @@
 package com.dailyreport.app.ui
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -18,6 +19,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -37,7 +40,7 @@ import com.dailyreport.app.data.Headline
 import com.dailyreport.app.data.Report
 
 @Composable
-internal fun NewsTab(report: Report) {
+internal fun NewsTab(report: Report, scroll: ScrollState) {
     val section = report.news
     val groups = section?.data?.groups.orEmpty().filter { it.items.isNotEmpty() }
     if (groups.isEmpty()) {
@@ -70,13 +73,9 @@ internal fun NewsTab(report: Report) {
 
     // The first story that has a picture leads the section as a large card.
     val lead = group.items.firstOrNull { it.image != null }
+    val rest = group.items.filter { it !== lead }
     if (lead != null) LeadStory(lead)
-    Card {
-        group.items.filter { it !== lead }.forEachIndexed { index, item ->
-            if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.CardRaised))
-            HeadlineRow(item)
-        }
-    }
+    HeadlineList(rest.take(FIRST_BATCH))
     // Games and the comic sit with the tech, games and 3D printing headlines.
     if (group.id == "tech") {
         val extras = report.extras?.data
@@ -84,6 +83,38 @@ internal fun NewsTab(report: Report) {
             FreeGamesCard(extras.freeGames)
             GameDealsCard(extras.gameDeals)
             ComicCard(extras.comic)
+        }
+    }
+
+    // More headlines appear as the reader nears the bottom, a batch at a time.
+    val older = rest.drop(FIRST_BATCH)
+    var shown by rememberSaveable(group.id) { mutableIntStateOf(0) }
+    LaunchedEffect(group.id, older.size) {
+        snapshotFlow { scroll.maxValue - scroll.value < LOAD_AHEAD_PX && shown < older.size }
+            .collect { nearEnd -> if (nearEnd) shown = minOf(shown + BATCH, older.size) }
+    }
+    if (older.isNotEmpty()) {
+        HeadlineList(older.take(shown))
+        Text(
+            if (shown < older.size) "Loading more…" else "That is every story saved for this section. New ones arrive overnight.",
+            color = Palette.Muted,
+            fontSize = 12.sp,
+            modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+        )
+    }
+}
+
+private const val FIRST_BATCH = 9
+private const val BATCH = 10
+private const val LOAD_AHEAD_PX = 1500
+
+@Composable
+private fun HeadlineList(items: List<Headline>) {
+    if (items.isEmpty()) return
+    Card {
+        items.forEachIndexed { index, item ->
+            if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.CardRaised))
+            HeadlineRow(item)
         }
     }
 }
