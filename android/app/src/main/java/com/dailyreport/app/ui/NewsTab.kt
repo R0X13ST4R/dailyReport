@@ -77,6 +77,15 @@ internal fun NewsTab(report: Report) {
             HeadlineRow(item)
         }
     }
+    // Games and the comic sit with the tech, games and 3D printing headlines.
+    if (group.id == "tech") {
+        val extras = report.extras?.data
+        if (extras != null) {
+            FreeGamesCard(extras.freeGames)
+            GameDealsCard(extras.gameDeals)
+            ComicCard(extras.comic)
+        }
+    }
 }
 
 @Composable

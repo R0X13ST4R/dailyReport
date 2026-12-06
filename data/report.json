@@ -1,113 +1,69 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-05T22:54:46.397Z",
+ "generatedAt": "2026-12-06T02:06:51.211Z",
  "weather": {
-  "fetchedAt": "2026-12-05T22:54:46.397Z",
+  "fetchedAt": "2026-12-06T02:06:51.211Z",
   "stale": false,
   "error": null,
   "data": {
    "location": "Bowen, QLD",
    "current": {
-    "time": "2026-12-06T08:45",
-    "temp": 28.9,
-    "feelsLike": 31.4,
-    "humidity": 66,
+    "time": "2026-12-06T12:00",
+    "temp": 30.4,
+    "feelsLike": 33.8,
+    "humidity": 59,
     "text": "Light drizzle",
     "icon": "drizzle",
-    "windKmh": 19.4,
-    "windDir": "ESE",
-    "windDeg": 105,
+    "windKmh": 22.6,
+    "windDir": "E",
+    "windDeg": 95,
     "isDay": true,
-    "precipMm": 0.03,
-    "gustKmh": 41.8,
-    "pressureHpa": 1016.5,
-    "dewPoint": 22,
-    "cloudCover": 15
+    "precipMm": 0.05,
+    "gustKmh": 49,
+    "pressureHpa": 1015,
+    "dewPoint": 21.5,
+    "cloudCover": 21
    },
    "hourly": [
     {
-     "time": "08:00",
-     "temp": 28,
-     "rainChance": 18,
-     "rainMm": 0.2,
-     "windKmh": 18.2,
-     "isDay": true,
-     "uv": 3.05,
-     "text": "Light drizzle",
-     "icon": "drizzle"
-    },
-    {
-     "time": "09:00",
-     "temp": 29.1,
-     "rainChance": 43,
-     "rainMm": 0.1,
-     "windKmh": 19.9,
-     "isDay": true,
-     "uv": 5.25,
-     "text": "Light drizzle",
-     "icon": "drizzle"
-    },
-    {
-     "time": "10:00",
-     "temp": 29.7,
-     "rainChance": 61,
-     "rainMm": 0.1,
-     "windKmh": 21.4,
-     "isDay": true,
-     "uv": 7.3,
-     "text": "Light drizzle",
-     "icon": "drizzle"
-    },
-    {
-     "time": "11:00",
-     "temp": 30.2,
-     "rainChance": 66,
-     "rainMm": 0.1,
-     "windKmh": 22.2,
-     "isDay": true,
-     "uv": 8.85,
-     "text": "Light drizzle",
-     "icon": "drizzle"
-    },
-    {
      "time": "12:00",
-     "temp": 30.3,
-     "rainChance": 65,
-     "rainMm": 0,
-     "windKmh": 21.5,
+     "temp": 30.4,
+     "rainChance": 36,
+     "rainMm": 0.2,
+     "windKmh": 22.6,
      "isDay": true,
      "uv": 9.65,
-     "text": "Clear",
-     "icon": "clear"
+     "text": "Light drizzle",
+     "icon": "drizzle"
     },
     {
      "time": "13:00",
-     "temp": 30.5,
-     "rainChance": 59,
-     "rainMm": 0,
-     "windKmh": 22.7,
+     "temp": 30.3,
+     "rainChance": 37,
+     "rainMm": 0.3,
+     "windKmh": 23.2,
      "isDay": true,
      "uv": 9.65,
-     "text": "Clear",
-     "icon": "clear"
+     "text": "Light drizzle",
+     "icon": "drizzle"
     },
     {
      "time": "14:00",
-     "temp": 30.4,
-     "rainChance": 48,
-     "rainMm": 0,
-     "windKmh": 24.9,
+     "temp": 30.2,
+     "rainChance": 30,
+     "rainMm": 0.2,
+     "windKmh": 24.7,
      "isDay": true,
-     "uv": 8.75,
-     "text": "Clear",
-     "icon": "clear"
+     "uv": 8.8,
+     "text": "Light drizzle",
+     "icon": "drizzle"
     },
     {
      "time": "15:00",
      "temp": 30,
-     "rainChance": 33,
+     "rainChance": 17,
      "rainMm": 0,
-     "windKmh": 25.6,
+     "windKmh": 26.1,
      "isDay": true,
      "uv": 7.2,
      "text": "Clear",
@@ -116,9 +72,9 @@
     {
      "time": "16:00",
      "temp": 29.4,
-     "rainChance": 20,
+     "rainChance": 8,
      "rainMm": 0,
-     "windKmh": 25.6,
+     "windKmh": 26.7,
      "isDay": true,
      "uv": 5.1,
      "text": "Clear",
@@ -127,9 +83,9 @@
     {
      "time": "17:00",
      "temp": 28.7,
-     "rainChance": 13,
+     "rainChance": 4,
      "rainMm": 0,
-     "windKmh": 25.4,
+     "windKmh": 24.9,
      "isDay": true,
      "uv": 2.9,
      "text": "Clear",
@@ -137,10 +93,10 @@
     },
     {
      "time": "18:00",
-     "temp": 28.1,
-     "rainChance": 8,
+     "temp": 28,
+     "rainChance": 3,
      "rainMm": 0,
-     "windKmh": 24.5,
+     "windKmh": 23.8,
      "isDay": true,
      "uv": 1.05,
      "text": "Clear",
@@ -148,10 +104,10 @@
     },
     {
      "time": "19:00",
-     "temp": 27.5,
-     "rainChance": 6,
+     "temp": 27.4,
+     "rainChance": 2,
      "rainMm": 0,
-     "windKmh": 22.9,
+     "windKmh": 22.6,
      "isDay": false,
      "uv": 0.1,
      "text": "Clear",
@@ -159,10 +115,10 @@
     },
     {
      "time": "20:00",
-     "temp": 27,
-     "rainChance": 7,
+     "temp": 26.8,
+     "rainChance": 1,
      "rainMm": 0,
-     "windKmh": 21.4,
+     "windKmh": 21.1,
      "isDay": false,
      "uv": 0,
      "text": "Clear",
@@ -171,7 +127,7 @@
     {
      "time": "21:00",
      "temp": 26.6,
-     "rainChance": 9,
+     "rainChance": 2,
      "rainMm": 0,
      "windKmh": 19.6,
      "isDay": false,
@@ -182,9 +138,9 @@
     {
      "time": "22:00",
      "temp": 26.5,
-     "rainChance": 12,
+     "rainChance": 4,
      "rainMm": 0,
-     "windKmh": 20,
+     "windKmh": 20.5,
      "isDay": false,
      "uv": 0,
      "text": "Clear",
@@ -192,10 +148,10 @@
     },
     {
      "time": "23:00",
-     "temp": 26.4,
-     "rainChance": 13,
+     "temp": 26.5,
+     "rainChance": 10,
      "rainMm": 0,
-     "windKmh": 20.3,
+     "windKmh": 20.2,
      "isDay": false,
      "uv": 0,
      "text": "Clear",
@@ -203,10 +159,10 @@
     },
     {
      "time": "00:00",
-     "temp": 26.2,
-     "rainChance": 14,
+     "temp": 26.3,
+     "rainChance": 17,
      "rainMm": 0.1,
-     "windKmh": 19.2,
+     "windKmh": 20,
      "isDay": false,
      "uv": 0,
      "text": "Light drizzle",
@@ -214,10 +170,10 @@
     },
     {
      "time": "01:00",
-     "temp": 25.6,
-     "rainChance": 16,
-     "rainMm": 0.1,
-     "windKmh": 19.5,
+     "temp": 25.9,
+     "rainChance": 22,
+     "rainMm": 0.2,
+     "windKmh": 20.2,
      "isDay": false,
      "uv": 0,
      "text": "Light drizzle",
@@ -226,31 +182,31 @@
     {
      "time": "02:00",
      "temp": 25.7,
-     "rainChance": 19,
-     "rainMm": 0,
-     "windKmh": 18.4,
-     "isDay": false,
-     "uv": 0,
-     "text": "Clear",
-     "icon": "clear"
-    },
-    {
-     "time": "03:00",
-     "temp": 25.5,
-     "rainChance": 22,
+     "rainChance": 21,
      "rainMm": 0.1,
-     "windKmh": 19,
+     "windKmh": 18.8,
      "isDay": false,
      "uv": 0,
      "text": "Light drizzle",
      "icon": "drizzle"
     },
     {
-     "time": "04:00",
-     "temp": 25.3,
-     "rainChance": 25,
+     "time": "03:00",
+     "temp": 25.6,
+     "rainChance": 17,
      "rainMm": 0,
-     "windKmh": 17.5,
+     "windKmh": 17.9,
+     "isDay": false,
+     "uv": 0,
+     "text": "Mostly clear",
+     "icon": "clear"
+    },
+    {
+     "time": "04:00",
+     "temp": 25.4,
+     "rainChance": 14,
+     "rainMm": 0,
+     "windKmh": 17.3,
      "isDay": false,
      "uv": 0,
      "text": "Clear",
@@ -258,10 +214,10 @@
     },
     {
      "time": "05:00",
-     "temp": 25,
-     "rainChance": 27,
+     "temp": 25.2,
+     "rainChance": 12,
      "rainMm": 0,
-     "windKmh": 17.4,
+     "windKmh": 17.2,
      "isDay": false,
      "uv": 0,
      "text": "Mostly clear",
@@ -269,24 +225,68 @@
     },
     {
      "time": "06:00",
-     "temp": 25.1,
-     "rainChance": 29,
+     "temp": 25.5,
+     "rainChance": 10,
      "rainMm": 0,
-     "windKmh": 15.6,
+     "windKmh": 17.4,
      "isDay": true,
      "uv": 0.1,
-     "text": "Clear",
+     "text": "Mostly clear",
      "icon": "clear"
     },
     {
      "time": "07:00",
-     "temp": 26.1,
-     "rainChance": 31,
-     "rainMm": 0,
-     "windKmh": 14.8,
+     "temp": 26.3,
+     "rainChance": 12,
+     "rainMm": 0.1,
+     "windKmh": 19,
      "isDay": true,
      "uv": 1.15,
-     "text": "Mostly clear",
+     "text": "Light drizzle",
+     "icon": "drizzle"
+    },
+    {
+     "time": "08:00",
+     "temp": 27.3,
+     "rainChance": 20,
+     "rainMm": 0.2,
+     "windKmh": 18,
+     "isDay": true,
+     "uv": 3.05,
+     "text": "Light drizzle",
+     "icon": "drizzle"
+    },
+    {
+     "time": "09:00",
+     "temp": 28.2,
+     "rainChance": 31,
+     "rainMm": 0.1,
+     "windKmh": 18.2,
+     "isDay": true,
+     "uv": 5.2,
+     "text": "Light drizzle",
+     "icon": "drizzle"
+    },
+    {
+     "time": "10:00",
+     "temp": 28.9,
+     "rainChance": 37,
+     "rainMm": 0,
+     "windKmh": 18.7,
+     "isDay": true,
+     "uv": 6.85,
+     "text": "Clear",
+     "icon": "clear"
+    },
+    {
+     "time": "11:00",
+     "temp": 29.2,
+     "rainChance": 32,
+     "rainMm": 0,
+     "windKmh": 17.7,
+     "isDay": true,
+     "uv": 8.8,
+     "text": "Clear",
      "icon": "clear"
     }
    ],
@@ -295,14 +295,14 @@
      "date": "2026-12-06",
      "text": "Light drizzle",
      "icon": "drizzle",
-     "max": 30.5,
+     "max": 30.4,
      "min": 25.5,
-     "rainMm": 0.8,
-     "rainChance": 66,
+     "rainMm": 1.5,
+     "rainChance": 37,
      "uvMax": 9.65,
      "uvLabel": "Very high",
-     "windMaxKmh": 25.6,
-     "gustMaxKmh": 53.6,
+     "windMaxKmh": 26.7,
+     "gustMaxKmh": 54.4,
      "sunrise": "05:19",
      "sunset": "18:36"
     },
@@ -310,44 +310,44 @@
      "date": "2026-12-07",
      "text": "Light drizzle",
      "icon": "drizzle",
-     "max": 29.9,
-     "min": 24.9,
-     "rainMm": 0.7,
-     "rainChance": 41,
-     "uvMax": 9.65,
+     "max": 29.7,
+     "min": 25.2,
+     "rainMm": 0.8,
+     "rainChance": 37,
+     "uvMax": 9.6,
      "uvLabel": "Very high",
-     "windMaxKmh": 23.5,
-     "gustMaxKmh": 50.4,
+     "windMaxKmh": 23.7,
+     "gustMaxKmh": 50.8,
      "sunrise": "05:19",
      "sunset": "18:37"
     },
     {
      "date": "2026-12-08",
-     "text": "Partly cloudy",
-     "icon": "partly",
+     "text": "Mostly clear",
+     "icon": "clear",
      "max": 29.6,
-     "min": 24.3,
+     "min": 23.8,
      "rainMm": 0,
-     "rainChance": 2,
+     "rainChance": 0,
      "uvMax": 9.6,
      "uvLabel": "Very high",
-     "windMaxKmh": 24.7,
-     "gustMaxKmh": 50,
+     "windMaxKmh": 25.7,
+     "gustMaxKmh": 53.6,
      "sunrise": "05:19",
      "sunset": "18:37"
     },
     {
      "date": "2026-12-09",
-     "text": "Partly cloudy",
-     "icon": "partly",
+     "text": "Light drizzle",
+     "icon": "drizzle",
      "max": 30.5,
-     "min": 23.3,
-     "rainMm": 0,
-     "rainChance": 8,
-     "uvMax": 9.65,
+     "min": 23.4,
+     "rainMm": 0.1,
+     "rainChance": 4,
+     "uvMax": 9.55,
      "uvLabel": "Very high",
-     "windMaxKmh": 18.7,
-     "gustMaxKmh": 42.5,
+     "windMaxKmh": 19.2,
+     "gustMaxKmh": 43.6,
      "sunrise": "05:20",
      "sunset": "18:38"
     },
@@ -355,14 +355,14 @@
      "date": "2026-12-10",
      "text": "Light drizzle",
      "icon": "drizzle",
-     "max": 30.9,
-     "min": 24.4,
-     "rainMm": 0.2,
-     "rainChance": 24,
+     "max": 30.8,
+     "min": 25.9,
+     "rainMm": 0.4,
+     "rainChance": 16,
      "uvMax": 9.7,
      "uvLabel": "Very high",
-     "windMaxKmh": 15.4,
-     "gustMaxKmh": 37.4,
+     "windMaxKmh": 16.8,
+     "gustMaxKmh": 40.3,
      "sunrise": "05:20",
      "sunset": "18:39"
     },
@@ -370,14 +370,14 @@
      "date": "2026-12-11",
      "text": "Light drizzle",
      "icon": "drizzle",
-     "max": 30,
-     "min": 25.5,
-     "rainMm": 2.3,
-     "rainChance": 37,
-     "uvMax": 9.35,
+     "max": 30.3,
+     "min": 26.1,
+     "rainMm": 1.8,
+     "rainChance": 43,
+     "uvMax": 9.55,
      "uvLabel": "Very high",
-     "windMaxKmh": 17,
-     "gustMaxKmh": 41.4,
+     "windMaxKmh": 17.5,
+     "gustMaxKmh": 41.8,
      "sunrise": "05:20",
      "sunset": "18:39"
     },
@@ -387,8 +387,8 @@
      "icon": "drizzle",
      "max": 30.1,
      "min": 25.9,
-     "rainMm": 1.2,
-     "rainChance": 31,
+     "rainMm": 1.8,
+     "rainChance": 35,
      "uvMax": 9.65,
      "uvLabel": "Very high",
      "windMaxKmh": 20.7,
@@ -529,15 +529,22 @@
     ]
    },
    "sea": {
-    "temp": 28.9,
-    "waveHeightM": 0.52,
-    "wavePeriodS": 3.15,
+    "temp": 29,
+    "waveHeightM": 0.58,
+    "wavePeriodS": 3.2,
     "waveDir": "E"
+   },
+   "air": {
+    "aqi": 23,
+    "label": "Good",
+    "pm25": 5.9,
+    "pm10": 9.2,
+    "dust": 0
    }
   }
  },
  "enso": {
-  "fetchedAt": "2026-12-05T22:54:46.397Z",
+  "fetchedAt": "2026-12-06T02:06:51.211Z",
   "stale": false,
   "error": null,
   "data": {
@@ -2865,7 +2872,7 @@
   }
  },
  "warnings": {
-  "fetchedAt": "2026-12-05T22:54:46.397Z",
+  "fetchedAt": "2026-12-06T02:06:51.211Z",
   "stale": false,
   "error": null,
   "data": {
@@ -2878,7 +2885,7 @@
     {
      "title": "Marine Wind Warning Summary for Queensland",
      "link": "http://www.bom.gov.au/qld/warnings/marinewind.shtml",
-     "issued": "2026-12-05T17:00:21.000Z",
+     "issued": "2026-12-05T23:03:29.000Z",
      "local": false,
      "statewide": false,
      "cyclone": false,
@@ -2896,7 +2903,7 @@
     {
      "title": "Minor Flood Warning for the Upper Balonne River",
      "link": "http://www.bom.gov.au/qld/warnings/flood/upper-balonne-and-maranoa-rivers.shtml",
-     "issued": "2026-12-04T22:08:55.000Z",
+     "issued": "2026-12-06T00:03:03.000Z",
      "local": false,
      "statewide": false,
      "cyclone": false,
@@ -2923,7 +2930,7 @@
     {
      "title": "Moderate Flood Warning for the Bulloo River",
      "link": "http://www.bom.gov.au/qld/warnings/flood/bulloo-river.shtml",
-     "issued": "2026-12-04T01:45:46.000Z",
+     "issued": "2026-12-06T01:36:52.000Z",
      "local": false,
      "statewide": false,
      "cyclone": false,
@@ -2951,7 +2958,7 @@
   }
  },
  "news": {
-  "fetchedAt": "2026-12-05T22:54:46.397Z",
+  "fetchedAt": "2026-12-06T02:06:51.211Z",
   "stale": false,
   "error": null,
   "data": {
@@ -2961,10 +2968,38 @@
      "title": "Australia",
      "items": [
       {
-       "title": "Koala cull fears as Cape Otway colony booms, stripping manna gumtrees bare",
-       "link": "https://www.abc.net.au/news/2026-12-06/cape-otway-koala-population-boom-raises-cull-fears/107383920",
-       "published": "2026-12-05T22:34:10.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/fc057b8c8ef7eed5803553d8fecaf129?impolicy=wcms_crop_resize&cropH=2163&cropW=3845&xPos=636&yPos=658&width=862&height=485",
+       "title": "Two people die after charter boat capsizes off Bellarine Peninsula",
+       "link": "https://www.abc.net.au/news/2026-12-06/charter-boat-barwon-heads-deaths-victoria-police/107467296",
+       "published": "2026-12-06T02:00:08.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/2ab858e1843a2c77f524d95f5dd0e9de?impolicy=wcms_crop_resize&cropH=1080&cropW=1920&xPos=0&yPos=0&width=862&height=485",
+       "source": "ABC News"
+      },
+      {
+       "title": "Surfer dies in shark attack in eastern Australia",
+       "link": "https://www.bbc.co.uk/news/articles/cqg7le3xp31eo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-06T01:45:06.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/5257/live/73600020-f113-11f1-89b1-c5570cfb5faa.jpg",
+       "source": "BBC News"
+      },
+      {
+       "title": "Amputation or experimental surgery? A tough decision for this boy's parents",
+       "link": "https://www.abc.net.au/news/health/2026-12-06/sarcoma-cancer-treatment-leg-grow/107442816",
+       "published": "2026-12-06T01:49:21.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/04440c2fc7baead143e5b05ae5312933?impolicy=wcms_crop_resize&cropH=1701&cropW=3024&xPos=0&yPos=1131&width=862&height=485",
+       "source": "ABC News"
+      },
+      {
+       "title": "Australian among eight killed in militant attack on Pakistan mine",
+       "link": "https://www.bbc.co.uk/news/articles/cm782xw1dw56o?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-05T23:09:51.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/76ff/live/e20020f0-f082-11f1-9b2c-21ae2dafa001.png",
+       "source": "BBC News"
+      },
+      {
+       "title": "British spy chief warns AI could have 'catastrophic risks'",
+       "link": "https://www.abc.net.au/news/2026-12-06/british-spy-chief-blaise-metreweli-warns-of-ai-risks/107467186",
+       "published": "2026-12-06T01:46:41.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/c0a87b7ae2037da187a9360d9e0db4e2?impolicy=wcms_crop_resize&cropH=2813&cropW=5000&xPos=0&yPos=0&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -2975,10 +3010,10 @@
        "source": "BBC News"
       },
       {
-       "title": "Botox and The Beatles inspire Grace Cummings's intense new album",
-       "link": "https://www.abc.net.au/news/2026-12-06/grace-cummings-bloodhorse-beatles-botox-album-tour-dates/107395174",
-       "published": "2026-12-05T22:18:00.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/27aaa47d941d9aea5efc36ae012f2af6?impolicy=wcms_crop_resize&cropH=1688&cropW=3000&xPos=0&yPos=0&width=862&height=485",
+       "title": "What fans and critics are saying about the cosy new Pride and Prejudice",
+       "link": "https://www.abc.net.au/news/2026-12-06/pride-and-prejudice-2026-emma-corrin-jack-lowden/107463064",
+       "published": "2026-12-06T01:45:05.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/442540744bd45ac9efc0659bec199a73?impolicy=wcms_crop_resize&cropH=2812&cropW=4999&xPos=0&yPos=0&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -2989,10 +3024,10 @@
        "source": "BBC News"
       },
       {
-       "title": "Horror week on Queensland roads takes death toll towards 16-year high",
-       "link": "https://www.abc.net.au/news/2026-12-06/horror-week-on-queensland-roads/107465790",
-       "published": "2026-12-05T22:03:47.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/7111872b03b9acccd4df68c5610a46f4?impolicy=wcms_crop_resize&cropH=2813&cropW=5000&xPos=0&yPos=938&width=862&height=485",
+       "title": "Poems capture devastation and beauty of life and death in paediatric ICU",
+       "link": "https://www.abc.net.au/news/2026-12-06/doctor-poetry-captures-life-and-death-in-paediatric-icu/107457662",
+       "published": "2026-12-06T01:33:11.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/66bf136b60ca1add3e4df39ed4c10980?impolicy=wcms_crop_resize&cropH=1152&cropW=2048&xPos=0&yPos=79&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3000,34 +3035,6 @@
        "link": "https://www.bbc.co.uk/sport/cricket/articles/ckq6ev4nzgqqo?at_medium=RSS&at_campaign=rss",
        "published": "2026-12-03T09:16:36.000Z",
        "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/ba0c/live/aff18cf0-eef4-11f1-bfc2-e5f6281f8821.jpg",
-       "source": "BBC News"
-      },
-      {
-       "title": "Transport infrastructure expert to lead review of Suburban Rail Loop",
-       "link": "https://www.abc.net.au/news/2026-12-06/suburban-rail-loop-review-jess-wilson/107466924",
-       "published": "2026-12-05T21:51:56.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/295f75ea6d7f68c422b7bfdbbbb29f25?impolicy=wcms_crop_resize&cropH=506&cropW=900&xPos=0&yPos=84&width=862&height=485",
-       "source": "ABC News"
-      },
-      {
-       "title": "Australian soldier awarded highest military honour for 'acts of gallantry' in Afghanistan",
-       "link": "https://www.bbc.co.uk/news/articles/cmvg2k2jv82vo?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-03T01:06:20.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/aebf/live/4004b3d0-eeb4-11f1-8ea5-5ba8a4611c2c.png",
-       "source": "BBC News"
-      },
-      {
-       "title": "Hadjar's first pole gives Red Bull edge over McLaren as Piastri fifth",
-       "link": "https://www.abc.net.au/news/2026-12-06/hadjar-s-first-pole-gives-red-bull-edge-mclaren-piastri-fifth/107466930",
-       "published": "2026-12-05T21:45:21.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/3df6633b4cb3f49f6f453c5c9c3b6615?impolicy=wcms_crop_resize&cropH=2547&cropW=4528&xPos=0&yPos=236&width=862&height=485",
-       "source": "ABC News"
-      },
-      {
-       "title": "Australia win T20 marked by two spectacular collapses",
-       "link": "https://www.bbc.co.uk/sport/cricket/articles/cm89488gk7z3o?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-02T12:48:43.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/97bb/live/dd78b050-ee4e-11f1-99a1-253766e7ad8b.jpg",
        "source": "BBC News"
       }
      ]
@@ -3037,16 +3044,16 @@
      "title": "World",
      "items": [
       {
-       "title": "Three foreigners among eight killed in militant attack on Pakistan mine",
-       "link": "https://www.bbc.co.uk/news/articles/cm782xw1dw56o?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-05T22:02:07.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/76ff/live/e20020f0-f082-11f1-9b2c-21ae2dafa001.png",
+       "title": "Watch: What we know about attack on Pakistan mine",
+       "link": "https://www.bbc.co.uk/news/videos/cqy7rjm7gz73o?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-05T22:59:01.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/3c0f/live/0be493b0-f0f1-11f1-a094-5fdc692f3e33.jpg",
        "source": "BBC News"
       },
       {
-       "title": "As F-16 downed near Hormuz, how many US aircraft impacted in Iran war?",
-       "link": "https://www.aljazeera.com/news/2026/12/5/as-f-16-downed-near-hormuz-how-many-us-aircraft-impacted-in-iran-war?traffic_source=rss",
-       "published": "2026-12-05T22:16:18.000Z",
+       "title": "France to slash Russian tourist visas by half in 2027",
+       "link": "https://www.aljazeera.com/news/2026/12/6/france-to-slash-russian-tourist-visas-by-half-in-2027?traffic_source=rss",
+       "published": "2026-12-06T01:31:54.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -3058,23 +3065,23 @@
        "source": "BBC News"
       },
       {
-       "title": "Who is Mike Waltz, Donald Trump’s new White House press secretary?",
-       "link": "https://www.aljazeera.com/news/2026/12/5/who-is-mike-waltz-donald-trumps-new-white-house-press-secretary?traffic_source=rss",
-       "published": "2026-12-05T21:46:35.000Z",
+       "title": "New Yorkers march to honour Chinese chef killed in subway attack",
+       "link": "https://www.aljazeera.com/news/2026/12/6/new-yorkers-march-to-honour-chinese-chef-killed-in-subway-attack?traffic_source=rss",
+       "published": "2026-12-06T01:04:55.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
       {
-       "title": "Luigi Mangione's lawyers ask for 25-year maximum sentence",
+       "title": "Luigi Mangione's lawyers ask for 25-year maximum prison sentence",
        "link": "https://www.bbc.co.uk/news/articles/crgj3zn13qy1o?at_medium=RSS&at_campaign=rss",
        "published": "2026-12-05T20:46:13.000Z",
        "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/16da/live/a6fc9070-f0db-11f1-9e7a-2f3e6e7f1688.jpg",
        "source": "BBC News"
       },
       {
-       "title": "Pro-Palestine marchers rally in Rome amid worries over anti-Semitism law",
-       "link": "https://www.aljazeera.com/news/2026/12/5/pro-palestine-marchers-rally-in-rome-amid-worries-over-anti-semitism-law?traffic_source=rss",
-       "published": "2026-12-05T21:44:31.000Z",
+       "title": "Cars swept away as floods devastate Portugal’s Azores",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/6/cars-swept-away-as-floods-devastate-portugals-azores?traffic_source=rss",
+       "published": "2026-12-06T00:21:19.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -3086,9 +3093,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Al Mayadeen correspondent struck by rubber bullets live on air",
-       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/5/al-mayadeen-correspondent-struck-by-rubber-bullets-live-on-air?traffic_source=rss",
-       "published": "2026-12-05T21:37:14.000Z",
+       "title": "Iran war live: IRGC says five tankers on fire; Hezbollah protests in Beirut",
+       "link": "https://www.aljazeera.com/news/liveblog/2026/12/6/iran-war-live-irgc-says-5-ships-on-fire-hezbollah-protests-in-beirut?traffic_source=rss",
+       "published": "2026-12-06T00:00:00.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -3100,9 +3107,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Iran’s national identity in the face of the US-Israeli War",
-       "link": "https://www.aljazeera.com/video/upfront/2026/12/5/irans-national-identity-in-the-face-of-the-us-israeli-war?traffic_source=rss",
-       "published": "2026-12-05T21:11:39.000Z",
+       "title": "Full stop saves Palestine Action protester from ‘terrorism’ arrest",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/5/full-stop-saves-palestine-action-protester-from-terrorism-arrest?traffic_source=rss",
+       "published": "2026-12-05T23:47:47.000Z",
        "image": null,
        "source": "Al Jazeera"
       }
@@ -3113,6 +3120,20 @@
      "title": "Weather & climate",
      "items": [
       {
+       "title": "Five celestial events to look out for this winter",
+       "link": "https://www.bbc.co.uk/weather/articles/cr15e70gwe20o?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-06T00:49:54.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/870c/live/c42ddfc0-eb39-11f1-b514-bbaea63b50f5.jpg",
+       "source": "BBC News"
+      },
+      {
+       "title": "IEA: ‘Largest energy shock in history’ is ‘turbocharging’ electrification",
+       "link": "https://www.carbonbrief.org/iea-largest-energy-shock-in-history-is-turbocharging-electrification",
+       "published": "2026-12-04T15:13:18.000Z",
+       "image": null,
+       "source": "Carbon Brief"
+      },
+      {
        "title": "Meet the goats soft-launching Scottish-grown cashmere",
        "link": "https://www.bbc.co.uk/news/articles/cr4g1gx9d477o?at_medium=RSS&at_campaign=rss",
        "published": "2026-12-05T22:37:56.000Z",
@@ -3120,9 +3141,9 @@
        "source": "BBC News"
       },
       {
-       "title": "IEA: ‘Largest energy shock in history’ is ‘turbocharging’ electrification",
-       "link": "https://www.carbonbrief.org/iea-largest-energy-shock-in-history-is-turbocharging-electrification",
-       "published": "2026-12-04T15:13:18.000Z",
+       "title": "Climate change has made powerful El Niño ‘6.5 times more likely’",
+       "link": "https://www.carbonbrief.org/climate-change-has-made-powerful-el-nino-6-5-times-more-likely",
+       "published": "2026-12-01T13:12:09.000Z",
        "image": null,
        "source": "Carbon Brief"
       },
@@ -3134,9 +3155,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Climate change has made powerful El Niño ‘6.5 times more likely’",
-       "link": "https://www.carbonbrief.org/climate-change-has-made-powerful-el-nino-6-5-times-more-likely",
-       "published": "2026-12-01T13:12:09.000Z",
+       "title": "Q&A: What does right-wing victory in Spain mean for climate and energy?",
+       "link": "https://www.carbonbrief.org/qa-what-does-right-wing-victory-in-spain-mean-for-climate-and-energy",
+       "published": "2026-11-30T16:53:56.000Z",
        "image": null,
        "source": "Carbon Brief"
       },
@@ -3148,9 +3169,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Q&A: What does right-wing victory in Spain mean for climate and energy?",
-       "link": "https://www.carbonbrief.org/qa-what-does-right-wing-victory-in-spain-mean-for-climate-and-energy",
-       "published": "2026-11-30T16:53:56.000Z",
+       "title": "‘Sinking’ African megacities will expose seven million people to flooding by 2050",
+       "link": "https://www.carbonbrief.org/sinking-african-megacities-will-expose-seven-million-people-to-flooding-by-2050",
+       "published": "2026-11-27T19:00:00.000Z",
        "image": null,
        "source": "Carbon Brief"
       },
@@ -3159,20 +3180,6 @@
        "link": "https://www.bbc.co.uk/news/articles/cmzx93y7xkkyo?at_medium=RSS&at_campaign=rss",
        "published": "2026-12-05T07:13:55.000Z",
        "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/6988/live/529ee940-ef34-11f1-a793-e34931e6e386.png",
-       "source": "BBC News"
-      },
-      {
-       "title": "‘Sinking’ African megacities will expose seven million people to flooding by 2050",
-       "link": "https://www.carbonbrief.org/sinking-african-megacities-will-expose-seven-million-people-to-flooding-by-2050",
-       "published": "2026-11-27T19:00:00.000Z",
-       "image": null,
-       "source": "Carbon Brief"
-      },
-      {
-       "title": "Reform deputy calls for transparency after zoo award",
-       "link": "https://www.bbc.co.uk/news/articles/c6x29095xnx0o?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-04T17:37:23.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/a3ea/live/19238650-f004-11f1-9c9e-5f99ba2fa060.jpg",
        "source": "BBC News"
       },
       {
@@ -3196,10 +3203,10 @@
        "source": "Ars Technica"
       },
       {
-       "title": "Thief: The Tarnished Mirror co-director says continuing the series is 'a privilege words can't describe'",
-       "link": "https://www.pcgamer.com/games/sim/thief-the-tarnished-mirror-co-director-says-continuing-the-series-is-a-privilege-words-cant-describe/",
-       "published": "2026-12-05T21:02:14.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/eZhzZ6cdkNbbu4wEmkrJrP-1920-80.png",
+       "title": "Jensen Huang said 'I don't know' and 'I do not recall' a total of 260 times during closed-door testimony",
+       "link": "https://www.pcgamer.com/software/ai/jensen-huang-said-i-dont-know-and-i-do-not-recall-a-total-of-260-times-during-closed-door-testimony/",
+       "published": "2026-12-06T00:14:51.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/sqLSZ3egnaCfSorGaSNRQH-1920-80.jpg",
        "source": "PC Gamer"
       },
       {
@@ -3210,10 +3217,10 @@
        "source": "3D Printing Industry"
       },
       {
-       "title": "Homemade Turbopump Keeps Itself from Melting",
-       "link": "https://hackaday.com/2026/12/05/homemade-turbopump-keeps-itself-from-melting/",
-       "published": "2026-12-05T21:00:00.000Z",
-       "image": "https://hackaday.com/wp-content/uploads/2026/12/turbopump.png",
+       "title": "You Need Nitrous Oxide, But All You Have Is Urine",
+       "link": "https://hackaday.com/2026/12/05/you-need-nitrous-oxide-but-all-you-have-is-urine/",
+       "published": "2026-12-06T00:00:00.000Z",
+       "image": "https://hackaday.com/wp-content/uploads/2026/12/urea_nitrous_oxide_hyperspace_pirate_youtube.jpg",
        "source": "Hackaday"
       },
       {
@@ -3224,10 +3231,10 @@
        "source": "Ars Technica"
       },
       {
-       "title": "Thief Remastered made surgical QoL changes to its most controversial levels, but the devs thought 'layout changes would have crossed the line'",
-       "link": "https://www.pcgamer.com/games/sim/thief-remastered-made-surgical-qol-changes-to-its-most-controversial-levels-but-the-devs-thought-layout-changes-would-have-crossed-the-line/",
-       "published": "2026-12-05T20:46:28.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/25r6uBnKjH5EF2v5CMgju4-1920-80.jpg",
+       "title": "Thief: The Tarnished Mirror co-director says continuing the series is 'a privilege words can't describe'",
+       "link": "https://www.pcgamer.com/games/sim/thief-the-tarnished-mirror-co-director-says-continuing-the-series-is-a-privilege-words-cant-describe/",
+       "published": "2026-12-05T21:02:14.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/eZhzZ6cdkNbbu4wEmkrJrP-1920-80.png",
        "source": "PC Gamer"
       },
       {
@@ -3238,10 +3245,10 @@
        "source": "3D Printing Industry"
       },
       {
-       "title": "That’s Not My Forearm, It’s My Trackpad",
-       "link": "https://hackaday.com/2026/12/05/thats-not-my-forearm-its-my-trackpad/",
-       "published": "2026-12-05T18:00:58.000Z",
-       "image": "https://hackaday.com/wp-content/uploads/2026/12/someone-dragging-their-finger-across-their-forearm-while-wearing-a-compact-transceiver-array-on-their-wrist-banner.png",
+       "title": "Homemade Turbopump Keeps Itself from Melting",
+       "link": "https://hackaday.com/2026/12/05/homemade-turbopump-keeps-itself-from-melting/",
+       "published": "2026-12-05T21:00:00.000Z",
+       "image": "https://hackaday.com/wp-content/uploads/2026/12/turbopump.png",
        "source": "Hackaday"
       },
       {
@@ -3252,10 +3259,10 @@
        "source": "Ars Technica"
       },
       {
-       "title": "WoW: Forever's profession overhaul needs a lot more care before it exists as-promised",
-       "link": "https://www.pcgamer.com/games/world-of-warcraft/wow-forevers-profession-overhaul-needs-a-lot-more-care-before-it-exists-as-promised/",
-       "published": "2026-12-05T18:00:00.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/XAxxN7NsBmLVdsWmZxZ3iG-1920-80.png",
+       "title": "Thief Remastered made surgical QoL changes to its most controversial levels, but the devs thought 'layout changes would have crossed the line'",
+       "link": "https://www.pcgamer.com/games/sim/thief-remastered-made-surgical-qol-changes-to-its-most-controversial-levels-but-the-devs-thought-layout-changes-would-have-crossed-the-line/",
+       "published": "2026-12-05T20:46:28.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/25r6uBnKjH5EF2v5CMgju4-1920-80.jpg",
        "source": "PC Gamer"
       }
      ]
@@ -3265,14 +3272,14 @@
   }
  },
  "moon": {
-  "fetchedAt": "2026-12-05T22:54:46.397Z",
+  "fetchedAt": "2026-12-06T02:06:51.211Z",
   "stale": false,
   "error": null,
   "data": {
    "name": "Waning crescent",
-   "fraction": 0.882,
-   "illumination": 13,
-   "ageDays": 26,
+   "fraction": 0.886,
+   "illumination": 12,
+   "ageDays": 26.2,
    "daysToFull": 18,
    "daysToNew": 3,
    "waxing": false,
@@ -3301,7 +3308,7 @@
   }
  },
  "space": {
-  "fetchedAt": "2026-12-05T22:54:46.397Z",
+  "fetchedAt": "2026-12-06T02:06:51.211Z",
   "stale": false,
   "error": null,
   "data": {
@@ -3373,22 +3380,22 @@
      "start": "7:27 pm",
      "peak": "7:30 pm",
      "minutes": 6,
-     "maxElevation": 71,
+     "maxElevation": 72,
      "from": "NW",
      "to": "SE",
      "brightness": "Very bright, high overhead",
-     "iso": "2026-12-06T09:27:06.445Z"
+     "iso": "2026-12-06T09:27:11.248Z"
     },
     {
      "day": "Tue 8 Dec",
      "start": "4:29 am",
      "peak": "4:33 am",
-     "minutes": 7,
-     "maxElevation": 76,
+     "minutes": 6,
+     "maxElevation": 75,
      "from": "SW",
      "to": "NE",
      "brightness": "Very bright, high overhead",
-     "iso": "2026-12-07T18:29:46.445Z"
+     "iso": "2026-12-07T18:29:51.248Z"
     },
     {
      "day": "Tue 8 Dec",
@@ -3399,18 +3406,18 @@
      "from": "W",
      "to": "S",
      "brightness": "Low in the sky",
-     "iso": "2026-12-08T09:28:46.445Z"
+     "iso": "2026-12-08T09:28:31.248Z"
     },
     {
      "day": "Wed 9 Dec",
-     "start": "3:42 am",
+     "start": "3:41 am",
      "peak": "3:44 am",
      "minutes": 6,
      "maxElevation": 33,
      "from": "SSW",
      "to": "ENE",
      "brightness": "Bright",
-     "iso": "2026-12-08T17:42:06.445Z"
+     "iso": "2026-12-08T17:41:51.248Z"
     },
     {
      "day": "Thu 10 Dec",
@@ -3421,7 +3428,7 @@
      "from": "S",
      "to": "E",
      "brightness": "Low in the sky",
-     "iso": "2026-12-09T16:54:26.445Z"
+     "iso": "2026-12-09T16:54:31.248Z"
     }
    ],
    "showers": [
@@ -3597,10 +3604,9 @@
     ]
    },
    "weather": {
-    "kp": 2,
+    "kp": 3.3,
     "level": "Quiet",
     "kpHistory": [
-     3.3,
      3,
      3.7,
      2.3,
@@ -3655,13 +3661,18 @@
      1.3,
      1.7,
      1,
-     2
+     2,
+     3.3
     ],
-    "forecastPeakKp": 4.7,
-    "forecastPeakWhen": "Sun 6 Dec, 7:00 am",
-    "forecastLevel": "Unsettled",
+    "forecastPeakKp": 2.7,
+    "forecastPeakWhen": "Mon 7 Dec, 10:00 am",
+    "forecastLevel": "Quiet",
     "aurora": "No aurora expected anywhere in Australia.",
-    "flare": null,
+    "flare": {
+     "class": "C1.5",
+     "when": "Sun 6 Dec, 8:54 am",
+     "note": "small flare"
+    },
     "sunspots": {
      "latest": 67,
      "month": "2026-11",
@@ -3807,7 +3818,7 @@
     }
    },
    "asteroids": {
-    "count": 13,
+    "count": 12,
     "closest": {
      "name": "2026 XF1",
      "when": "Mon 7 Dec, 1:36 pm",
@@ -3819,16 +3830,6 @@
      "maxM": 12
     },
     "list": [
-     {
-      "name": "2026 WN4",
-      "when": "Sat 5 Dec, 5:56 pm",
-      "iso": "2026-12-05T07:56:00.000Z",
-      "lunarDistances": 6.7,
-      "km": 2569856,
-      "speedKmS": 6.6,
-      "minM": 10,
-      "maxM": 22
-     },
      {
       "name": "2026 XH",
       "when": "Sun 6 Dec, 11:29 pm",
@@ -3898,6 +3899,16 @@
       "speedKmS": 4.3,
       "minM": 8,
       "maxM": 17
+     },
+     {
+      "name": "2025 XN6",
+      "when": "Sun 13 Dec, 8:26 am",
+      "iso": "2026-12-12T22:26:00.000Z",
+      "lunarDistances": 6.9,
+      "km": 2654367,
+      "speedKmS": 12.2,
+      "minM": 4,
+      "maxM": 9
      }
     ]
    },
@@ -3933,6 +3944,389 @@
      "speedKmS": 19.3
     }
    ],
+   "errors": []
+  }
+ },
+ "extras": {
+  "fetchedAt": "2026-12-06T02:06:51.211Z",
+  "stale": false,
+  "error": null,
+  "data": {
+   "date": "2026-12-06",
+   "wildlife": {
+    "total": 4892,
+    "sightings": [
+     {
+      "name": "Brahminy Kite",
+      "scientific": "Haliastur indus",
+      "group": "Aves",
+      "date": "2026-12-02",
+      "place": "Salt Creek, Bowen, QLD, AU",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/770443264/medium.jpg",
+      "credit": "(c) goatzoo, some rights reserved (CC BY-NC)",
+      "link": "https://www.inaturalist.org/observations/418190680"
+     },
+     {
+      "name": "Black Kite",
+      "scientific": "Milvus migrans",
+      "group": "Aves",
+      "date": "2026-12-01",
+      "place": "Bowen, AU-QL, AU",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/770095081/medium.jpg",
+      "credit": "(c) vermeulendries, some rights reserved (CC BY-NC)",
+      "link": "https://www.inaturalist.org/observations/418016847"
+     },
+     {
+      "name": "Blue-faced Honeyeater",
+      "scientific": "Entomyzon cyanotis",
+      "group": "Aves",
+      "date": "2026-12-01",
+      "place": "Bruce Hwy, Bowen, QLD, AU",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/770095401/medium.jpg",
+      "credit": "(c) vermeulendries, some rights reserved (CC BY-NC)",
+      "link": "https://www.inaturalist.org/observations/418016987"
+     },
+     {
+      "name": "Cedar Bay Cherry",
+      "scientific": "Eugenia reinwardtiana",
+      "group": "Plantae",
+      "date": "2026-11-29",
+      "place": "Cape Gloucester QLD 4800, Australia",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/771483424/medium.jpg",
+      "credit": "(c) Penny Taylor, some rights reserved (CC BY-NC)",
+      "link": "https://www.inaturalist.org/observations/418709059"
+     },
+     {
+      "name": "Croton arnhemicus",
+      "scientific": "Croton arnhemicus",
+      "group": "Plantae",
+      "date": "2026-11-29",
+      "place": "Cape Gloucester QLD 4800, Australia",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/771483034/medium.jpg",
+      "credit": "(c) Penny Taylor, some rights reserved (CC BY-NC)",
+      "link": "https://www.inaturalist.org/observations/418708785"
+     },
+     {
+      "name": "Necklace pod",
+      "scientific": "Sophora tomentosa",
+      "group": "Plantae",
+      "date": "2026-11-29",
+      "place": "Cape Gloucester QLD 4800, Australia",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/771482739/medium.jpg",
+      "credit": "(c) Penny Taylor, some rights reserved (CC BY-NC)",
+      "link": "https://www.inaturalist.org/observations/418708560"
+     },
+     {
+      "name": "Silver Gull",
+      "scientific": "Chroicocephalus novaehollandiae",
+      "group": "Aves",
+      "date": "2026-11-29",
+      "place": "Whitsunday, AU-QL, AU",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/771444943/medium.jpg",
+      "credit": "(c) Penny Taylor, some rights reserved (CC BY-NC)",
+      "link": "https://www.inaturalist.org/observations/418688638"
+     },
+     {
+      "name": "Canary Beech",
+      "scientific": "Huberantha nitidissima",
+      "group": "Plantae",
+      "date": "2026-11-29",
+      "place": "Cape Gloucester QLD 4800, Australia",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/771148533/medium.jpg",
+      "credit": "(c) Penny Taylor, some rights reserved (CC BY-NC)",
+      "link": "https://www.inaturalist.org/observations/418539731"
+     },
+     {
+      "name": "Indian caper",
+      "scientific": "Capparis sepiaria",
+      "group": "Plantae",
+      "date": "2026-11-29",
+      "place": "Cape Gloucester QLD 4800, Australia",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/771147912/medium.jpg",
+      "credit": "(c) Penny Taylor, some rights reserved (CC BY-NC)",
+      "link": "https://www.inaturalist.org/observations/418539329"
+     },
+     {
+      "name": "Abrus precatorius precatorius",
+      "scientific": "Abrus precatorius precatorius",
+      "group": "Plantae",
+      "date": "2026-11-29",
+      "place": "Cape Gloucester QLD 4800, Australia",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/771147575/medium.jpg",
+      "credit": "(c) Penny Taylor, some rights reserved (CC BY-NC)",
+      "link": "https://www.inaturalist.org/observations/418538935"
+     }
+    ]
+   },
+   "freeGames": [
+    {
+     "title": "Die Young",
+     "store": "IndieGala",
+     "worth": "$19.99",
+     "ends": null,
+     "image": "https://www.gamerpower.com/offers/1/61aa6ac241369.jpg",
+     "link": "https://www.gamerpower.com/open/die-young"
+    },
+    {
+     "title": "Strange Antiquities",
+     "store": "Epic Games",
+     "worth": "$17.99",
+     "ends": "2026-12-10T23:59:00Z",
+     "image": "https://www.gamerpower.com/offers/1/6b119210cd1c2.jpg",
+     "link": "https://www.gamerpower.com/open/strange-antiquities-epic-games-giveaway"
+    },
+    {
+     "title": "MAFIA HOTEL",
+     "store": "Epic Games",
+     "worth": "$1.99",
+     "ends": "2026-12-07T23:59:00Z",
+     "image": "https://www.gamerpower.com/offers/1/6add376bc36a0.jpg",
+     "link": "https://www.gamerpower.com/open/mafia-hotel-epic-games-giveaway"
+    },
+    {
+     "title": "Lonely in the Winter",
+     "store": "itch.io",
+     "worth": "$2.99",
+     "ends": "2026-12-06T23:59:00Z",
+     "image": "https://www.gamerpower.com/offers/1/6b0a113ba497d.jpg",
+     "link": "https://www.gamerpower.com/open/lonely-in-the-winter-itch-io-giveaway"
+    },
+    {
+     "title": "Rulebound",
+     "store": "itch.io",
+     "worth": "$6.99",
+     "ends": "2026-12-31T23:59:00Z",
+     "image": "https://www.gamerpower.com/offers/1/6b0a0de4276dc.jpg",
+     "link": "https://www.gamerpower.com/open/rulebound-itch-io-giveaway"
+    },
+    {
+     "title": "Mysterious House",
+     "store": "IndieGala",
+     "worth": "$0.99",
+     "ends": null,
+     "image": "https://www.gamerpower.com/offers/1/68fcca241e9d0.jpg",
+     "link": "https://www.gamerpower.com/open/mysterious-house-pc-giveaway"
+    },
+    {
+     "title": "My Darkest Witch",
+     "store": "IndieGala",
+     "worth": "$4.99",
+     "ends": null,
+     "image": "https://www.gamerpower.com/offers/1/69061997da81d.jpg",
+     "link": "https://www.gamerpower.com/open/my-darkest-witch-pc-giveaway"
+    },
+    {
+     "title": "ANCIENT EVIL",
+     "store": "IndieGala",
+     "worth": "$4.99",
+     "ends": null,
+     "image": "https://www.gamerpower.com/offers/1/69024dade7c16.jpg",
+     "link": "https://www.gamerpower.com/open/ancient-evil-pc-giveaway"
+    }
+   ],
+   "gameDeals": [
+    {
+     "title": "Gray Zone Warfare",
+     "store": "Epic Games Store",
+     "sale": 25.99,
+     "normal": 39.99,
+     "percentOff": 35,
+     "score": null,
+     "steamRating": "Mostly Positive",
+     "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2479810/20b65094efc293c54fef3332d4bdc29ddb73d308/capsule_231x87_alt_assets_7.jpg?t=1796314315",
+     "link": "https://www.cheapshark.com/redirect?dealID=7REEp%2FrbG02O2ityCOYqTRNR%2FX2Ksch7o58XUzelvFI%3D"
+    },
+    {
+     "title": "Suicide Squad: Kill the Justice League",
+     "store": "AllYouPlay",
+     "sale": 3.5,
+     "normal": 69.99,
+     "percentOff": 95,
+     "score": 63,
+     "steamRating": "Mixed",
+     "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/315210/capsule_231x87.jpg?t=1777940046",
+     "link": "https://www.cheapshark.com/redirect?dealID=2BbgxlaahYJ1j4WADvqNSikr42H%2FB8h8bo%2BNJ5In4Ic%3D"
+    },
+    {
+     "title": "Suicide Squad: Kill the Justice League - Deluxe Edition",
+     "store": "AllYouPlay",
+     "sale": 5,
+     "normal": 99.99,
+     "percentOff": 95,
+     "score": null,
+     "steamRating": null,
+     "image": "https://images.greenmangaming.com/98fb0e76d36341cea0f0ca36ce9c08c6/f08e60d2766549d6b1e89e25444a00e8.jpg",
+     "link": "https://www.cheapshark.com/redirect?dealID=vsSU0ULtkpLJ5knZSPMXP5a%2BW9rR8UGR3Ni8bS0wvCw%3D"
+    },
+    {
+     "title": "Hogwarts Legacy: Digital Deluxe Edition",
+     "store": "AllYouPlay",
+     "sale": 7,
+     "normal": 69.99,
+     "percentOff": 90,
+     "score": null,
+     "steamRating": null,
+     "image": "https://cdn.fanatical.com/production/product/400x225/84c9abcd-0085-40bf-bb00-c3ff9b423e4a.jpeg",
+     "link": "https://www.cheapshark.com/redirect?dealID=546vFOSDaIAhuyHiMiJmC%2F4jCfh1yR9lNBRg7WmK8vA%3D"
+    },
+    {
+     "title": "Middle-earth: The Shadow Bundle",
+     "store": "AllYouPlay",
+     "sale": 7,
+     "normal": 69.99,
+     "percentOff": 90,
+     "score": null,
+     "steamRating": "Very Positive",
+     "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/648168/capsule_231x87.jpg?t=1773778564",
+     "link": "https://www.cheapshark.com/redirect?dealID=sU8amGjQPpMkVoay05HPJCtMearcwwFYomfgiKk0Vn8%3D"
+    },
+    {
+     "title": "LEGO Star Wars: The Skywalker Saga Galactic Edition",
+     "store": "AllYouPlay",
+     "sale": 7,
+     "normal": 69.99,
+     "percentOff": 90,
+     "score": null,
+     "steamRating": "Very Positive",
+     "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/785847/capsule_231x87.jpg?t=1698432746",
+     "link": "https://www.cheapshark.com/redirect?dealID=AE1SSJsAC4SfqWZl4NkWvCnGISViADzKeyZ1I%2BSxTjQ%3D"
+    },
+    {
+     "title": "Back 4 Blood: Deluxe Edition",
+     "store": "AllYouPlay",
+     "sale": 9,
+     "normal": 89.99,
+     "percentOff": 90,
+     "score": null,
+     "steamRating": null,
+     "image": "https://sttc.gamersgate.com/images/product/back-4-blood-deluxe-edition/cover-180-267524.jpg",
+     "link": "https://www.cheapshark.com/redirect?dealID=O6OwEuXlYcAlD1Y8OwdYcv%2BGDhJLGEzSO9xg5TWcidY%3D"
+    },
+    {
+     "title": "Back 4 Blood: Ultimate Edition",
+     "store": "AllYouPlay",
+     "sale": 10,
+     "normal": 99.99,
+     "percentOff": 90,
+     "score": null,
+     "steamRating": null,
+     "image": "https://sttc.gamersgate.com/images/product/back-4-blood-ultimate-edition/cover-180-91231d.jpg",
+     "link": "https://www.cheapshark.com/redirect?dealID=r9XvCEK1mCK468Tps9XogFsCwrApVfzi3SDr5C5XcoM%3D"
+    }
+   ],
+   "comic": {
+    "number": 3333,
+    "title": "Canal Construction",
+    "image": "https://imgs.xkcd.com/comics/canal_construction.png",
+    "caption": "It was put back in place fairly quickly after the canal was constructed, but after a few incidents over the years, there are now signs warning passengers transiting the canal not to grab the North America side and yank firmly.",
+    "date": "2026-12-04",
+    "link": "https://xkcd.com/3333/"
+   },
+   "spaceNews": [
+    {
+     "title": "Live coverage: SpaceX to launch intelligence-gathering satellites for the NRO",
+     "source": "Spaceflight Now",
+     "published": "2026-12-05T18:44:12Z",
+     "image": "https://spaceflightnow.com/wp-content/uploads/2026/12/20261205_NROL_132_Vertical_pad.jpg",
+     "link": "https://spaceflightnow.com/2026/12/05/live-coverage-spacex-to-launch-intelligence-gathering-satellites-for-the-nro/"
+    },
+    {
+     "title": "ESA to Redirect €260M From Existing Programmes to Fund New Exploration Projects",
+     "source": "European Spaceflight",
+     "published": "2026-12-05T06:00:50Z",
+     "image": "https://europeanspaceflight.com/wp-content/uploads/2026/12/ESA-to-Redirect-260M-Euros-From-Existing-Programmes-to-Fund-New-Exploration-Projects.webp",
+     "link": "https://europeanspaceflight.com/esa-to-redirect-e260m-from-existing-programmes-to-fund-new-exploration-projects/"
+    },
+    {
+     "title": "APOD: 2026 December 5 – MESSENGER’s First Day",
+     "source": "NASA",
+     "published": "2026-12-05T05:05:00Z",
+     "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/mercuryMonoColorMap_messenger.jpg",
+     "link": "https://science.nasa.gov/image-article/apod-2011-october-8-messengers-first-day-2/"
+    },
+    {
+     "title": "Blue Origin fires up first New Glenn GS2 on historic B-2 stand",
+     "source": "NASASpaceflight",
+     "published": "2026-12-05T04:50:41Z",
+     "image": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/NSF-2026-12-05-03-48-11-175.jpg",
+     "link": "https://www.nasaspaceflight.com/2026/12/blue-origin-new-glenn-gs2-historic-b-2-stand/"
+    },
+    {
+     "title": "National Academies: NASA Goddard Needs A Vision, Trust Restored",
+     "source": "SpacePolicyOnline.com",
+     "published": "2026-12-05T03:05:15Z",
+     "image": "https://spacepolicyonline.com/wp-content/uploads/2026/12/goddard-rpt-slide-300x151.jpg",
+     "link": "https://spacepolicyonline.com/news/national-academies-nasa-goddard-needs-a-vision-trust-restored/"
+    },
+    {
+     "title": "Sols 5091-5096: The Little Camera That Could",
+     "source": "NASA",
+     "published": "2026-12-05T00:20:06Z",
+     "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/msl/2026/curiosity-rover-updates/december/https___mars.nasa.gov_msl-raw-images_msss_05091_mrdi_5091MD0018240000402184E01_DXXX.jpg",
+     "link": "https://science.nasa.gov/blog/sols-5091-5096-the-little-camera-that-could/"
+    },
+    {
+     "title": "SpaceX launches Canadian radar-imaging satellites from Cape Canaveral",
+     "source": "Spaceflight Now",
+     "published": "2026-12-04T21:48:47Z",
+     "image": "https://spaceflightnow.com/wp-content/uploads/2026/12/20261204_MDA_Chorus_launch_JP-1.jpeg",
+     "link": "https://spaceflightnow.com/2026/12/04/spacex-launches-canadian-radar-imaging-satellites-from-cape-canaveral/"
+    },
+    {
+     "title": "Ship 43 set for static fire as Booster 24 preps for KSC",
+     "source": "NASASpaceflight",
+     "published": "2026-12-04T21:08:03Z",
+     "image": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/Ship-43-to-Masseys-scaled.jpg",
+     "link": "https://www.nasaspaceflight.com/2026/12/ship-43-static-fire-booster-24-ksc/"
+    }
+   ],
+   "onThisDay": [
+    {
+     "year": 2017,
+     "text": "Under President Donald Trump, the United States government officially recognized Jerusalem as the capital of Israel.",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg/330px-Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+     "link": "https://en.wikipedia.org/wiki/Donald_Trump"
+    },
+    {
+     "year": 1999,
+     "text": "The Recording Industry Association of America filed a lawsuit against the peer-to-peer file sharing network Napster, alleging that the service facilitated widespread copyright infringement.",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/RIAA_logo_colored.svg/330px-RIAA_logo_colored.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+     "link": "https://en.wikipedia.org/wiki/Recording_Industry_Association_of_America"
+    },
+    {
+     "year": 1992,
+     "text": "The Babri Masjid in Ayodhya, India, was demolished by Hindu Kar Sevaks, who believed that it was built on the birthplace of Rama.",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Babri_Masjid_%28cropped%29.jpg/330px-Babri_Masjid_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+     "link": "https://en.wikipedia.org/wiki/Babri_Masjid"
+    },
+    {
+     "year": 1990,
+     "text": "An Italian Air Force military jet, abandoned by its pilot after an on-board fire, crashed into a high school near Bologna, killing 12 students and injuring 88 other people.",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Coat_of_arms_of_the_Italian_Air_Force.svg/330px-Coat_of_arms_of_the_Italian_Air_Force.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+     "link": "https://en.wikipedia.org/wiki/Italian_Air_Force"
+    }
+   ],
+   "fact": {
+    "text": "Mexico City sinks about 10 inches a year",
+    "source": "djtech.net"
+   },
+   "trivia": {
+    "category": "Entertainment: Music",
+    "difficulty": "medium",
+    "question": "From which album is the Gorillaz song, \"On Melancholy Hill\" featured in?",
+    "answers": [
+     "Humanz",
+     "The Fall",
+     "Plastic Beach",
+     "Demon Days"
+    ],
+    "correct": 2
+   },
+   "holiday": {
+    "name": "Christmas Day",
+    "date": "2026-12-25",
+    "inDays": 19
+   },
    "errors": []
   }
  }

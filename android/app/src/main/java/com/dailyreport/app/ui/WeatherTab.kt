@@ -53,7 +53,9 @@ internal fun WeatherTab(report: Report) {
     } else {
         if (section?.stale == true) Text("Weather was not updated last night.", color = Palette.Warm, fontSize = 12.sp)
         SkyHero(weather, moon?.fraction)
+        RadarCard()
         DialsCard(weather)
+        AirCard(weather.air)
         HourlyCard(weather)
         ForecastCard(weather)
         RainCard(weather)

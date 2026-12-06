@@ -32,5 +32,6 @@ internal fun TodayTab(report: Report, goTo: (Int) -> Unit) {
             Text("More in the News tab", color = Palette.Accent, fontSize = 13.sp)
         }
     }
+    TodayExtras(report.extras?.data)
     MoonCard(report.moon?.data)
 }

@@ -15,6 +15,7 @@ data class Report(
     val news: Section<News>? = null,
     val moon: Section<Moon>? = null,
     val space: Section<Space>? = null,
+    val extras: Section<Extras>? = null,
 )
 
 @Serializable
@@ -33,6 +34,16 @@ data class Weather(
     val daily: List<DayForecast> = emptyList(),
     val rain: RainTotals? = null,
     val sea: Sea? = null,
+    val air: AirQuality? = null,
+)
+
+@Serializable
+data class AirQuality(
+    val aqi: Int = 0,
+    val label: String = "",
+    val pm25: Double? = null,
+    val pm10: Double? = null,
+    val dust: Double? = null,
 )
 
 @Serializable
@@ -341,3 +352,85 @@ data class Fireball(
     val where: String = "",
     val speedKmS: Double? = null,
 )
+
+// ---------- Extras ----------
+
+@Serializable
+data class Extras(
+    val date: String = "",
+    val wildlife: Wildlife? = null,
+    val freeGames: List<FreeGame> = emptyList(),
+    val gameDeals: List<GameDeal> = emptyList(),
+    val comic: Comic? = null,
+    val spaceNews: List<Headline> = emptyList(),
+    val onThisDay: List<HistoryEvent> = emptyList(),
+    val fact: Fact? = null,
+    val trivia: Trivia? = null,
+    val holiday: Holiday? = null,
+)
+
+@Serializable
+data class Wildlife(val total: Int = 0, val sightings: List<Sighting> = emptyList())
+
+@Serializable
+data class Sighting(
+    val name: String = "",
+    val scientific: String = "",
+    val group: String = "",
+    val date: String = "",
+    val place: String = "",
+    val image: String? = null,
+    val credit: String = "",
+    val link: String = "",
+)
+
+@Serializable
+data class FreeGame(
+    val title: String = "",
+    val store: String = "",
+    val worth: String? = null,
+    val ends: String? = null,
+    val image: String? = null,
+    val link: String = "",
+)
+
+@Serializable
+data class GameDeal(
+    val title: String = "",
+    val store: String = "",
+    val sale: Double = 0.0,
+    val normal: Double = 0.0,
+    val percentOff: Int = 0,
+    val score: Int? = null,
+    val steamRating: String? = null,
+    val image: String? = null,
+    val link: String = "",
+)
+
+@Serializable
+data class Comic(
+    val number: Int = 0,
+    val title: String = "",
+    val image: String? = null,
+    val caption: String = "",
+    val date: String = "",
+    val link: String = "",
+)
+
+@Serializable
+data class HistoryEvent(val year: Int = 0, val text: String = "", val image: String? = null, val link: String = "")
+
+@Serializable
+data class Fact(val text: String = "", val source: String = "")
+
+@Serializable
+data class Trivia(
+    val category: String = "",
+    val difficulty: String = "",
+    val question: String = "",
+    val answers: List<String> = emptyList(),
+    val correct: Int = 0,
+)
+
+@Serializable
+data class Holiday(val name: String = "", val date: String = "", val inDays: Int = 0)

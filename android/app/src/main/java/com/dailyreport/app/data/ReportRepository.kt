@@ -49,7 +49,8 @@ object ReportRepository {
         }
     }
 
-    private fun download(address: String): String {
+    /** Fetches a small text or JSON document. Call from a background thread. */
+    fun download(address: String): String {
         val connection = URL(address).openConnection() as HttpURLConnection
         try {
             connection.connectTimeout = 15_000

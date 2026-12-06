@@ -52,8 +52,10 @@ internal fun SpaceTab(report: Report) {
     if (section?.stale == true) Text("Space data was not updated last night.", color = Palette.Warm, fontSize = 12.sp)
     SkyTonightCard(space)
     IssCard(space)
+    PlanesCard()
     LaunchesCard(space.launches.filterNot { Format.isPast(it.net) })
     space.crew?.let { CrewCard(it) }
+    SpaceNewsCard(report.extras?.data?.spaceNews.orEmpty())
     space.weather?.let { SpaceWeatherCard(it) }
     space.asteroids?.let { AsteroidsCard(it) }
     FireballsCard(space)

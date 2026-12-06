@@ -11,6 +11,7 @@ import { getWarnings } from './sources/warnings.mjs';
 import { getNews } from './sources/news.mjs';
 import { getMoon } from './sources/moon.mjs';
 import { getSpace } from './sources/space.mjs';
+import { getExtras } from './sources/extras.mjs';
 
 const SCHEMA_VERSION = 1;
 const OUTPUT = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'report.json');
@@ -22,6 +23,7 @@ const SECTIONS = {
   news: getNews,
   moon: async () => getMoon(),
   space: getSpace,
+  extras: getExtras,
 };
 
 async function loadPrevious() {
