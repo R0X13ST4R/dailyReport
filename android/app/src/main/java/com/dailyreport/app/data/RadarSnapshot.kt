@@ -238,8 +238,23 @@ object RadarSnapshot {
                 }
                 if (label == "again") label = ""
 
+                // Diagnostics for the widget's shape: what size the page thinks it is.
+                android.util.Log.i(
+                    "RadarSnapshot",
+                    "view ${VIEW_PX}x$viewHeight shape ${shape(context)} page " + run(
+                        view,
+                        "(function(){var m=document.getElementById('map');return innerWidth+'x'+innerHeight+' dpr '+devicePixelRatio+' map '+(m?m.offsetWidth+'x'+m.offsetHeight:'none')+' vv '+(window.visualViewport?visualViewport.width+'x'+visualViewport.height+' s'+visualViewport.scale:'');})()",
+                    ),
+                )
                 val picture = Bitmap.createBitmap(VIEW_PX, viewHeight, Bitmap.Config.ARGB_8888)
                 view.draw(Canvas(picture))
+                try {
+                    context.getExternalFilesDir(null)?.let { dir ->
+                        java.io.File(dir, "radar_raw.png").outputStream().use { picture.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                    }
+                } catch (e: Exception) {
+                    // Only a debugging copy.
+                }
                 if (isBlank(picture)) null else picture to label
             }
         } catch (e: Exception) {
