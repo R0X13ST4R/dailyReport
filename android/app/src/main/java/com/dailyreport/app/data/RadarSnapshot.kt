@@ -32,9 +32,10 @@ import kotlin.coroutines.resume
 object RadarSnapshot {
 
     private const val URL = "https://bomdout.pages.dev/"
-    /** The hidden browser's size in screen pixels; the saved picture is scaled down to [SAVED]. */
+    /** The hidden browser's width in screen pixels; the saved picture is scaled down to [SAVED] wide. */
     private const val VIEW_PX = 1080
     private const val SAVED = 720
+    private const val KEY_SHAPE = "widget_shape"
     private const val IMAGE_FILE = "radar_snapshot.png"
     private const val PREFS = "radar_snapshot"
     private const val KEY_TIME = "frame_time"
@@ -60,6 +61,21 @@ object RadarSnapshot {
     /** The radar time the site showed when the picture was taken, if it showed one. */
     fun siteLabel(context: Context): String = prefs(context).getString(KEY_LABEL, "").orEmpty()
 
+    /**
+     * Height over width of the radar widget on the home screen, so the picture is taken in the
+     * same shape and is never stretched or squashed. Returns true if it changed noticeably.
+     */
+    fun setShape(context: Context, widthDp: Float, heightDp: Float): Boolean {
+        if (widthDp <= 0f || heightDp <= 0f) return false
+        val shape = (heightDp / widthDp).coerceIn(0.4f, 2.5f)
+        val old = prefs(context).getFloat(KEY_SHAPE, 1f)
+        if (Math.abs(old - shape) < 0.03f) return false
+        prefs(context).edit().putFloat(KEY_SHAPE, shape).apply()
+        return true
+    }
+
+    private fun shape(context: Context): Float = prefs(context).getFloat(KEY_SHAPE, 1f)
+
     /** When a picture was last tried, in milliseconds, whether or not it worked. */
     fun attemptedAt(context: Context): Long = prefs(context).getLong(KEY_ATTEMPT, 0)
 
@@ -69,7 +85,7 @@ object RadarSnapshot {
         val (picture, label) = capture(context.applicationContext) ?: return false
         return withContext(Dispatchers.IO) {
             try {
-                val scaled = Bitmap.createScaledBitmap(picture, SAVED, SAVED, true)
+                val scaled = Bitmap.createScaledBitmap(picture, SAVED, SAVED * picture.height / picture.width, true)
                 val temp = File(context.filesDir, "$IMAGE_FILE.tmp")
                 temp.outputStream().use { scaled.compress(Bitmap.CompressFormat.PNG, 100, it) }
                 if (!temp.renameTo(imageFile(context))) {
@@ -163,15 +179,18 @@ object RadarSnapshot {
 
     @SuppressLint("SetJavaScriptEnabled")
     private suspend fun capture(context: Context): Pair<Bitmap, String>? = withContext(Dispatchers.Main) {
+        val viewHeight = (VIEW_PX * shape(context)).toInt()
         val view = WebView(context)
         try {
             withTimeoutOrNull(60_000) {
                 view.settings.javaScriptEnabled = true
                 view.settings.domStorageEnabled = true
                 view.setBackgroundColor(Color.BLACK)
-                val exact = View.MeasureSpec.makeMeasureSpec(VIEW_PX, View.MeasureSpec.EXACTLY)
-                view.measure(exact, exact)
-                view.layout(0, 0, VIEW_PX, VIEW_PX)
+                view.measure(
+                    View.MeasureSpec.makeMeasureSpec(VIEW_PX, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(viewHeight, View.MeasureSpec.EXACTLY),
+                )
+                view.layout(0, 0, VIEW_PX, viewHeight)
 
                 if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
                     WebViewCompat.addDocumentStartJavaScript(view, NO_WEBGL_JS, setOf("*"))
@@ -219,7 +238,7 @@ object RadarSnapshot {
                 }
                 if (label == "again") label = ""
 
-                val picture = Bitmap.createBitmap(VIEW_PX, VIEW_PX, Bitmap.Config.ARGB_8888)
+                val picture = Bitmap.createBitmap(VIEW_PX, viewHeight, Bitmap.Config.ARGB_8888)
                 view.draw(Canvas(picture))
                 if (isBlank(picture)) null else picture to label
             }

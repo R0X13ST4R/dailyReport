@@ -58,7 +58,7 @@ internal fun WeatherTab(report: Report) {
         AirCard(weather.air)
     }
     MoonCard(moon)
-    report.warnings?.let { WarningsCard(it) }
+    BomdOutCard(mode = "cyclones", title = "BOM'D OUT cyclones", height = 420)
     if (weather != null) {
         HourlyCard(weather)
         ForecastCard(weather)

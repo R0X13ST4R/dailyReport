@@ -2,6 +2,7 @@ package com.dailyreport.app.ui
 
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -20,6 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.key
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -39,81 +41,79 @@ import com.dailyreport.app.data.Format
 import com.dailyreport.app.data.Headline
 import com.dailyreport.app.data.Report
 
+/**
+ * The news as one page of sections, one per group (Australia, World, Weather & climate, Tech):
+ * each opens with a picture story and a few headlines, and a button shows more.
+ */
 @Composable
-internal fun NewsTab(report: Report, scroll: ScrollState) {
+internal fun NewsTab(report: Report, @Suppress("UNUSED_PARAMETER") scroll: ScrollState) {
     val section = report.news
     val groups = section?.data?.groups.orEmpty().filter { it.items.isNotEmpty() }
     if (groups.isEmpty()) {
         Card(title = "News", stale = section?.stale ?: false) { Unavailable() }
         return
     }
-
-    var selected by rememberSaveable { mutableIntStateOf(0) }
-    val group = groups[selected.coerceIn(0, groups.lastIndex)]
-
-    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        groups.forEachIndexed { index, item ->
-            val active = item.id == group.id
-            Text(
-                item.title,
-                color = if (active) Palette.Background else Palette.Text,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier
-                    .clip(RoundedCornerShape(50))
-                    .background(if (active) Palette.Accent else Palette.Card)
-                    .clickable { selected = index }
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-            )
-        }
-    }
     if (section?.stale == true) {
         Text("News was not updated last night.", color = Palette.Warm, fontSize = 12.sp)
     }
+    groups.forEachIndexed { index, group -> key(group.id) {
+        if (index > 0) Spacer(Modifier.height(14.dp))
+        SectionHeader(group.title, group.items.size)
 
-    // The first story that has a picture leads the section as a large card.
-    val lead = group.items.firstOrNull { it.image != null }
-    val rest = group.items.filter { it !== lead }
-    if (lead != null) LeadStory(lead)
-    HeadlineList(rest.take(FIRST_BATCH))
-    // Games and the comic sit with the tech, games and 3D printing headlines.
-    if (group.id == "tech") {
-        val extras = report.extras?.data
-        if (extras != null) {
-            FreeGamesCard(extras.freeGames)
-            GameDealsCard(extras.gameDeals)
-            ComicCard(extras.comic)
+        // The first story with a picture leads the section as a large card.
+        val lead = group.items.firstOrNull { it.image != null }
+        val rest = group.items.filter { it !== lead }
+        if (lead != null) LeadStory(lead)
+
+        var shown by rememberSaveable(group.id) { mutableIntStateOf(FIRST_BATCH) }
+        HeadlineList(rest.take(shown))
+        if (rest.size > FIRST_BATCH) {
+            val more = shown < rest.size
+            Text(
+                if (more) "More ${group.title}  ·  ${rest.size - shown} left" else "Show less",
+                color = LocalAccent.current,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Bold,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(50))
+                    .background(LocalAccent.current.copy(alpha = 0.10f))
+                    .clickable { shown = if (more) minOf(shown + BATCH, rest.size) else FIRST_BATCH }
+                    .padding(vertical = 12.dp),
+            )
         }
-    }
+        // Games and the comic sit with the tech, games and 3D printing headlines.
+        if (group.id == "tech") {
+            val extras = report.extras?.data
+            if (extras != null) {
+                FreeGamesCard(extras.freeGames)
+                GameDealsCard(extras.gameDeals)
+                ComicCard(extras.comic)
+            }
+        }
+    } }
+}
 
-    // More headlines appear as the reader nears the bottom, a batch at a time.
-    val older = rest.drop(FIRST_BATCH)
-    var shown by rememberSaveable(group.id) { mutableIntStateOf(0) }
-    LaunchedEffect(group.id, older.size) {
-        snapshotFlow { scroll.maxValue - scroll.value < LOAD_AHEAD_PX && shown < older.size }
-            .collect { nearEnd -> if (nearEnd) shown = minOf(shown + BATCH, older.size) }
-    }
-    if (older.isNotEmpty()) {
-        HeadlineList(older.take(shown))
-        Text(
-            if (shown < older.size) "Loading more…" else "That is every story saved for this section. New ones arrive overnight.",
-            color = Palette.Muted,
-            fontSize = 12.sp,
-            modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
-        )
+/** A section's name, large, with how many stories it holds. */
+@Composable
+private fun SectionHeader(title: String, count: Int) {
+    Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 4.dp), verticalAlignment = Alignment.Bottom) {
+        Box(Modifier.size(width = 4.dp, height = 22.dp).clip(RoundedCornerShape(2.dp)).background(LocalAccent.current))
+        Text(title, color = Palette.Text, fontSize = 22.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 10.dp).weight(1f))
+        Text("$count stories", color = Palette.Muted, fontSize = 12.sp, modifier = Modifier.padding(bottom = 3.dp))
     }
 }
 
-private const val FIRST_BATCH = 9
-private const val BATCH = 10
-private const val LOAD_AHEAD_PX = 1500
+private const val FIRST_BATCH = 4
+private const val BATCH = 8
 
 @Composable
 private fun HeadlineList(items: List<Headline>) {
     if (items.isEmpty()) return
     Card {
         items.forEachIndexed { index, item ->
-            if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.CardRaised))
+            if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.GlassEdge))
             HeadlineRow(item)
         }
     }
@@ -125,8 +125,9 @@ private fun LeadStory(item: Headline) {
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(24.dp))
             .background(Palette.Card)
+            .border(1.dp, Palette.GlassEdge, RoundedCornerShape(24.dp))
             .clickable { uri.openUri(item.link) },
     ) {
         AsyncImage(

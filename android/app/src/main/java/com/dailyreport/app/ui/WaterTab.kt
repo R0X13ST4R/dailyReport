@@ -31,6 +31,9 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.dailyreport.app.art.Art
+import com.dailyreport.app.art.WaterArt
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.ui.graphics.toArgb
 import com.dailyreport.app.data.Format
 import com.dailyreport.app.data.WaterStore
 import com.dailyreport.app.data.WaterStats
@@ -156,25 +159,18 @@ internal fun DrumCard(water: WaterState) {
 
 @Composable
 internal fun WeekCard(water: WaterState) {
+    val context = LocalContext.current
+    val accent = LocalAccent.current
     Card(title = "Last 7 days") {
-        val bars = remember(water.week, water.goal) { Art.waterBars(water.week.map { it.ml }, water.goal, 900, 300) }
-        Picture(bars, "Water each day this week", Modifier.fillMaxWidth().height(120.dp))
-        Row(Modifier.fillMaxWidth().padding(top = 4.dp)) {
-            water.week.forEach { day ->
-                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(day.date.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.ENGLISH), color = Palette.Muted, fontSize = 11.sp)
-                    Text(
-                        if (day.ml == 0) "–" else String.format(Locale.US, "%.1f", day.ml / 1000.0),
-                        color = if (day.ml >= water.goal) Palette.Calm else Palette.Text,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                }
+        val bars = remember(water.week, water.goal, accent) {
+            val days = water.week.mapIndexed { i, day ->
+                WaterArt.Day(day.date.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.ENGLISH), day.ml, today = i == water.week.lastIndex)
             }
+            WaterArt.bottleBars(context, days, water.goal, WaterStore.SERVE_ML, 1000, 560, accent.toArgb())
         }
-        Caption("Litres per day. Green bars reached the goal; the dashed line is the goal.")
+        Picture(bars, "Water each day this week, in bottles", Modifier.fillMaxWidth().aspectRatio(1000f / 560f))
+        Caption("Each block is one ${WaterStore.SERVE_ML} ml bottle. Green days reached the goal; the dashed line is the goal; today is outlined.")
     }
-
 }
 
 @Composable
@@ -189,8 +185,17 @@ internal fun MonthCard(water: WaterState) {
             "Daily average" to Format.litres(average),
         )
         Spacer(Modifier.height(12.dp))
-        val bars = remember(water.month, water.goal) { Art.waterBars(water.month.map { it.ml }, water.goal, 900, 240) }
-        Picture(bars, "Water each day this month", Modifier.fillMaxWidth().height(90.dp))
+        val accent = LocalAccent.current
+        val context = LocalContext.current
+        val bars = remember(water.month, water.goal, accent) {
+            val days = water.month.mapIndexed { i, day -> WaterArt.Day("", day.ml, today = i == water.month.lastIndex) }
+            WaterArt.bottleBars(context, days, water.goal, WaterStore.SERVE_ML, 1000, 300, accent.toArgb(), labels = false)
+        }
+        Picture(bars, "Water each day this month, in bottles", Modifier.fillMaxWidth().aspectRatio(1000f / 300f))
+        Row(Modifier.fillMaxWidth().padding(top = 4.dp)) {
+            Text("30 days ago", color = Palette.Muted, fontSize = 10.sp, modifier = Modifier.weight(1f))
+            Text("today", color = Palette.Muted, fontSize = 10.sp)
+        }
         Caption("The average counts only days with something logged.")
     }
 

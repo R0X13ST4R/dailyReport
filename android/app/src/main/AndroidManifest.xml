@@ -87,6 +87,54 @@
         </receiver>
 
         <receiver
+            android:name=".widget.WaterRingWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_water_ring_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/water_ring_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.WaterWeekWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_water_week_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/water_week_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.WaterBottlesWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_water_bottles_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/water_bottles_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.WaterDashboardWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_water_dashboard_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/water_dashboard_widget_info" />
+        </receiver>
+
+        <receiver
             android:name=".widget.NewsWidgetReceiver"
             android:exported="true"
             android:label="@string/widget_news_name">

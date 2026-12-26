@@ -10,6 +10,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
@@ -87,6 +88,7 @@ class UndoWaterAction : ActionCallback {
 suspend fun updateWaterWidgets(context: Context) {
     try {
         WaterWidget().updateAll(context)
+        updateWaterStyles(context)
     } catch (e: Exception) {
         // Nothing to redraw, or the launcher is busy; the next refresh catches up.
     }
@@ -174,9 +176,16 @@ private fun ColumnScope.WaterContent(today: Int, goal: Int, week: List<Int>, str
     if (size.isTall && size.isWide) {
         Spacer(GlanceModifier.height(8.dp))
         WidgetLabel("Last 7 days")
-        val barsHeight = (size.height.value - glassHeight - 70f).coerceIn(30f, 160f)
+        val barsHeight = (size.height.value - glassHeight - 60f).coerceIn(40f, 220f)
+        val context = LocalContext.current
+        val days = week.mapIndexed { i, ml ->
+            val date = LocalDate.now().minusDays((week.lastIndex - i).toLong())
+            com.dailyreport.app.art.WaterArt.Day(date.dayOfWeek.getDisplayName(java.time.format.TextStyle.SHORT, java.util.Locale.ENGLISH).take(1), ml, today = i == week.lastIndex)
+        }
         Image(
-            provider = ImageProvider(Art.waterBars(week, goal, px(size.width.value - 24f), px(barsHeight))),
+            provider = ImageProvider(
+                com.dailyreport.app.art.WaterArt.bottleBars(context, days, goal, WaterStore.SERVE_ML, px(size.width.value - 24f) * 5 / 4, px(barsHeight) * 5 / 4, com.dailyreport.app.ui.TabAccents.Water.toArgb())
+            ),
             contentDescription = "Water each day this week",
             contentScale = ContentScale.FillBounds,
             modifier = GlanceModifier.fillMaxWidth().height(barsHeight.dp),

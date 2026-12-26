@@ -64,6 +64,8 @@ class RadarWidget : GlanceAppWidget() {
             val label = RadarSnapshot.siteLabel(context)
             val size = LocalSize.current
             val tiny = size.width < 100.dp || size.height < 70.dp
+            // A new widget shape needs a new picture taken in that shape.
+            if (RadarSnapshot.setShape(context, size.width.value, size.height.value)) RadarWorker.refreshNow(context, force = true)
 
             Box(
                 modifier = GlanceModifier

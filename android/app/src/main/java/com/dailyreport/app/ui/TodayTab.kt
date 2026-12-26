@@ -15,7 +15,8 @@ import com.dailyreport.app.data.Report
 @Composable
 internal fun TodayTab(report: Report, goTo: (Int) -> Unit) {
     val weather = report.weather?.data
-    report.warnings?.let { WarningsCard(it) }
+    // The BOM'D OUT cyclone map replaces the old warnings list (user's choice).
+    BomdOutCard(mode = "cyclones", title = "BOM'D OUT cyclones", height = 380)
     if (weather != null) {
         SkyHero(weather, report.moon?.data?.fraction, onClick = { goTo(TAB_WEATHER) })
     }

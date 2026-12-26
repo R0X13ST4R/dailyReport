@@ -60,6 +60,7 @@ suspend fun updateAllWidgets(context: Context) {
         NewsWidget().updateAll(context)
         MoonWidget().updateAll(context)
         WaterWidget().updateAll(context)
+        updateWaterStyles(context)
         SpaceWidget().updateAll(context)
         RadarWidget().updateAll(context)
     } catch (e: Exception) {

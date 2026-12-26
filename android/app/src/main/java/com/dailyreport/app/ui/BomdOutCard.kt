@@ -38,15 +38,19 @@ import androidx.compose.ui.window.DialogProperties
 private const val BOMD_OUT_URL = "https://bomdout.pages.dev/"
 private const val BOMD_OUT_HOST = "bomdout.pages.dev"
 
-/** The BOM'D OUT live radar map, shown inside the app, with a button to open it full screen. */
+/**
+ * The BOM'D OUT live map, shown inside the app, with a button to open it full screen.
+ * [mode] picks the site's view to open in: null for its usual radar, or one of its own view
+ * names such as "cyclones".
+ */
 @Composable
-internal fun BomdOutCard() {
+internal fun BomdOutCard(mode: String? = null, title: String = "BOM'D OUT live radar", height: Int = 460) {
     var fullScreen by remember { mutableStateOf(false) }
 
-    Card(title = "BOM'D OUT live radar") {
-        Box(Modifier.fillMaxWidth().height(460.dp).clip(RoundedCornerShape(14.dp)).background(Palette.CardRaised)) {
+    Card(title = title) {
+        Box(Modifier.fillMaxWidth().height(height.dp).clip(RoundedCornerShape(14.dp)).background(Palette.CardRaised)) {
             // While the map is open full screen the small one is removed, so only one copy runs.
-            if (!fullScreen && !Shortcuts.openRadar) BomdOutView(Modifier.fillMaxSize())
+            if (!fullScreen && !Shortcuts.openRadar) BomdOutView(Modifier.fillMaxSize(), mode)
         }
         Row(Modifier.fillMaxWidth().padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Text("Drag and pinch to move the map.", color = Palette.Muted, fontSize = 12.sp, modifier = Modifier.weight(1f))
@@ -64,7 +68,7 @@ internal fun BomdOutCard() {
         }
     }
 
-    if (fullScreen) BomdOutFullScreen(onClose = { fullScreen = false })
+    if (fullScreen) BomdOutFullScreen(onClose = { fullScreen = false }, mode = mode)
 }
 
 /** Set from outside the screen (a widget tap) to ask for something to be opened. */
@@ -76,10 +80,10 @@ internal object Shortcuts {
 
 /** The map over the whole screen, with a Close button. */
 @Composable
-internal fun BomdOutFullScreen(onClose: () -> Unit) {
+internal fun BomdOutFullScreen(onClose: () -> Unit, mode: String? = null) {
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Box(Modifier.fillMaxSize().background(Palette.Background).statusBarsPadding()) {
-            BomdOutView(Modifier.fillMaxSize())
+            BomdOutView(Modifier.fillMaxSize(), mode)
             Text(
                 "Close",
                 color = Palette.Background,
@@ -98,22 +102,31 @@ internal fun BomdOutFullScreen(onClose: () -> Unit) {
 }
 
 @Composable
-private fun BomdOutView(modifier: Modifier) {
+private fun BomdOutView(modifier: Modifier, mode: String? = null) {
     AndroidView(
         modifier = modifier,
-        factory = { context -> bomdOutWebView(context) },
+        factory = { context -> bomdOutWebView(context, mode) },
         onRelease = { it.destroy() },
     )
 }
 
 // The site is a script-driven map and remembers its settings in page storage, so both are needed.
 @SuppressLint("SetJavaScriptEnabled", "ClickableViewAccessibility")
-private fun bomdOutWebView(context: Context): WebView = WebView(context).apply {
+private fun bomdOutWebView(context: Context, mode: String?): WebView = WebView(context).apply {
     layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
     setBackgroundColor(AndroidColor.TRANSPARENT)
     settings.javaScriptEnabled = true
     settings.domStorageEnabled = true
     webViewClient = object : WebViewClient() {
+        // Opens the asked-for view by pressing the site's own button for it, once it exists.
+        override fun onPageFinished(view: WebView, url: String) {
+            if (mode == null) return
+            view.evaluateJavascript(
+                "(function(){var n=0;var t=setInterval(function(){var b=document.querySelector('[data-mode=\"$mode\"]');" +
+                    "if(b){b.click();clearInterval(t);}else if(++n>80){clearInterval(t);}},250);})()",
+                null,
+            )
+        }
         // Links that leave the site open in the phone's browser rather than inside the card.
         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
             if (request.url.host == BOMD_OUT_HOST) return false

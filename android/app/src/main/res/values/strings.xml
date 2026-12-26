@@ -19,4 +19,12 @@
     <string name="widget_space_description">Next space station pass, next rocket launch, planets and solar storm level.</string>
     <string name="widget_radar_name">BOM\'D OUT radar</string>
     <string name="widget_radar_description">Rain radar around Bowen. Tap for the live map.</string>
+    <string name="widget_water_ring_name">Water ring</string>
+    <string name="widget_water_ring_description">Today\'s water as a ring, with + and Undo buttons.</string>
+    <string name="widget_water_week_name">Water week</string>
+    <string name="widget_water_week_description">Today\'s water and the week in bottle bars.</string>
+    <string name="widget_water_bottles_name">Water bottles</string>
+    <string name="widget_water_bottles_description">A bottle for each serve of your goal. Tap to add one.</string>
+    <string name="widget_water_dashboard_name">Water dashboard</string>
+    <string name="widget_water_dashboard_description">Ring, week bars, streak and buttons together.</string>
 </resources>
