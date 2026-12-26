@@ -142,8 +142,8 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
             Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
-                .height(150.dp)
-                .background(Brush.verticalGradient(listOf(Color.Transparent, Palette.Background.copy(alpha = 0.92f), Palette.Background))),
+                .height(210.dp)
+                .background(Brush.verticalGradient(0f to Color.Transparent, 0.45f to Palette.Background.copy(alpha = 0.85f), 1f to Palette.Background)),
         )
         TabBar(
             selected = pager.currentPage,
@@ -188,7 +188,7 @@ private fun TabBar(selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = 
         modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(Color(0xFA0A0A0D))
+            .background(Color(0xFF0A0A0D))
             .border(1.dp, Palette.GlassEdge, shape)
             .padding(6.dp),
     ) {
