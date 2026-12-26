@@ -85,7 +85,7 @@ internal class SkyView(val at: Instant, val live: Boolean, val bodies: List<Sky.
     /** Worth pointing out: above 8° and bright enough to see from town, best first. */
     val inView: List<Sky.Body> = bodies
         .filter { it.altitude > 8 }
-        .sortedWith(compareBy<Sky.Body> { it.kind.ordinal.coerceAtMost(1) }.thenBy { it.magnitude })
+        .sortedWith(compareBy<Sky.Body> { if (it.kind == Sky.Kind.Moon || it.kind == Sky.Kind.Planet) 0 else 1 }.thenBy { it.magnitude })
 }
 
 /** Works out the sky once a minute. */
@@ -261,7 +261,7 @@ internal fun SkyCompassCard(sky: SkyView, target: String?, onTarget: (String?) -
                     }.toPx()
                     if (body.name == target) drawCircle(accent, dot + 4.dp.toPx(), p, style = Stroke(2.dp.toPx()))
                     drawCircle(colorOf(body), dot, p)
-                    if (body.kind == Sky.Kind.Moon || body.kind == Sky.Kind.Planet || body.name == target) {
+                    if (body.kind == Sky.Kind.Moon || body.kind == Sky.Kind.Planet || body.name == target || body.magnitude < 0.2) {
                         canvas.drawText(body.name, p.x + dot + 4.dp.toPx(), p.y + label.textSize * 0.35f, label)
                     }
                 }
