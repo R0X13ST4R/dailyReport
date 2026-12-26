@@ -57,9 +57,9 @@ object Palette {
 
 /** Each tab has its own accent colour. */
 object TabAccents {
-    val Today = Color(0xFFFFB547)
+    val Today = Color(0xFFFF7A6B)
     val Weather = Color(0xFF4FC3F7)
-    val News = Color(0xFFFF7A6B)
+    val News = Color(0xFFFFB547)
     val Space = Color(0xFFA78BFA)
     val Water = Color(0xFF2DD4BF)
     /** In tab order. */

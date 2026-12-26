@@ -192,7 +192,7 @@ private fun ColumnScope.EnsoContent(enso: Enso?, size: DpSize) {
         WidgetText(if (size.tiny) "–" else NO_DATA, color = Palette.Muted, maxLines = 3)
         return
     }
-    val color = Palette.enso(enso.status)
+    val color = widgetEnso(enso.status)
     val reading = "${Format.signed(enso.nino34.anom)} °C ${Format.trendArrow(enso.trend)}"
 
     // 1x1: the status word and the reading.
@@ -330,7 +330,7 @@ private fun ColumnScope.SummaryContent(report: Report?, size: DpSize) {
     val temp = Format.degrees(weather?.current?.temp)
     val icon = weather?.current?.icon ?: "cloud"
     val night = weather?.current?.isDay == false
-    val ensoColor = Palette.enso(enso?.status ?: "Neutral")
+    val ensoColor = widgetEnso(enso?.status ?: "Neutral")
     val alertCount = warnings?.relevantCount ?: 0
 
     // 1x1: temperature, coloured dot for El Nino state, warning mark if any.
@@ -410,7 +410,7 @@ private fun ColumnScope.SummaryContent(report: Report?, size: DpSize) {
         WidgetText(
             "Updated ${Format.updated(report.generatedAt)}" + if (stale) " · out of date" else "",
             size = 10.sp,
-            color = if (stale) Palette.Warm else Palette.Muted,
+            color = if (stale) com.dailyreport.app.ui.TabAccents.Today else Palette.Muted,
         )
     }
 }
@@ -445,7 +445,7 @@ private fun SummaryEnso(enso: Enso?) {
         WidgetText("No reading yet", color = Palette.Muted)
         return
     }
-    WidgetText(Format.ensoTitle(enso), size = 17.sp, color = Palette.enso(enso.status), bold = true, maxLines = 2)
+    WidgetText(Format.ensoTitle(enso), size = 17.sp, color = widgetEnso(enso.status), bold = true, maxLines = 2)
     WidgetText(
         "${Format.signed(enso.nino34.anom)} °C ${Format.trendArrow(enso.trend)} ${enso.trend}",
         size = 12.sp,
