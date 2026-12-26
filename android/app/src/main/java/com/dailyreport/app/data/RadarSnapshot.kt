@@ -274,13 +274,6 @@ object RadarSnapshot {
                 val canvas = Canvas(picture)
                 view.draw(canvas)
                 drawTowns(context, canvas, towns)
-                // A copy to compare against the live site while the town drawing is checked.
-                try {
-                    context.getExternalFilesDir(null)?.let { dir ->
-                        java.io.File(dir, "radar_raw.png").outputStream().use { picture.compress(Bitmap.CompressFormat.PNG, 100, it) }
-                    }
-                } catch (e: Exception) {
-                }
                 if (isBlank(picture)) null else picture to label
             }
         } catch (e: Exception) {
