@@ -1,353 +1,338 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-25T21:48:23.834Z",
+ "generatedAt": "2026-12-26T20:37:58.088Z",
  "weather": {
-  "fetchedAt": "2026-12-25T21:48:23.834Z",
+  "fetchedAt": "2026-12-26T20:37:58.088Z",
   "stale": false,
   "error": null,
   "data": {
    "location": "Bowen, QLD",
    "current": {
-    "time": "2026-12-26T07:45",
-    "temp": 26,
-    "feelsLike": 30.1,
-    "humidity": 86,
-    "text": "Drizzle",
+    "time": "2026-12-27T06:30",
+    "temp": 27.3,
+    "feelsLike": 32.2,
+    "humidity": 84,
+    "text": "Light drizzle",
     "icon": "drizzle",
-    "windKmh": 11.1,
-    "windDir": "ENE",
-    "windDeg": 63,
+    "windKmh": 9.5,
+    "windDir": "ESE",
+    "windDeg": 115,
     "isDay": true,
-    "precipMm": 0.15,
-    "gustKmh": 26.6,
-    "pressureHpa": 1009.7,
-    "dewPoint": 23.5,
-    "cloudCover": 56
+    "precipMm": 0.03,
+    "gustKmh": 18.4,
+    "pressureHpa": 1012,
+    "dewPoint": 24.4,
+    "cloudCover": 78
    },
    "hourly": [
     {
-     "time": "07:00",
-     "temp": 26.2,
-     "rainChance": 59,
+     "time": "06:00",
+     "temp": 26.9,
+     "rainChance": 40,
      "rainMm": 0.2,
-     "windKmh": 11.8,
+     "windKmh": 9.8,
      "isDay": true,
-     "uv": 0.95,
+     "uv": 0.05,
+     "text": "Light drizzle",
+     "icon": "drizzle"
+    },
+    {
+     "time": "07:00",
+     "temp": 27.7,
+     "rainChance": 27,
+     "rainMm": 0.1,
+     "windKmh": 9.4,
+     "isDay": true,
+     "uv": 0.75,
      "text": "Light drizzle",
      "icon": "drizzle"
     },
     {
      "time": "08:00",
-     "temp": 26,
-     "rainChance": 60,
-     "rainMm": 0.6,
-     "windKmh": 11,
+     "temp": 28.9,
+     "rainChance": 20,
+     "rainMm": 0,
+     "windKmh": 11.8,
      "isDay": true,
-     "uv": 2.7,
-     "text": "Drizzle",
-     "icon": "drizzle"
+     "uv": 2.3,
+     "text": "Overcast",
+     "icon": "cloud"
     },
     {
      "time": "09:00",
-     "temp": 26.9,
-     "rainChance": 61,
-     "rainMm": 0.1,
-     "windKmh": 12.9,
+     "temp": 29.6,
+     "rainChance": 17,
+     "rainMm": 0,
+     "windKmh": 15.2,
      "isDay": true,
-     "uv": 4.9,
-     "text": "Light drizzle",
-     "icon": "drizzle"
+     "uv": 3.85,
+     "text": "Overcast",
+     "icon": "cloud"
     },
     {
      "time": "10:00",
-     "temp": 27.2,
-     "rainChance": 59,
-     "rainMm": 0.3,
-     "windKmh": 11.1,
+     "temp": 30,
+     "rainChance": 14,
+     "rainMm": 0,
+     "windKmh": 17.5,
      "isDay": true,
-     "uv": 7.05,
-     "text": "Light drizzle",
-     "icon": "drizzle"
+     "uv": 6.3,
+     "text": "Overcast",
+     "icon": "cloud"
     },
     {
      "time": "11:00",
-     "temp": 28,
-     "rainChance": 53,
-     "rainMm": 0.2,
-     "windKmh": 11.2,
+     "temp": 30.1,
+     "rainChance": 12,
+     "rainMm": 0,
+     "windKmh": 17.5,
      "isDay": true,
-     "uv": 8.7,
-     "text": "Light drizzle",
-     "icon": "drizzle"
+     "uv": 7.85,
+     "text": "Overcast",
+     "icon": "cloud"
     },
     {
      "time": "12:00",
-     "temp": 28.8,
-     "rainChance": 45,
+     "temp": 30.1,
+     "rainChance": 10,
      "rainMm": 0,
-     "windKmh": 15.5,
+     "windKmh": 18,
      "isDay": true,
-     "uv": 9.65,
-     "text": "Partly cloudy",
-     "icon": "partly"
+     "uv": 6.2,
+     "text": "Overcast",
+     "icon": "cloud"
     },
     {
      "time": "13:00",
-     "temp": 29.2,
-     "rainChance": 37,
+     "temp": 30.1,
+     "rainChance": 8,
      "rainMm": 0,
-     "windKmh": 17.2,
+     "windKmh": 19.5,
      "isDay": true,
-     "uv": 9.75,
-     "text": "Partly cloudy",
-     "icon": "partly"
+     "uv": 9.4,
+     "text": "Overcast",
+     "icon": "cloud"
     },
     {
      "time": "14:00",
-     "temp": 29.4,
-     "rainChance": 28,
+     "temp": 29.8,
+     "rainChance": 5,
      "rainMm": 0,
-     "windKmh": 19.4,
+     "windKmh": 21.7,
      "isDay": true,
-     "uv": 9,
-     "text": "Clear",
-     "icon": "clear"
+     "uv": 8.7,
+     "text": "Overcast",
+     "icon": "cloud"
     },
     {
      "time": "15:00",
-     "temp": 29.3,
-     "rainChance": 18,
+     "temp": 29.6,
+     "rainChance": 2,
      "rainMm": 0,
-     "windKmh": 18.3,
+     "windKmh": 23.2,
      "isDay": true,
-     "uv": 6.75,
-     "text": "Clear",
-     "icon": "clear"
+     "uv": 6.85,
+     "text": "Overcast",
+     "icon": "cloud"
     },
     {
      "time": "16:00",
-     "temp": 29.1,
-     "rainChance": 14,
+     "temp": 29.6,
+     "rainChance": 0,
      "rainMm": 0,
-     "windKmh": 18.3,
+     "windKmh": 22.5,
      "isDay": true,
-     "uv": 3.9,
-     "text": "Clear",
-     "icon": "clear"
+     "uv": 5,
+     "text": "Overcast",
+     "icon": "cloud"
     },
     {
      "time": "17:00",
-     "temp": 28.7,
-     "rainChance": 17,
-     "rainMm": 0.1,
-     "windKmh": 18.1,
+     "temp": 29.5,
+     "rainChance": 1,
+     "rainMm": 0,
+     "windKmh": 21.3,
      "isDay": true,
-     "uv": 2.9,
-     "text": "Light drizzle",
-     "icon": "drizzle"
+     "uv": 2.8,
+     "text": "Overcast",
+     "icon": "cloud"
     },
     {
      "time": "18:00",
-     "temp": 28.2,
-     "rainChance": 26,
+     "temp": 29.1,
+     "rainChance": 3,
      "rainMm": 0,
-     "windKmh": 17.2,
+     "windKmh": 20.4,
      "isDay": true,
-     "uv": 1.25,
+     "uv": 1.15,
+     "text": "Overcast",
+     "icon": "cloud"
+    },
+    {
+     "time": "19:00",
+     "temp": 28.6,
+     "rainChance": 6,
+     "rainMm": 0,
+     "windKmh": 19,
+     "isDay": false,
+     "uv": 0.1,
+     "text": "Overcast",
+     "icon": "cloud"
+    },
+    {
+     "time": "20:00",
+     "temp": 28.4,
+     "rainChance": 8,
+     "rainMm": 0,
+     "windKmh": 16.9,
+     "isDay": false,
+     "uv": 0,
+     "text": "Overcast",
+     "icon": "cloud"
+    },
+    {
+     "time": "21:00",
+     "temp": 28.2,
+     "rainChance": 10,
+     "rainMm": 0,
+     "windKmh": 14,
+     "isDay": false,
+     "uv": 0,
      "text": "Mostly clear",
      "icon": "clear"
     },
     {
-     "time": "19:00",
-     "temp": 27.8,
-     "rainChance": 35,
-     "rainMm": 0.1,
-     "windKmh": 14.7,
-     "isDay": false,
-     "uv": 0.15,
-     "text": "Light drizzle",
-     "icon": "drizzle"
-    },
-    {
-     "time": "20:00",
-     "temp": 27.7,
-     "rainChance": 45,
-     "rainMm": 0.1,
-     "windKmh": 13.8,
-     "isDay": false,
-     "uv": 0,
-     "text": "Light drizzle",
-     "icon": "drizzle"
-    },
-    {
-     "time": "21:00",
-     "temp": 27.8,
-     "rainChance": 55,
-     "rainMm": 0.1,
-     "windKmh": 15.1,
-     "isDay": false,
-     "uv": 0,
-     "text": "Light drizzle",
-     "icon": "drizzle"
-    },
-    {
      "time": "22:00",
-     "temp": 27.8,
-     "rainChance": 63,
-     "rainMm": 0.2,
-     "windKmh": 13.9,
-     "isDay": false,
-     "uv": 0,
-     "text": "Light drizzle",
-     "icon": "drizzle"
-    },
-    {
-     "time": "23:00",
-     "temp": 27,
-     "rainChance": 65,
-     "rainMm": 0.4,
+     "temp": 27.9,
+     "rainChance": 12,
+     "rainMm": 0,
      "windKmh": 12.9,
      "isDay": false,
      "uv": 0,
-     "text": "Light drizzle",
-     "icon": "drizzle"
+     "text": "Clear",
+     "icon": "clear"
+    },
+    {
+     "time": "23:00",
+     "temp": 27.8,
+     "rainChance": 13,
+     "rainMm": 0,
+     "windKmh": 11.9,
+     "isDay": false,
+     "uv": 0,
+     "text": "Mostly clear",
+     "icon": "clear"
     },
     {
      "time": "00:00",
-     "temp": 26.7,
-     "rainChance": 65,
-     "rainMm": 1.2,
-     "windKmh": 11.7,
+     "temp": 27.4,
+     "rainChance": 15,
+     "rainMm": 0,
+     "windKmh": 10.3,
      "isDay": false,
      "uv": 0,
-     "text": "Heavy drizzle",
-     "icon": "drizzle"
+     "text": "Partly cloudy",
+     "icon": "partly"
     },
     {
      "time": "01:00",
-     "temp": 26.9,
-     "rainChance": 63,
-     "rainMm": 0.3,
-     "windKmh": 10.2,
+     "temp": 26.7,
+     "rainChance": 16,
+     "rainMm": 0,
+     "windKmh": 8.6,
      "isDay": false,
      "uv": 0,
-     "text": "Light drizzle",
-     "icon": "drizzle"
+     "text": "Overcast",
+     "icon": "cloud"
     },
     {
      "time": "02:00",
-     "temp": 26.5,
-     "rainChance": 61,
-     "rainMm": 0.1,
-     "windKmh": 10.6,
-     "isDay": false,
-     "uv": 0,
-     "text": "Light drizzle",
-     "icon": "drizzle"
-    },
-    {
-     "time": "03:00",
-     "temp": 26.2,
-     "rainChance": 58,
-     "rainMm": 0.1,
-     "windKmh": 9.6,
-     "isDay": false,
-     "uv": 0,
-     "text": "Light drizzle",
-     "icon": "drizzle"
-    },
-    {
-     "time": "04:00",
-     "temp": 25.9,
-     "rainChance": 53,
-     "rainMm": 0.1,
+     "temp": 26,
+     "rainChance": 17,
+     "rainMm": 0,
      "windKmh": 10.7,
      "isDay": false,
      "uv": 0,
-     "text": "Light drizzle",
-     "icon": "drizzle"
+     "text": "Partly cloudy",
+     "icon": "partly"
+    },
+    {
+     "time": "03:00",
+     "temp": 25.8,
+     "rainChance": 19,
+     "rainMm": 0,
+     "windKmh": 12.6,
+     "isDay": false,
+     "uv": 0,
+     "text": "Mostly clear",
+     "icon": "clear"
+    },
+    {
+     "time": "04:00",
+     "temp": 25.8,
+     "rainChance": 20,
+     "rainMm": 0,
+     "windKmh": 14,
+     "isDay": false,
+     "uv": 0,
+     "text": "Mostly clear",
+     "icon": "clear"
     },
     {
      "time": "05:00",
-     "temp": 25.9,
-     "rainChance": 44,
-     "rainMm": 0.1,
-     "windKmh": 11.6,
+     "temp": 25.7,
+     "rainChance": 21,
+     "rainMm": 0,
+     "windKmh": 11.8,
      "isDay": false,
      "uv": 0,
-     "text": "Light drizzle",
-     "icon": "drizzle"
-    },
-    {
-     "time": "06:00",
-     "temp": 26,
-     "rainChance": 33,
-     "rainMm": 0.1,
-     "windKmh": 10.9,
-     "isDay": true,
-     "uv": 0.05,
-     "text": "Light drizzle",
-     "icon": "drizzle"
+     "text": "Mostly clear",
+     "icon": "clear"
     }
    ],
    "daily": [
     {
-     "date": "2026-12-26",
-     "text": "Drizzle",
-     "icon": "drizzle",
-     "max": 29.4,
-     "min": 25.5,
-     "rainMm": 5,
-     "rainChance": 65,
-     "uvMax": 9.75,
-     "uvLabel": "Very high",
-     "windMaxKmh": 19.4,
-     "gustMaxKmh": 42.5,
-     "sunrise": "05:27",
-     "sunset": "18:47"
-    },
-    {
      "date": "2026-12-27",
-     "text": "Heavy drizzle",
+     "text": "Light drizzle",
      "icon": "drizzle",
-     "max": 30.7,
-     "min": 25.9,
-     "rainMm": 2.1,
-     "rainChance": 65,
-     "uvMax": 9,
+     "max": 30.3,
+     "min": 26.5,
+     "rainMm": 0.5,
+     "rainChance": 88,
+     "uvMax": 9.4,
      "uvLabel": "Very high",
-     "windMaxKmh": 24,
-     "gustMaxKmh": 51.1,
+     "windMaxKmh": 23.2,
+     "gustMaxKmh": 47.5,
      "sunrise": "05:27",
      "sunset": "18:48"
     },
     {
      "date": "2026-12-28",
-     "text": "Drizzle",
+     "text": "Light drizzle",
      "icon": "drizzle",
-     "max": 28.6,
-     "min": 25.6,
-     "rainMm": 2.3,
-     "rainChance": 54,
-     "uvMax": 9.65,
+     "max": 32,
+     "min": 25.7,
+     "rainMm": 0.8,
+     "rainChance": 36,
+     "uvMax": 9.35,
      "uvLabel": "Very high",
-     "windMaxKmh": 12.3,
-     "gustMaxKmh": 27,
+     "windMaxKmh": 16.7,
+     "gustMaxKmh": 42.8,
      "sunrise": "05:28",
      "sunset": "18:48"
     },
     {
      "date": "2026-12-29",
-     "text": "Light drizzle",
-     "icon": "drizzle",
-     "max": 30.1,
-     "min": 25.8,
-     "rainMm": 1.9,
-     "rainChance": 67,
+     "text": "Thunderstorm",
+     "icon": "storm",
+     "max": 30.6,
+     "min": 26.1,
+     "rainMm": 5.4,
+     "rainChance": 51,
      "uvMax": 9.45,
      "uvLabel": "Very high",
-     "windMaxKmh": 13.1,
-     "gustMaxKmh": 31.7,
+     "windMaxKmh": 10.5,
+     "gustMaxKmh": 28.4,
      "sunrise": "05:28",
      "sunset": "18:48"
     },
@@ -355,14 +340,14 @@
      "date": "2026-12-30",
      "text": "Light drizzle",
      "icon": "drizzle",
-     "max": 30.9,
+     "max": 31.5,
      "min": 26.1,
-     "rainMm": 1.4,
-     "rainChance": 60,
-     "uvMax": 9.1,
+     "rainMm": 0.6,
+     "rainChance": 53,
+     "uvMax": 9.8,
      "uvLabel": "Very high",
-     "windMaxKmh": 13.7,
-     "gustMaxKmh": 34.9,
+     "windMaxKmh": 18.6,
+     "gustMaxKmh": 42.1,
      "sunrise": "05:29",
      "sunset": "18:49"
     },
@@ -370,14 +355,14 @@
      "date": "2026-12-31",
      "text": "Light drizzle",
      "icon": "drizzle",
-     "max": 32,
-     "min": 26.2,
-     "rainMm": 1.2,
-     "rainChance": 66,
-     "uvMax": 9.35,
+     "max": 32.1,
+     "min": 26.9,
+     "rainMm": 1.9,
+     "rainChance": 69,
+     "uvMax": 9.3,
      "uvLabel": "Very high",
-     "windMaxKmh": 18.8,
-     "gustMaxKmh": 44.6,
+     "windMaxKmh": 19.7,
+     "gustMaxKmh": 46.1,
      "sunrise": "05:29",
      "sunset": "18:49"
     },
@@ -385,31 +370,42 @@
      "date": "2027-01-01",
      "text": "Thunderstorm",
      "icon": "storm",
-     "max": 31.8,
-     "min": 25.3,
-     "rainMm": 2.6,
-     "rainChance": 53,
-     "uvMax": 8.85,
+     "max": 31.6,
+     "min": 26.1,
+     "rainMm": 2.7,
+     "rainChance": 56,
+     "uvMax": 9.45,
      "uvLabel": "Very high",
-     "windMaxKmh": 17.3,
-     "gustMaxKmh": 42.5,
+     "windMaxKmh": 18.1,
+     "gustMaxKmh": 42.8,
      "sunrise": "05:30",
      "sunset": "18:49"
+    },
+    {
+     "date": "2027-01-02",
+     "text": "Light drizzle",
+     "icon": "drizzle",
+     "max": 30.7,
+     "min": 26,
+     "rainMm": 4.1,
+     "rainChance": 61,
+     "uvMax": 9.4,
+     "uvLabel": "Very high",
+     "windMaxKmh": 12.7,
+     "gustMaxKmh": 34.2,
+     "sunrise": "05:31",
+     "sunset": "18:50"
     }
    ],
    "rain": {
-    "last7Mm": 35.5,
-    "last30Mm": 68.3,
-    "monthToDateMm": 55.8,
+    "last7Mm": 34.9,
+    "last30Mm": 74.2,
+    "monthToDateMm": 62.5,
     "wettestDay": {
      "date": "2026-12-22",
      "mm": 21.4
     },
     "history": [
-     {
-      "date": "2026-11-26",
-      "mm": 0.8
-     },
      {
       "date": "2026-11-27",
       "mm": 3.2
@@ -525,26 +521,30 @@
      {
       "date": "2026-12-25",
       "mm": 2.9
+     },
+     {
+      "date": "2026-12-26",
+      "mm": 6.7
      }
     ]
    },
    "sea": {
-    "temp": 29.1,
-    "waveHeightM": 0.4,
+    "temp": 29.4,
+    "waveHeightM": 0.3,
     "wavePeriodS": 2.95,
-    "waveDir": "E"
+    "waveDir": "ENE"
    },
    "air": {
-    "aqi": 36,
+    "aqi": 19,
     "label": "Good",
-    "pm25": 3.8,
-    "pm10": 5.8,
+    "pm25": 4.3,
+    "pm10": 7.1,
     "dust": 0
    }
   }
  },
  "enso": {
-  "fetchedAt": "2026-12-25T21:48:23.834Z",
+  "fetchedAt": "2026-12-26T20:37:58.088Z",
   "stale": false,
   "error": null,
   "data": {
@@ -2872,19 +2872,19 @@
   }
  },
  "warnings": {
-  "fetchedAt": "2026-12-25T21:48:23.834Z",
+  "fetchedAt": "2026-12-26T20:37:58.088Z",
   "stale": false,
   "error": null,
   "data": {
    "page": "http://www.bom.gov.au/qld/warnings/",
-   "total": 5,
+   "total": 6,
    "relevantCount": 2,
    "cycloneCount": 2,
    "relevant": [
     {
      "title": "Tropical Cyclone Advice",
      "link": "https://reg.bom.gov.au/cgi-bin/wrap_fwo.pl?IDQ20023.html",
-     "issued": "2026-12-25T18:48:39.000Z",
+     "issued": "2026-12-26T18:45:55.000Z",
      "local": false,
      "statewide": true,
      "cyclone": true,
@@ -2893,7 +2893,7 @@
     {
      "title": "Tropical Cyclone Forecast Track Map – Qld",
      "link": "http://www.bom.gov.au/products/IDQ65002.shtml",
-     "issued": "2026-12-25T18:52:48.000Z",
+     "issued": "2026-12-26T18:43:20.000Z",
      "local": false,
      "statewide": true,
      "cyclone": true,
@@ -2904,16 +2904,25 @@
     {
      "title": "Marine Wind Warning Summary for Queensland",
      "link": "http://www.bom.gov.au/qld/warnings/marinewind.shtml",
-     "issued": "2026-12-25T21:33:01.000Z",
+     "issued": "2026-12-26T19:16:48.000Z",
      "local": false,
      "statewide": false,
      "cyclone": false,
      "cancelled": false
     },
     {
-     "title": "Minor Flood Warning for the Mary River",
+     "title": "Final Flood Warning for the Mary River",
      "link": "http://www.bom.gov.au/qld/warnings/flood/mary-river.shtml",
-     "issued": "2026-12-24T23:35:45.000Z",
+     "issued": "2026-12-26T00:24:39.000Z",
+     "local": false,
+     "statewide": false,
+     "cyclone": false,
+     "cancelled": true
+    },
+    {
+     "title": "Initial Flood Watch for parts of the Eastern Cape York Peninsula and North Tropical Coast",
+     "link": "https://reg.bom.gov.au/cgi-bin/wrap_fwo.pl?IDQ20900.html",
+     "issued": "2026-12-26T02:58:45.000Z",
      "local": false,
      "statewide": false,
      "cyclone": false,
@@ -2922,7 +2931,7 @@
     {
      "title": "Heatwave Warning (QLD)",
      "link": "http://www.bom.gov.au/qld/warnings/heatwave.shtml",
-     "issued": "2026-12-25T03:25:17.000Z",
+     "issued": "2026-12-26T03:10:33.000Z",
      "local": false,
      "statewide": false,
      "cyclone": false,
@@ -2932,7 +2941,7 @@
   }
  },
  "news": {
-  "fetchedAt": "2026-12-25T21:48:23.834Z",
+  "fetchedAt": "2026-12-26T20:37:58.088Z",
   "stale": false,
   "error": null,
   "data": {
@@ -2942,10 +2951,10 @@
      "title": "Australia",
      "items": [
       {
-       "title": "More damaging winds, heavy rain forecast for Boxing Day in parts of NSW",
-       "link": "https://www.abc.net.au/news/2026-12-26/clean-up-after-wild-christmas-day-weather-1700-ses-calls/107537548",
-       "published": "2026-12-25T21:24:17.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/eea994ec921d891a74b4c36fc1c63ae0?impolicy=wcms_crop_resize&cropH=2268&cropW=4032&xPos=0&yPos=378&width=862&height=485",
+       "title": "Upcycling to slow down at tree changer's South Gippsland farm",
+       "link": "https://www.abc.net.au/news/2026-12-27/tree-change-flower-farm-mirboo-south-gippsland/107488308",
+       "published": "2026-12-26T20:13:06.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/2ce68ff9ac098d25193fd09650a3e80d?impolicy=wcms_crop_resize&cropH=1080&cropW=1920&xPos=0&yPos=78&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -2956,10 +2965,10 @@
        "source": "BBC News"
       },
       {
-       "title": "Canberra's most popular baby names from 2026 revealed",
-       "link": "https://www.abc.net.au/news/2026-12-26/act-most-popular-baby-names-in-2026/107524756",
-       "published": "2026-12-25T21:15:25.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/03d99d4f459d7ceba185c2d4dc77e55b?impolicy=wcms_crop_resize&cropH=1152&cropW=2048&xPos=0&yPos=43&width=862&height=485",
+       "title": "English import takes screamer to help Stars in Boxing Day BBL upset",
+       "link": "https://www.abc.net.au/news/2026-12-27/craig-overton-catch-helps-melbourne-stars/107538656",
+       "published": "2026-12-26T20:09:49.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/764a043b2f7c58a075007bfd369b0441?impolicy=wcms_crop_resize&cropH=1500&cropW=2667&xPos=0&yPos=449&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -2970,10 +2979,10 @@
        "source": "BBC News"
       },
       {
-       "title": "What to know about the three-week closure of Brisbane's Story Bridge",
-       "link": "https://www.abc.net.au/news/2026-12-26/brisbane-story-bridge-closure-alternatives-tolls/107523736",
-       "published": "2026-12-25T21:05:11.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/bdcb988ea798ec531e03828f79b16df2?impolicy=wcms_crop_resize&cropH=2999&cropW=5333&xPos=0&yPos=279&width=862&height=485",
+       "title": "Hobart stadium contract posted online, but 1,000 pages blacked out",
+       "link": "https://www.abc.net.au/news/2026-12-27/hobart-stadium-contract-details-heavily-redacted/107537838",
+       "published": "2026-12-26T19:48:31.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/82b7b1811529e22a9ceb10c4e0f4f55b?impolicy=wcms_crop_resize&cropH=406&cropW=722&xPos=0&yPos=0&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -2984,10 +2993,10 @@
        "source": "BBC News"
       },
       {
-       "title": "Late slip on advertising stickers costs Kings on Christmas Day",
-       "link": "https://www.abc.net.au/news/2026-12-26/nbl-advertising-stickers-gaining-unwanted-attention/107537584",
-       "published": "2026-12-25T21:00:55.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/3586ab5eccacbeaf6958f2a4a69d892c?impolicy=wcms_crop_resize&cropH=1688&cropW=3000&xPos=0&yPos=156&width=862&height=485",
+       "title": "El Niño may increase shark attack risk in NSW, marine ecologist says",
+       "link": "https://www.abc.net.au/news/2026-12-27/nsw-shark-attack-water-safety-warning-amid-el-nino-weather/107518628",
+       "published": "2026-12-26T19:48:05.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/faf8ec6d145c48c6c399604c0a13682b?impolicy=wcms_crop_resize&cropH=610&cropW=1084&xPos=0&yPos=328&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -2998,10 +3007,10 @@
        "source": "BBC News"
       },
       {
-       "title": "The year that showed Peter Malinauskas is no longer invincible",
-       "link": "https://www.abc.net.au/news/2026-12-26/sa-mali-eoy-analysis/107535128",
-       "published": "2026-12-25T21:00:24.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/56256f4baff2ec3e3a37d0e94341f4a3?impolicy=wcms_crop_resize&cropH=1077&cropW=1915&xPos=5&yPos=101&width=862&height=485",
+       "title": "Soft plastics recycling 'crisis' as processors face raw material shortage",
+       "link": "https://www.abc.net.au/news/2026-12-27/soft-plastics-recycling-centre-risk-closure-material-shortage/107497982",
+       "published": "2026-12-26T18:57:58.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/9343bb8df1dfb6e9b8637460c48c54c2?impolicy=wcms_crop_resize&cropH=2268&cropW=4032&xPos=0&yPos=197&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3012,10 +3021,10 @@
        "source": "BBC News"
       },
       {
-       "title": "Drag queen's circus skills and Australian roots shine on global stage",
-       "link": "https://www.abc.net.au/news/2026-12-26/aubrey-wodonga-drag-queen-germany-circus-aubrey-wodonga/107511378",
-       "published": "2026-12-25T20:01:50.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/ca5f56a0028bc2365c30e16df1e860fa?impolicy=wcms_crop_resize&cropH=2304&cropW=4096&xPos=0&yPos=2&width=862&height=485",
+       "title": "'What about your partner?': Travellers say going solo still brings scrutiny",
+       "link": "https://www.abc.net.au/news/2026-12-27/solo-travel-while-in-relationship-challenges/107424308",
+       "published": "2026-12-26T18:52:40.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/1cd195b03c068e903f192541674bb64b?impolicy=wcms_crop_resize&cropH=900&cropW=1600&xPos=0&yPos=304&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3026,10 +3035,10 @@
        "source": "BBC News"
       },
       {
-       "title": "Clarence Munyai, South African champ and Enhanced Games runner, dies aged 28",
-       "link": "https://www.abc.net.au/news/2026-12-26/clarence-munyai-sprinter-dies-aged-28/107537544",
-       "published": "2026-12-25T19:59:46.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/1e7e6f21ea9e3c3b4c25f98b4ebdc1b7?impolicy=wcms_crop_resize&cropH=2813&cropW=5000&xPos=0&yPos=260&width=862&height=485",
+       "title": "Windsors weather a wild year of scandal, return and recovery",
+       "link": "https://www.abc.net.au/news/2026-12-27/royal-2026-prince-harry-andrew-king-charles/107533776",
+       "published": "2026-12-26T18:49:00.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/97ed2d249763346dadb3ca5eba5cab33?impolicy=wcms_crop_resize&cropH=1252&cropW=2225&xPos=539&yPos=416&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3040,10 +3049,10 @@
        "source": "BBC News"
       },
       {
-       "title": "Early shoppers trickle into Boxing Day sales after tough retail year",
-       "link": "https://www.abc.net.au/news/2026-12-26/australia-boxing-day-sales-2026-david-jones/107536548",
-       "published": "2026-12-25T19:44:17.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/3b356d6ba7e4626a15b9823eec785205?impolicy=wcms_crop_resize&cropH=2238&cropW=3980&xPos=0&yPos=210&width=862&height=485",
+       "title": "What Labor's summer of discontent means for Albanese",
+       "link": "https://www.abc.net.au/news/2026-12-27/what-labor-summer-of-discontent-means-for-albanese/107535030",
+       "published": "2026-12-26T18:44:54.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/72dd1fb4a5c8ee1b46644573d81096dd?impolicy=wcms_crop_resize&cropH=3510&cropW=6240&xPos=0&yPos=1&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3054,10 +3063,10 @@
        "source": "BBC News"
       },
       {
-       "title": "New Sydney-made device that will save lives globally tested half a world away",
-       "link": "https://www.abc.net.au/news/2026-12-26/new-sydney-made-device-to-change-how-landmines-cleared-globally/107524484",
-       "published": "2026-12-25T19:00:37.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/fffe6fdc106bf4886ad092a4790c8427?impolicy=wcms_crop_resize&cropH=1701&cropW=3024&xPos=0&yPos=1051&width=862&height=485",
+       "title": "'My heart sank': Family loses $7k in Booking.com scam",
+       "link": "https://www.abc.net.au/news/2026-12-27/booking-com-under-fire-travel-scams-warning/107428556",
+       "published": "2026-12-26T18:42:33.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/377f425751ebe10693ed28ef7e8e79b2?impolicy=wcms_crop_resize&cropH=2141&cropW=3807&xPos=1193&yPos=380&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3068,10 +3077,10 @@
        "source": "BBC News"
       },
       {
-       "title": "Why Australia's first NBA coach has mixed feelings about getting the gig",
-       "link": "https://www.abc.net.au/news/2026-12-26/boomers-adam-caporn-first-aussie-nba-coach-washington-wizards/107530350",
-       "published": "2026-12-25T18:59:21.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/19c18ddc8bb7e70c7229c0703fb4a9a9?impolicy=wcms_crop_resize&cropH=2082&cropW=3701&xPos=0&yPos=0&width=862&height=485",
+       "title": "It's Hard Quiz tournament time",
+       "link": "https://www.abc.net.au/news/2026-12-27/hard-quiz-tournament-weekly-trivia-tom-gleeson/107477412",
+       "published": "2026-12-26T18:30:00.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/8bb5595b6f91dd16bd8a529d3cb85055?impolicy=wcms_crop_resize&cropH=1215&cropW=2160&xPos=0&yPos=238&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3082,10 +3091,10 @@
        "source": "BBC News"
       },
       {
-       "title": "The Sydney Hobart Yacht Race explained",
-       "link": "https://www.abc.net.au/news/2026-12-26/sydney-hobart-yacht-race-2026-explainer-all-you-need-to-know/107506538",
-       "published": "2026-12-25T18:57:26.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/5c570e6261534839649dc0cb10bb8f5b?impolicy=wcms_crop_resize&cropH=2304&cropW=4096&xPos=0&yPos=90&width=862&height=485",
+       "title": "My music habits were getting stale. So I listened to 500 albums this year",
+       "link": "https://www.abc.net.au/news/2026-12-27/albums-2026-music-listen-500-playlist-song-band/107510424",
+       "published": "2026-12-26T18:00:00.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/193c9bba41403aa7f87b935c780f12af?impolicy=wcms_crop_resize&cropH=1688&cropW=3000&xPos=0&yPos=156&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3096,10 +3105,10 @@
        "source": "BBC News"
       },
       {
-       "title": "Jesse Eisenberg recognises the irony in writing a movie about an overlooked woman",
-       "link": "https://www.abc.net.au/news/2026-12-26/jesse-eisenberg-interview-the-debut-julianne-moore/107529176",
-       "published": "2026-12-25T18:52:11.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/931b74104392c0b7f88bb1ed17b39a5b?impolicy=wcms_crop_resize&cropH=2763&cropW=4912&xPos=88&yPos=0&width=862&height=485",
+       "title": "Eight of the best podcasts to listen to this summer",
+       "link": "https://www.abc.net.au/news/2026-12-27/best-podcasts-2026-blood-memory-book-club-dead-cant-sue/107504170",
+       "published": "2026-12-26T17:30:00.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/9342b5eaa2358e8198472806c9af11e2?impolicy=wcms_crop_resize&cropH=637&cropW=1131&xPos=0&yPos=161&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3110,10 +3119,10 @@
        "source": "BBC News"
       },
       {
-       "title": "Australia's housing crisis pushes would-be home owners overseas",
-       "link": "https://www.abc.net.au/news/2026-12-26/exit-generation-housing-crisis-overseas-cost-of-living/107324726",
-       "published": "2026-12-25T18:50:31.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/b645844435cd18886a8eb9842a690638?impolicy=wcms_crop_resize&cropH=678&cropW=1206&xPos=0&yPos=155&width=862&height=485",
+       "title": "Advice from a 'letter midwife' on writing life's five essential letters",
+       "link": "https://www.abc.net.au/news/2026-12-27/the-five-essential-letters-of-your-life/107469672",
+       "published": "2026-12-26T17:30:00.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/093dc4d0b65c3491c46500a9460dcff0?impolicy=wcms_crop_resize&cropH=1969&cropW=3500&xPos=0&yPos=100&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3124,10 +3133,10 @@
        "source": "BBC News"
       },
       {
-       "title": "Rare rainforest restored thanks to half a century of pulling weeds",
-       "link": "https://www.abc.net.au/news/2026-12-26/rare-littoral-rainforest-restored-at-stanwell-park/106812742",
-       "published": "2026-12-25T18:45:04.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/90f75eedaf1f7b02fe8c7f016fda5a45?impolicy=wcms_crop_resize&cropH=900&cropW=1600&xPos=0&yPos=0&width=862&height=485",
+       "title": "Congo's deadliest Ebola outbreak surpasses 7,000 deaths",
+       "link": "https://www.abc.net.au/news/2026-12-26/conflict-in-congo-disrupts-ebola-treament-as-death-toll-rises/107538296",
+       "published": "2026-12-26T12:09:19.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/3a5b98204a8bc053bcd09ef217cba8f3?impolicy=wcms_crop_resize&cropH=2813&cropW=5000&xPos=0&yPos=179&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3138,10 +3147,10 @@
        "source": "BBC News"
       },
       {
-       "title": "I watched dozens of new movies in 2026. Here are the best and the worst",
-       "link": "https://www.abc.net.au/news/2026-12-26/the-top-50-movies-of-2026/107517280",
-       "published": "2026-12-25T18:30:00.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/5dff3207780fcb96d63487b407897cdf?impolicy=wcms_crop_resize&cropH=900&cropW=1600&xPos=0&yPos=0&width=862&height=485",
+       "title": "Fielder taken in ambulance after 'nasty' BBL collision",
+       "link": "https://www.abc.net.au/news/2026-12-26/collision-bbl-match-sydney-sixers-fielder-bloodied-brisbane-heat/107538278",
+       "published": "2026-12-26T11:22:44.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/81a319084bcf16e9730a8fd72f2bb32a?impolicy=wcms_crop_resize&cropH=1700&cropW=3023&xPos=0&yPos=157&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3152,10 +3161,10 @@
        "source": "BBC News"
       },
       {
-       "title": "ABC book lovers reveal what they're reading this summer",
-       "link": "https://www.abc.net.au/news/2026-12-26/books-to-read-this-summer-dee-salmin-lisa-millar/107511860",
-       "published": "2026-12-25T17:30:00.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/a07d9d7dc10f82be22f52097f396c952?impolicy=wcms_crop_resize&cropH=1688&cropW=3000&xPos=0&yPos=156&width=862&height=485",
+       "title": "Russian airstrikes in Ukraine mark deadly end to Christmas ceasefire",
+       "link": "https://www.abc.net.au/news/2026-12-26/russia-airstrikes-deadly-end-christmas-ceasefire-ukraine-kyiv/107538256",
+       "published": "2026-12-26T10:56:53.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/c6c96624a9c9257044a5eec0f854262d?impolicy=wcms_crop_resize&cropH=1643&cropW=2920&xPos=0&yPos=152&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3166,10 +3175,10 @@
        "source": "BBC News"
       },
       {
-       "title": "ABC 50/50 quiz: Regrettable 90s #1s, Trivial Pursuit and Boxing Day at the 'G",
-       "link": "https://www.abc.net.au/news/2026-12-26/abc-5050-quiz/107475982",
-       "published": "2026-12-25T17:30:00.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/d564d670c152eee3530f725a065185b0?impolicy=wcms_crop_resize&cropH=749&cropW=1331&xPos=0&yPos=20&width=862&height=485",
+       "title": "Telstra services being restored after mobile user issue",
+       "link": "https://www.abc.net.au/news/2026-12-26/telstra-investigating-4g-5g-mobile-data-issue-nsw-act/107538190",
+       "published": "2026-12-26T08:37:57.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/375069a27810c650ef671b61736b7a57?impolicy=wcms_crop_resize&cropH=2813&cropW=5000&xPos=0&yPos=260&width=862&height=485",
        "source": "ABC News"
       },
       {
@@ -3178,6 +3187,181 @@
        "published": "2026-11-13T08:20:28.000Z",
        "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/97a5/live/fac09110-df39-11f1-a701-fddedf244c16.jpg",
        "source": "BBC News"
+      },
+      {
+       "title": "Police recover body after car drives over Darwin wharf",
+       "link": "https://www.abc.net.au/news/2026-12-26/darwin-stokes-hill-wharf-car-search-and-rescue-operation/107538216",
+       "published": "2026-12-26T08:21:33.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/1213b411ee6a324d42b3ceda5579804f?impolicy=wcms_crop_resize&cropH=759&cropW=1350&xPos=0&yPos=520&width=862&height=485",
+       "source": "ABC News"
+      },
+      {
+       "title": "Pope Leo urges world to 'wake up' in Christmas message",
+       "link": "https://www.abc.net.au/news/2026-12-26/pope-leo-warns-world-wake-up-global-wars-ai-christmas-message/107538106",
+       "published": "2026-12-26T07:43:34.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/e1d69638eac77afca00c8069d158e17b?impolicy=wcms_crop_resize&cropH=852&cropW=1515&xPos=0&yPos=103&width=862&height=485",
+       "source": "ABC News"
+      },
+      {
+       "title": "Boxing Day rain saves Australia from another probing batting exam",
+       "link": "https://www.abc.net.au/news/2026-12-26/australia-new-zealand-boxing-day-test-day-one-analysis/107537834",
+       "published": "2026-12-26T07:06:29.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/af4b18c222b75a7d34e90a1cc3bc891b?impolicy=wcms_crop_resize&cropH=1178&cropW=2094&xPos=0&yPos=198&width=862&height=485",
+       "source": "ABC News"
+      },
+      {
+       "title": "Quick hits: The no ball that never was and an MCG slip 'n' slide",
+       "link": "https://www.abc.net.au/news/2026-12-26/quick-hits-australia-new-zealand-boxing-day-test-day-one-no-ball/107534770",
+       "published": "2026-12-26T06:36:07.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/f5325ab4f7412ecbab55dbc3be80f91e?impolicy=wcms_crop_resize&cropH=450&cropW=800&xPos=0&yPos=10&width=862&height=485",
+       "source": "ABC News"
+      },
+      {
+       "title": "Shehbaz Singh identified as Gunnamatta Beach drowning victim",
+       "link": "https://www.abc.net.au/news/2026-12-26/gunnamatta-beach-victoria-drowning-shehbaz-singh-fundraiser/107537990",
+       "published": "2026-12-26T06:31:02.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/5fd29053358153d95002805aac51b2be?impolicy=wcms_crop_resize&cropH=540&cropW=960&xPos=0&yPos=237&width=862&height=485",
+       "source": "ABC News"
+      },
+      {
+       "title": "Electrolux says credit card-skimming code affected websites since September",
+       "link": "https://www.abc.net.au/news/2026-12-26/card-skimming-code-affected-electrolux-sites-since-september/107537944",
+       "published": "2026-12-26T05:45:50.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/a42a2f0aa4e82f8299db290c8dd84286?impolicy=wcms_crop_resize&cropH=867&cropW=1542&xPos=607&yPos=112&width=862&height=485",
+       "source": "ABC News"
+      },
+      {
+       "title": "Melbourne to Hobart yacht race course re-routed",
+       "link": "https://www.abc.net.au/news/2026-12-26/melbourne-to-hobart-westcoaster-yacht-race/107538050",
+       "published": "2026-12-26T05:32:01.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/b4866280b9f0417126a5ed4194606208?impolicy=wcms_crop_resize&cropH=608&cropW=1080&xPos=0&yPos=671&width=862&height=485",
+       "source": "ABC News"
+      },
+      {
+       "title": "SA Police investigate death in custody in Adelaide's west",
+       "link": "https://www.abc.net.au/news/2026-12-26/south-australia-police-respond-mile-end-incident-adelaide-west/107537854",
+       "published": "2026-12-26T04:58:58.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/beb2647ebf17b8b9646181241682a574?impolicy=wcms_crop_resize&cropH=720&cropW=1280&xPos=0&yPos=120&width=862&height=485",
+       "source": "ABC News"
+      },
+      {
+       "title": "More damaging winds, heavy rain forecast for Boxing Day in parts of NSW",
+       "link": "https://www.abc.net.au/news/2026-12-26/clean-up-after-wild-christmas-day-weather-1700-ses-calls/107537548",
+       "published": "2026-12-25T21:24:17.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/eea994ec921d891a74b4c36fc1c63ae0?impolicy=wcms_crop_resize&cropH=2268&cropW=4032&xPos=0&yPos=378&width=862&height=485",
+       "source": "ABC News"
+      },
+      {
+       "title": "Canberra's most popular baby names from 2026 revealed",
+       "link": "https://www.abc.net.au/news/2026-12-26/act-most-popular-baby-names-in-2026/107524756",
+       "published": "2026-12-25T21:15:25.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/03d99d4f459d7ceba185c2d4dc77e55b?impolicy=wcms_crop_resize&cropH=1152&cropW=2048&xPos=0&yPos=43&width=862&height=485",
+       "source": "ABC News"
+      },
+      {
+       "title": "What to know about the three-week closure of Brisbane's Story Bridge",
+       "link": "https://www.abc.net.au/news/2026-12-26/brisbane-story-bridge-closure-alternatives-tolls/107523736",
+       "published": "2026-12-25T21:05:11.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/bdcb988ea798ec531e03828f79b16df2?impolicy=wcms_crop_resize&cropH=2999&cropW=5333&xPos=0&yPos=279&width=862&height=485",
+       "source": "ABC News"
+      },
+      {
+       "title": "Late slip on advertising stickers costs Kings on Christmas Day",
+       "link": "https://www.abc.net.au/news/2026-12-26/nbl-advertising-stickers-gaining-unwanted-attention/107537584",
+       "published": "2026-12-25T21:00:55.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/3586ab5eccacbeaf6958f2a4a69d892c?impolicy=wcms_crop_resize&cropH=1688&cropW=3000&xPos=0&yPos=156&width=862&height=485",
+       "source": "ABC News"
+      },
+      {
+       "title": "The year that showed Peter Malinauskas is no longer invincible",
+       "link": "https://www.abc.net.au/news/2026-12-26/sa-mali-eoy-analysis/107535128",
+       "published": "2026-12-25T21:00:24.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/56256f4baff2ec3e3a37d0e94341f4a3?impolicy=wcms_crop_resize&cropH=1077&cropW=1915&xPos=5&yPos=101&width=862&height=485",
+       "source": "ABC News"
+      },
+      {
+       "title": "Drag queen's circus skills and Australian roots shine on global stage",
+       "link": "https://www.abc.net.au/news/2026-12-26/aubrey-wodonga-drag-queen-germany-circus-aubrey-wodonga/107511378",
+       "published": "2026-12-25T20:01:50.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/ca5f56a0028bc2365c30e16df1e860fa?impolicy=wcms_crop_resize&cropH=2304&cropW=4096&xPos=0&yPos=2&width=862&height=485",
+       "source": "ABC News"
+      },
+      {
+       "title": "Clarence Munyai, South African champ and Enhanced Games runner, dies aged 28",
+       "link": "https://www.abc.net.au/news/2026-12-26/clarence-munyai-sprinter-dies-aged-28/107537544",
+       "published": "2026-12-25T19:59:46.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/1e7e6f21ea9e3c3b4c25f98b4ebdc1b7?impolicy=wcms_crop_resize&cropH=2813&cropW=5000&xPos=0&yPos=260&width=862&height=485",
+       "source": "ABC News"
+      },
+      {
+       "title": "Early shoppers trickle into Boxing Day sales after tough retail year",
+       "link": "https://www.abc.net.au/news/2026-12-26/australia-boxing-day-sales-2026-david-jones/107536548",
+       "published": "2026-12-25T19:44:17.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/3b356d6ba7e4626a15b9823eec785205?impolicy=wcms_crop_resize&cropH=2238&cropW=3980&xPos=0&yPos=210&width=862&height=485",
+       "source": "ABC News"
+      },
+      {
+       "title": "New Sydney-made device that will save lives globally tested half a world away",
+       "link": "https://www.abc.net.au/news/2026-12-26/new-sydney-made-device-to-change-how-landmines-cleared-globally/107524484",
+       "published": "2026-12-25T19:00:37.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/fffe6fdc106bf4886ad092a4790c8427?impolicy=wcms_crop_resize&cropH=1701&cropW=3024&xPos=0&yPos=1051&width=862&height=485",
+       "source": "ABC News"
+      },
+      {
+       "title": "Why Australia's first NBA coach has mixed feelings about getting the gig",
+       "link": "https://www.abc.net.au/news/2026-12-26/boomers-adam-caporn-first-aussie-nba-coach-washington-wizards/107530350",
+       "published": "2026-12-25T18:59:21.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/19c18ddc8bb7e70c7229c0703fb4a9a9?impolicy=wcms_crop_resize&cropH=2082&cropW=3701&xPos=0&yPos=0&width=862&height=485",
+       "source": "ABC News"
+      },
+      {
+       "title": "The Sydney Hobart Yacht Race explained",
+       "link": "https://www.abc.net.au/news/2026-12-26/sydney-hobart-yacht-race-2026-explainer-all-you-need-to-know/107506538",
+       "published": "2026-12-25T18:57:26.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/5c570e6261534839649dc0cb10bb8f5b?impolicy=wcms_crop_resize&cropH=2304&cropW=4096&xPos=0&yPos=90&width=862&height=485",
+       "source": "ABC News"
+      },
+      {
+       "title": "Jesse Eisenberg recognises the irony in writing a movie about an overlooked woman",
+       "link": "https://www.abc.net.au/news/2026-12-26/jesse-eisenberg-interview-the-debut-julianne-moore/107529176",
+       "published": "2026-12-25T18:52:11.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/931b74104392c0b7f88bb1ed17b39a5b?impolicy=wcms_crop_resize&cropH=2763&cropW=4912&xPos=88&yPos=0&width=862&height=485",
+       "source": "ABC News"
+      },
+      {
+       "title": "Australia's housing crisis pushes would-be home owners overseas",
+       "link": "https://www.abc.net.au/news/2026-12-26/exit-generation-housing-crisis-overseas-cost-of-living/107324726",
+       "published": "2026-12-25T18:50:31.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/b645844435cd18886a8eb9842a690638?impolicy=wcms_crop_resize&cropH=678&cropW=1206&xPos=0&yPos=155&width=862&height=485",
+       "source": "ABC News"
+      },
+      {
+       "title": "Rare rainforest restored thanks to half a century of pulling weeds",
+       "link": "https://www.abc.net.au/news/2026-12-26/rare-littoral-rainforest-restored-at-stanwell-park/106812742",
+       "published": "2026-12-25T18:45:04.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/90f75eedaf1f7b02fe8c7f016fda5a45?impolicy=wcms_crop_resize&cropH=900&cropW=1600&xPos=0&yPos=0&width=862&height=485",
+       "source": "ABC News"
+      },
+      {
+       "title": "I watched dozens of new movies in 2026. Here are the best and the worst",
+       "link": "https://www.abc.net.au/news/2026-12-26/the-top-50-movies-of-2026/107517280",
+       "published": "2026-12-25T18:30:00.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/5dff3207780fcb96d63487b407897cdf?impolicy=wcms_crop_resize&cropH=900&cropW=1600&xPos=0&yPos=0&width=862&height=485",
+       "source": "ABC News"
+      },
+      {
+       "title": "ABC book lovers reveal what they're reading this summer",
+       "link": "https://www.abc.net.au/news/2026-12-26/books-to-read-this-summer-dee-salmin-lisa-millar/107511860",
+       "published": "2026-12-25T17:30:00.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/a07d9d7dc10f82be22f52097f396c952?impolicy=wcms_crop_resize&cropH=1688&cropW=3000&xPos=0&yPos=156&width=862&height=485",
+       "source": "ABC News"
+      },
+      {
+       "title": "ABC 50/50 quiz: Regrettable 90s #1s, Trivial Pursuit and Boxing Day at the 'G",
+       "link": "https://www.abc.net.au/news/2026-12-26/abc-5050-quiz/107475982",
+       "published": "2026-12-25T17:30:00.000Z",
+       "image": "https://live-production.wcms.abc-cdn.net.au/d564d670c152eee3530f725a065185b0?impolicy=wcms_crop_resize&cropH=749&cropW=1331&xPos=0&yPos=20&width=862&height=485",
+       "source": "ABC News"
       },
       {
        "title": "King warns of 'great harm' of new technology",
@@ -3815,181 +3999,6 @@
        "published": "2026-12-21T20:49:55.000Z",
        "image": "https://live-production.wcms.abc-cdn.net.au/7eaee2e173e6500823370d6195b4a6a2?impolicy=wcms_crop_resize&cropH=2082&cropW=3701&xPos=71&yPos=78&width=862&height=485",
        "source": "ABC News"
-      },
-      {
-       "title": "Yemen's war is crippling its economy. Now its people are paying the price",
-       "link": "https://www.abc.net.au/news/2026-12-22/yemen-economy-in-crisis-after-decades-civil-war/107524412",
-       "published": "2026-12-21T20:36:51.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/a2cf6f2e811634ae3b17b6f992644147?impolicy=wcms_crop_resize&cropH=2354&cropW=4184&xPos=0&yPos=221&width=862&height=485",
-       "source": "ABC News"
-      },
-      {
-       "title": "Railway carriage becomes refuge after couple loses home to bushfires",
-       "link": "https://www.abc.net.au/news/2026-12-22/train-carriage-home-after-black-summer-bushfires/107446868",
-       "published": "2026-12-21T20:33:13.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/0cdcd60aa574d8e3ec90487576010610?impolicy=wcms_crop_resize&cropH=2813&cropW=5000&xPos=0&yPos=0&width=862&height=485",
-       "source": "ABC News"
-      },
-      {
-       "title": "Woman's $7,000 energy debt slashed after move into energy-efficient rental",
-       "link": "https://www.abc.net.au/news/2026-12-22/energy-efficient-rental-slashes-bill-debt-parliamentary-inquiry/107507876",
-       "published": "2026-12-21T20:30:44.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/9d76407b672e5558a8b2ca11c6df93a0?impolicy=wcms_crop_resize&cropH=2035&cropW=3617&xPos=0&yPos=0&width=862&height=485",
-       "source": "ABC News"
-      },
-      {
-       "title": "Endangered seahorses find new home beneath Sydney Harbour's boats",
-       "link": "https://www.abc.net.au/news/2026-12-22/nsw-endangered-seahorse-discovery-sydney-harbour/107523430",
-       "published": "2026-12-21T20:30:34.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/d9de6a0eac05bb1ba8c38f19e0d01931?impolicy=wcms_crop_resize&cropH=1595&cropW=2835&xPos=0&yPos=1572&width=862&height=485",
-       "source": "ABC News"
-      },
-      {
-       "title": "Live: Santa rally hopes for ASX as Wall Street gains",
-       "link": "https://www.abc.net.au/news/2026-12-22/asx-markets-business-live-news-dec22-2026/107523828",
-       "published": "2026-12-21T20:23:51.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/da331617575857cacecf433f8cf662fc?impolicy=wcms_crop_resize&cropH=2094&cropW=3723&xPos=0&yPos=66&width=862&height=485",
-       "source": "ABC News"
-      },
-      {
-       "title": "Police investigate fatal shooting in Geelong",
-       "link": "https://www.abc.net.au/news/2026-12-22/fatal-shooting-hamlyn-heights/107526396",
-       "published": "2026-12-21T20:08:22.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/3652948118b67001cb7079fbc1110d09?impolicy=wcms_crop_resize&cropH=1080&cropW=1920&xPos=0&yPos=0&width=862&height=485",
-       "source": "ABC News"
-      },
-      {
-       "title": "Why wait til Christmas? Town's monthly dinners tackle 'crippling' isolation",
-       "link": "https://www.abc.net.au/news/2026-12-22/hay-community-dinners-combat-isolation-loneliness/107500716",
-       "published": "2026-12-21T20:01:29.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/c8e52e34151e47f15acbda38efe714fc?impolicy=wcms_crop_resize&cropH=2533&cropW=4503&xPos=0&yPos=0&width=862&height=485",
-       "source": "ABC News"
-      },
-      {
-       "title": "Lauren Jackson to be inducted into FIBA Hall of Fame",
-       "link": "https://www.abc.net.au/news/2026-12-22/lauren-jackson-to-be-inducted-in-fiba-hall-of-fame/107526434",
-       "published": "2026-12-21T19:52:01.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/e3225cdd421d013dcbdc4bf01d2c5be1?impolicy=wcms_crop_resize&cropH=2813&cropW=5000&xPos=0&yPos=429&width=862&height=485",
-       "source": "ABC News"
-      },
-      {
-       "title": "Thousands of older Australians stranded for months in public hospital beds",
-       "link": "https://www.abc.net.au/news/2026-12-22/thousands-older-australians-stranded-in-hospital-beds/107513074",
-       "published": "2026-12-21T19:47:21.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/975f14bdeb9ae3bf419ec6d301429ee4?impolicy=wcms_crop_resize&cropH=2193&cropW=3899&xPos=0&yPos=15&width=862&height=485",
-       "source": "ABC News"
-      },
-      {
-       "title": "Smith urges Australia to find 'old-school' cricket after Adelaide loss",
-       "link": "https://www.abc.net.au/news/2026-12-22/steve-smith-urges-australia-to-find-old-school-cricket/107526394",
-       "published": "2026-12-21T19:37:53.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/842bcc3b6de9d7b45f73c54b3475da8e?impolicy=wcms_crop_resize&cropH=2534&cropW=4505&xPos=0&yPos=234&width=862&height=485",
-       "source": "ABC News"
-      },
-      {
-       "title": "Woman charged with murder after son dies from head injury",
-       "link": "https://www.abc.net.au/news/2026-12-22/infant-dies-seven-hills-woman-charged/107526380",
-       "published": "2026-12-21T19:31:43.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/69e297cf8eebf50a2a7e87d1c6f2fe34?impolicy=wcms_crop_resize&cropH=2756&cropW=4900&xPos=0&yPos=256&width=862&height=485",
-       "source": "ABC News"
-      },
-      {
-       "title": "How account of William Tyrrell's 'best friend' helped dismiss foster mum theory",
-       "link": "https://www.abc.net.au/news/2026-12-22/coroner-dispels-nsw-police-beliefs-how-william-tyrrell-vanished/107524842",
-       "published": "2026-12-21T19:30:10.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/92bcec52cd8fd1ebb280116ad5560340?impolicy=wcms_crop_resize&cropH=677&cropW=1203&xPos=0&yPos=115&width=862&height=485",
-       "source": "ABC News"
-      },
-      {
-       "title": "Dark side of Christmas is a 78 per cent spike in domestic violence",
-       "link": "https://www.abc.net.au/news/2026-12-22/christmas-domestic-violence-spike/107522868",
-       "published": "2026-12-21T19:29:45.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/da8c2416bd9717456e64ba5660a968db?impolicy=wcms_crop_resize&cropH=576&cropW=1023&xPos=0&yPos=0&width=862&height=485",
-       "source": "ABC News"
-      },
-      {
-       "title": "Fire bans across most of SA today, as overnight records broken",
-       "link": "https://www.abc.net.au/news/2026-12-22/sa-alert-ahead-of-worst-conditions-since-cudlee-creek-bushfire/107524274",
-       "published": "2026-12-21T19:11:01.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/39cf3087d2bfdf3542c0002bdc639acc?impolicy=wcms_crop_resize&cropH=1080&cropW=1920&xPos=0&yPos=0&width=862&height=485",
-       "source": "ABC News"
-      },
-      {
-       "title": "Fifty-one dogs rescued from 'abhorrent' conditions",
-       "link": "https://www.abc.net.au/news/2026-12-22/rspca-dog-rescue/107525730",
-       "published": "2026-12-21T19:02:04.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/bf06df7d61832db78c15e7eb4453eff4?impolicy=wcms_crop_resize&cropH=2807&cropW=4990&xPos=5&yPos=0&width=862&height=485",
-       "source": "ABC News"
-      },
-      {
-       "title": "Catastrophic fire warnings as heatwave sweeps across south-east Australia",
-       "link": "https://www.abc.net.au/news/2026-12-22/national-weather-wrap-high-fire-danger-south-east-heatwave/107525070",
-       "published": "2026-12-21T18:57:15.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/5fbf519a740a50b5210e07a403a37edc?impolicy=wcms_crop_resize&cropH=2813&cropW=5000&xPos=0&yPos=257&width=862&height=485",
-       "source": "ABC News"
-      },
-      {
-       "title": "Home Affairs appears to use incomplete template letter in visa rejection notice",
-       "link": "https://www.abc.net.au/news/2026-12-22/visitor-visas-refused-to-family-members-in-iran/107507564",
-       "published": "2026-12-21T18:54:03.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/cdf5ae17debde4cc6363eab2c8a602fa?impolicy=wcms_crop_resize&cropH=703&cropW=1250&xPos=25&yPos=406&width=862&height=485",
-       "source": "ABC News"
-      },
-      {
-       "title": "Australian athletics great Pam Kilborn-Ryan dies aged 87",
-       "link": "https://www.abc.net.au/news/2026-12-21/australian-athletics-great-pam-kilborn-ryan-dies-aged-87/107522594",
-       "published": "2026-12-20T20:15:35.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/604c4a319fbbb0220b60f73d3340ef4d?impolicy=wcms_crop_resize&cropH=866&cropW=1539&xPos=1624&yPos=895&width=862&height=485",
-       "source": "ABC News"
-      },
-      {
-       "title": "Live: ASX set to gain as Wall Street rally rolls on",
-       "link": "https://www.abc.net.au/news/2026-12-21/asx-markets-business-live-news/107521310",
-       "published": "2026-12-20T20:06:25.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/2bcc5de27112144035164dd51dacf77e?impolicy=wcms_crop_resize&cropH=530&cropW=942&xPos=0&yPos=14&width=862&height=485",
-       "source": "ABC News"
-      },
-      {
-       "title": "Insurance quote of $25,000 for fire-resilient home shocks couple",
-       "link": "https://www.abc.net.au/news/2026-12-21/bushfire-insurance-frustration-as-resilient-rebuilds-ignored/107055060",
-       "published": "2026-12-20T20:03:37.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/93e92d96475f42f19201fc68076d747c?impolicy=wcms_crop_resize&cropH=576&cropW=1024&xPos=0&yPos=54&width=862&height=485",
-       "source": "ABC News"
-      },
-      {
-       "title": "New Israeli prime minister condemns violent pro-Netanyahu protests",
-       "link": "https://www.abc.net.au/news/2026-12-21/israeli-protests-condemned-eisenkot-netanyahu/107522498",
-       "published": "2026-12-20T20:01:47.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/26f16c05e9cd0c9b34089a0ec36df78d?impolicy=wcms_crop_resize&cropH=2813&cropW=5000&xPos=0&yPos=521&width=862&height=485",
-       "source": "ABC News"
-      },
-      {
-       "title": "People voice concern over the use of AI-equipped cameras at swimming spots",
-       "link": "https://www.abc.net.au/news/2026-12-21/artificial-intelligence-cameras-swimming-enclosures-and-pools/107500964",
-       "published": "2026-12-20T19:56:00.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/9e82a4dad00e5394827363148117992b?impolicy=wcms_crop_resize&cropH=845&cropW=1502&xPos=93&yPos=38&width=862&height=485",
-       "source": "ABC News"
-      },
-      {
-       "title": "Supermarket wobbles and ship breakdown won't stop Tasmanians getting fed",
-       "link": "https://www.abc.net.au/news/2026-12-21/shoppers-farmgate-market-king-island-ship-breakdown/107521272",
-       "published": "2026-12-20T19:53:19.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/69ea740755bab0d6aa785b542bbd3ea9?impolicy=wcms_crop_resize&cropH=608&cropW=1080&xPos=0&yPos=602&width=862&height=485",
-       "source": "ABC News"
-      },
-      {
-       "title": "Research centre linked to Kathleen Folbigg exoneration in evidence bungle",
-       "link": "https://www.abc.net.au/news/2026-12-21/newcastle-university-justice-clinic-loses-key-evidence/107450150",
-       "published": "2026-12-20T19:32:45.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/fc368add7354ca4efc598c56b53abeda?impolicy=wcms_crop_resize&cropH=2385&cropW=4240&xPos=0&yPos=111&width=862&height=485",
-       "source": "ABC News"
-      },
-      {
-       "title": "Man United to spend Christmas at the bottom of the Premier League",
-       "link": "https://www.abc.net.au/news/2026-12-21/manchester-united-bottom-of-the-english-premier-league/107522522",
-       "published": "2026-12-20T19:30:27.000Z",
-       "image": "https://live-production.wcms.abc-cdn.net.au/8f6f973aca8351e8fc4eb481868766e8?impolicy=wcms_crop_resize&cropH=2812&cropW=5000&xPos=0&yPos=518&width=862&height=485",
-       "source": "ABC News"
       }
      ]
     },
@@ -3998,30 +4007,226 @@
      "title": "World",
      "items": [
       {
-       "title": "US storms leave thousands without power and travel disrupted on Christmas Day",
-       "link": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-25T21:15:05.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/e839/live/d5a194e0-0065-11f2-a06d-cf1182b337bc.png",
+       "title": "Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC",
+       "link": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-26T19:03:59.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/eac0/live/bf189e20-015b-11f2-bc13-2bdd798e3731.jpg",
        "source": "BBC News"
       },
       {
-       "title": "UK homeless remain on streets despite PM’s festive pledge",
-       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/aje-onl-nf_uk-homeless-remain-on-streets-despite-pms-pledge-251226?traffic_source=rss",
-       "published": "2026-12-25T20:56:10.000Z",
+       "title": "Iraq on high alert after Kataib Hezbollah threatens US embassy",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/iraq-on-high-alert-after-kataib-hezbollah-threatens-us-embassy?traffic_source=rss",
+       "published": "2026-12-26T20:22:46.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
       {
-       "title": "Christmas truce between Russia and Ukraine ends with no reports of major strikes",
-       "link": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-25T21:14:34.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/61da/live/15756a50-008a-11f2-bc93-6998beb19a10.jpg",
+       "title": "Hezbollah protests hit airport again after Christmas pause in Beirut",
+       "link": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-26T18:27:47.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/6073/live/48b2de40-0150-11f2-857b-116d6e26972c.jpg",
        "source": "BBC News"
       },
       {
-       "title": "Christmas gifts bring cheer to children with Ebola in DR Congo",
-       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/christmas-gifts-bring-cheer-to-children-with-ebola-in-dr-congo?traffic_source=rss",
-       "published": "2026-12-25T20:51:52.000Z",
+       "title": "Paraguay announces evacuation of town before anticipated El Nino flooding",
+       "link": "https://www.aljazeera.com/news/2026/12/26/paraguay-announces-evacuation-of-town-before-anticipated-el-nino-flooding?traffic_source=rss",
+       "published": "2026-12-26T19:31:34.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Crowd crush kills 21 people waiting for food and Christmas gifts in Nigeria",
+       "link": "https://www.bbc.co.uk/news/articles/cwp883p2qeg5o?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-26T18:18:43.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/a752/live/b306f180-0143-11f2-a84a-8b8cbb0ee789.jpg",
+       "source": "BBC News"
+      },
+      {
+       "title": "Can the US block China’s access to AI chips?",
+       "link": "https://www.aljazeera.com/video/inside-story/2026/12/26/can-the-us-block-chinas-access-to-ai-chips?traffic_source=rss",
+       "published": "2026-12-26T19:04:00.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Why are tensions high between the US and Cuba right now?",
+       "link": "https://www.bbc.co.uk/news/articles/c6vggln8l99do?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-26T17:10:46.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/01fa/live/5b35a180-fe56-11f1-a925-bf6d27287e0d.jpg",
+       "source": "BBC News"
+      },
+      {
+       "title": "Ukraine accuses Russia of firing North Korean missiles at Kyiv power plant",
+       "link": "https://www.aljazeera.com/news/2026/12/26/ukraine-accuses-russia-of-firing-north-korean-missiles-at-kyiv-power-plant?traffic_source=rss",
+       "published": "2026-12-26T18:44:12.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Finland accuses Russia of new airspace violation, days after shooting down suspected missile",
+       "link": "https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-26T16:48:08.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/6630/live/dca7bb10-012e-11f2-b23c-992667df8a33.jpg",
+       "source": "BBC News"
+      },
+      {
+       "title": "Missile debris kills two women in Riyadh as Yemen fighting intensifies",
+       "link": "https://www.aljazeera.com/news/2026/12/26/missile-debris-kills-two-women-in-riyadh-as-yemen-fighting-intensifies?traffic_source=rss",
+       "published": "2026-12-26T17:54:47.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Unrest grows in Bangladesh border town ahead of Sheikh Hasina's planned return",
+       "link": "https://www.bbc.co.uk/news/articles/cqrkk011ggjno?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-26T16:14:23.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/7863/live/ff0de870-0136-11f2-a84a-8b8cbb0ee789.jpg",
+       "source": "BBC News"
+      },
+      {
+       "title": "Peruvians fight on Christmas Day to settle disputes",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/aje-onl-nf_peruvians-fight-on-christmas-day-to-settle-disputes-261226?traffic_source=rss",
+       "published": "2026-12-26T17:24:30.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Boko Haram kills 56 Chad soldiers near Niger border, army says",
+       "link": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-26T15:19:58.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/7fa6/live/9b1275a0-0101-11f2-9db5-ed6319a9baa4.jpg",
+       "source": "BBC News"
+      },
+      {
+       "title": "Moment landslide crashes down an Indonesian hillside on Christmas Day",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/moment-landslide-crashes-down-an-indonesian-hillside-on-christmas-day?traffic_source=rss",
+       "published": "2026-12-26T17:05:04.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "US storm continues to disrupt holiday travel",
+       "link": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-26T15:12:08.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/e839/live/d5a194e0-0065-11f2-a06d-cf1182b337bc.png",
+       "source": "BBC News"
+      },
+      {
+       "title": "Iran says oil tanker ablaze after sea mine collision in Hormuz",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/iran-says-oil-tanker-ablaze-after-sea-mine-collision-in-hormuz?traffic_source=rss",
+       "published": "2026-12-26T16:55:29.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Zelensky warns of potential 'massive' Russian strikes ahead of next ceasefire",
+       "link": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-26T13:05:14.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/1db7/live/5f52c010-0165-11f2-83aa-1be806eb3ef7.jpg",
+       "source": "BBC News"
+      },
+      {
+       "title": "US lawmakers increasingly warn Trump against taking military action in Cuba",
+       "link": "https://www.aljazeera.com/news/2026/12/26/us-lawmakers-increasingly-warn-trump-against-taking-military-action-in-cuba?traffic_source=rss",
+       "published": "2026-12-26T16:39:26.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "At least 14 elderly people killed in retirement home fire in Brazil",
+       "link": "https://www.bbc.co.uk/news/articles/cmy5530nvexxo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-26T12:10:29.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/38d2/live/b5e692a0-0113-11f2-a6a4-ffccd7c10ff2.jpg",
+       "source": "BBC News"
+      },
+      {
+       "title": "Al Jazeera responds to Pakistan’s closure of its Islamabad bureau",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/al-jazeera-responds-to-pakistans-closure-of-its-islamabad-bureau?traffic_source=rss",
+       "published": "2026-12-26T15:46:05.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Al Jazeera network banned from operating in Pakistan",
+       "link": "https://www.bbc.co.uk/news/articles/cqz00rxr929lo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-26T07:05:51.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/6144/live/3b3918f0-00f2-11f2-90a9-3de1c2e05833.jpg",
+       "source": "BBC News"
+      },
+      {
+       "title": "At least 20 dead as Nigeria suffers second Christmas crush in two days",
+       "link": "https://www.aljazeera.com/news/2026/12/26/at-least-20-dead-as-nigeria-suffers-second-christmas-crush-in-two-days?traffic_source=rss",
+       "published": "2026-12-26T15:43:43.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Japan's defence minister admits failures over soldier's death",
+       "link": "https://www.bbc.co.uk/news/articles/cwy88y54lv9jo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-26T05:10:00.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/5af8/live/7bf06a30-010e-11f2-854d-b36a61839c45.jpg",
+       "source": "BBC News"
+      },
+      {
+       "title": "Hezbollah supporters block Beirut airport road as protests resume",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/hezbollah-supporters-block-beirut-airport-road-as-protests-resume?traffic_source=rss",
+       "published": "2026-12-26T15:42:01.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Rescuers search for survivors after deadly Ecuador landslides",
+       "link": "https://www.bbc.co.uk/news/videos/cklyyvr00yvpo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-26T03:50:18.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/8f17/live/7fc05ec0-00de-11f2-857b-116d6e26972c.jpg",
+       "source": "BBC News"
+      },
+      {
+       "title": "Ukrainian war widow joins border guards after husband’s death",
+       "link": "https://www.aljazeera.com/features/longform/2026/12/26/ukrainian-war-widow-joins-border-guards-after-husbands-death?traffic_source=rss",
+       "published": "2026-12-26T15:27:40.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Cockroaches, memes and cricket: What got India talking in 2026",
+       "link": "https://www.bbc.co.uk/news/articles/c6x22n1gle1do?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-26T02:46:24.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/4238/live/54a85750-feaa-11f1-83aa-1be806eb3ef7.jpg",
+       "source": "BBC News"
+      },
+      {
+       "title": "Cars torched in Bangladesh as ousted PM Hasina expected to return",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/cars-torched-in-bangladesh-as-ousted-pm-hasina-expected-to-return?traffic_source=rss",
+       "published": "2026-12-26T15:13:38.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Love Is Blind South Africa fuels debate over paying bride prices",
+       "link": "https://www.bbc.co.uk/news/articles/c6grrygj2ndwo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-26T00:02:20.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/2883/live/b458ef40-ffca-11f1-857b-116d6e26972c.png",
+       "source": "BBC News"
+      },
+      {
+       "title": "Jerusalem Daily: Israeli officer tells class to shoot Palestinian children",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/jerusalem-daily-israeli-officer-tells-class-to-shoot-palestinian-children?traffic_source=rss",
+       "published": "2026-12-26T15:05:29.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Bruce Willis' wife calls for US dementia registry",
+       "link": "https://www.bbc.co.uk/news/articles/cm4ggpd407ljo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-25T21:01:04.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/a83c/live/a7b6c5c0-009f-11f2-b1cc-e7b97d2bcccc.jpg",
+       "source": "BBC News"
+      },
+      {
+       "title": "South Sudanese refugee honoured as ‘Poet of the Year’ in Kenya",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/south-sudanese-refugee-honoured-as-poet-of-the-year-in-kenya?traffic_source=rss",
+       "published": "2026-12-26T15:04:20.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -4033,9 +4238,23 @@
        "source": "BBC News"
       },
       {
-       "title": "Ukrainians fear renewed attacks as Christmas ceasefire ends",
-       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/ukrainians-fear-renewed-attacks-as-christmas-ceasefire-ends?traffic_source=rss",
-       "published": "2026-12-25T20:18:38.000Z",
+       "title": "Kim Jong Un opens new ski resort aimed at boosting North Korea tourism",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/kim-jong-un-opens-new-ski-resort-aimed-at-boosting-north-korea-tourism?traffic_source=rss",
+       "published": "2026-12-26T14:30:37.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Harry Potter fans and critics give their verdicts on new TV show",
+       "link": "https://www.bbc.co.uk/news/articles/c6dj1vp210eeo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-25T17:42:42.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/cebf/live/81b30830-00f8-11f2-83aa-1be806eb3ef7.jpg",
+       "source": "BBC News"
+      },
+      {
+       "title": "South African fitness influencer Sbahle Mpisane found stabbed to death",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/south-african-fitness-influencer-sbahle-mpisane-found-stabbed-to-death?traffic_source=rss",
+       "published": "2026-12-26T13:42:22.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -4047,23 +4266,9 @@
        "source": "BBC News"
       },
       {
-       "title": "As Trump again threatens Iran, what are the war’s prospects in 2027?",
-       "link": "https://www.aljazeera.com/news/2026/12/25/as-trump-again-threatens-iran-what-are-the-wars-prospects-in-2027?traffic_source=rss",
-       "published": "2026-12-25T20:12:52.000Z",
-       "image": null,
-       "source": "Al Jazeera"
-      },
-      {
-       "title": "Why are tensions high between the US and Cuba right now?",
-       "link": "https://www.bbc.co.uk/news/articles/c6vggln8l99do?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-25T14:55:53.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/01fa/live/5b35a180-fe56-11f1-a925-bf6d27287e0d.jpg",
-       "source": "BBC News"
-      },
-      {
-       "title": "Pakistan shuts Al Jazeera bureau in Islamabad",
-       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/pakistan-shuts-al-jazeera-bureau-in-islamabad?traffic_source=rss",
-       "published": "2026-12-25T19:45:43.000Z",
+       "title": "Israeli attacks on Gaza kill at least 11 Palestinians, including child",
+       "link": "https://www.aljazeera.com/news/2026/12/26/israeli-attacks-on-gaza-kill-at-least-four-palestinians-wound-girl?traffic_source=rss",
+       "published": "2026-12-26T13:13:59.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -4075,9 +4280,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Israeli strikes leave widespread destruction across Gaza",
-       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/israeli-strikes-leave-widespread-destruction-across-gaza?traffic_source=rss",
-       "published": "2026-12-25T19:15:44.000Z",
+       "title": "What to expect as Serbia heads to key presidential election?",
+       "link": "https://www.aljazeera.com/news/2026/12/26/what-to-expect-as-serbia-heads-to-key-presidential-election?traffic_source=rss",
+       "published": "2026-12-26T13:00:57.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -4089,9 +4294,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Trump says ‘MERRY CHRISTMAS’ while railing against criminals, immigration",
-       "link": "https://www.aljazeera.com/economy/2026/12/25/trump-says-merry-christmas-while-railing-against-criminals-immigration?traffic_source=rss",
-       "published": "2026-12-25T19:12:43.000Z",
+       "title": "Iraq tightens security across Baghdad as Iran-backed fighters issue threats",
+       "link": "https://www.aljazeera.com/news/2026/12/26/iraq-tightens-security-as-kataib-hezbollah-warns-people-to-avoid-us-embassy?traffic_source=rss",
+       "published": "2026-12-26T12:38:46.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -4103,9 +4308,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Jerusalem Daily: 74-year-old Palestinian woman assaulted at Israeli base",
-       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/jerusalem-daily-74-year-old-palestinian-woman-assaulted-at-israeli-base?traffic_source=rss",
-       "published": "2026-12-25T18:45:31.000Z",
+       "title": "As the US threatens Cuba, what are the possible scenarios?",
+       "link": "https://www.aljazeera.com/news/2026/12/26/as-the-us-threatens-cuba-what-are-the-possible-scenarios?traffic_source=rss",
+       "published": "2026-12-26T12:17:42.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -4117,23 +4322,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Al Jazeera ‘strongly condemns’ Pakistan move to close its Islamabad bureau",
-       "link": "https://www.aljazeera.com/news/2026/12/25/al-jazeera-condemns-pakistan-decision-to-close-its-islamabad-bureau?traffic_source=rss",
-       "published": "2026-12-25T18:23:08.000Z",
-       "image": null,
-       "source": "Al Jazeera"
-      },
-      {
-       "title": "Australian mainland set for first white Christmas in 20 years",
-       "link": "https://www.bbc.co.uk/news/articles/cq399ndx0wwzo?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-24T23:45:25.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/aa32/live/d2333ba0-ffc1-11f1-857b-116d6e26972c.png",
-       "source": "BBC News"
-      },
-      {
-       "title": "How is Iran exporting oil despite the US naval blockade?",
-       "link": "https://www.aljazeera.com/news/2026/12/25/how-is-iran-exporting-oil-despite-the-us-naval-blockade?traffic_source=rss",
-       "published": "2026-12-25T18:18:20.000Z",
+       "title": "PSL’s overseas spending spree driven by market reality, says Sultans owner",
+       "link": "https://www.aljazeera.com/sports/2026/12/26/pakistan-super-league-psl-mitchell-marsh-travis-head-steve-smith-multan-sultans?traffic_source=rss",
+       "published": "2026-12-26T11:50:13.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -4145,9 +4336,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Stampede at Nigeria Christmas charity event kills 19",
-       "link": "https://www.aljazeera.com/news/2026/12/25/stampede-at-nigeria-christmas-charity-event-kills-19?traffic_source=rss",
-       "published": "2026-12-25T17:57:12.000Z",
+       "title": "Ebola death toll surpasses 7,000 in DR Congo",
+       "link": "https://www.aljazeera.com/news/2026/12/26/ebola-death-toll-surpasses-7000-in-dr-congo?traffic_source=rss",
+       "published": "2026-12-26T11:35:49.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -4159,9 +4350,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Air strike hits Yemen fuel port as Houthis claim gains in Taiz",
-       "link": "https://www.aljazeera.com/news/2026/12/25/air-attack-kills-two-at-yemen-fuel-port?traffic_source=rss",
-       "published": "2026-12-25T17:51:58.000Z",
+       "title": "India’s women Gen Z protesters fighting for change",
+       "link": "https://www.aljazeera.com/video/101-east/2026/12/26/indias-women-gen-z-protesters-fighting-for-change?traffic_source=rss",
+       "published": "2026-12-26T11:30:00.000Z",
        "image": null,
        "source": "Al Jazeera"
       },
@@ -4173,67 +4364,11 @@
        "source": "BBC News"
       },
       {
-       "title": "Suspected AI hack compromises data of 860,000 travellers to South Korea",
-       "link": "https://www.aljazeera.com/news/2026/12/25/suspected-ai-hack-compromises-data-of-860000-travellers-to-south-korea?traffic_source=rss",
-       "published": "2026-12-25T16:09:27.000Z",
-       "image": null,
-       "source": "Al Jazeera"
-      },
-      {
        "title": "'The silence frightens us': Ceasefire brings uneasy Christmas calm for Ukrainians",
        "link": "https://www.bbc.co.uk/news/videos/c37004k7zk2ro?at_medium=RSS&at_campaign=rss",
        "published": "2026-12-24T19:53:56.000Z",
        "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/3059/live/8a761170-ffd0-11f1-857b-116d6e26972c.jpg",
        "source": "BBC News"
-      },
-      {
-       "title": "Europe’s far right says it is saving Christmas; but from whom?",
-       "link": "https://www.aljazeera.com/news-analysis/2026/12/25/europes-far-right-says-it-is-saving-christmas-but-from-whom?traffic_source=rss",
-       "published": "2026-12-25T15:11:51.000Z",
-       "image": null,
-       "source": "Al Jazeera"
-      },
-      {
-       "title": "Why talk of US military action against Cuba is growing",
-       "link": "https://www.bbc.co.uk/news/videos/ckedd9l0edl9o?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-24T19:30:36.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/4a51/live/dfe32f30-ff3a-11f1-83aa-1be806eb3ef7.jpg",
-       "source": "BBC News"
-      },
-      {
-       "title": "Finland says it likely shot down an armed Russian cruise missile",
-       "link": "https://www.aljazeera.com/news/2026/12/25/finland-says-it-likely-shot-down-an-armed-russian-cruise-missile?traffic_source=rss",
-       "published": "2026-12-25T15:10:00.000Z",
-       "image": null,
-       "source": "Al Jazeera"
-      },
-      {
-       "title": "Demand for cash jumps in Canada after cyber-attack warning",
-       "link": "https://www.bbc.co.uk/news/articles/cm5yyxqy7nrwo?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-24T19:16:27.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/e1b4/live/cbc11d60-ffcf-11f1-8c18-2bb946ba07a4.jpg",
-       "source": "BBC News"
-      },
-      {
-       "title": "Supply chain ‘chaos’: China warns US against signing export bill",
-       "link": "https://www.aljazeera.com/economy/2026/12/25/supply-chain-chaos-china-warns-us-against-signing-export-bill?traffic_source=rss",
-       "published": "2026-12-25T15:02:20.000Z",
-       "image": null,
-       "source": "Al Jazeera"
-      },
-      {
-       "title": "Belgium's king uses Christmas message to call for end to political crisis",
-       "link": "https://www.bbc.co.uk/news/articles/c65yyrjn18vno?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-24T16:58:08.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/1155/live/9e1df120-ffb2-11f1-8339-b1ccc0a8b0b9.jpg",
-       "source": "BBC News"
-      },
-      {
-       "title": "Pope Leo laments suffering in Gaza, Sudan, Ukraine in Christmas blessing",
-       "link": "https://www.aljazeera.com/news/2026/12/25/pope-leo-laments-suffering-in-gaza-sudan-ukraine-in-christmas-blessing?traffic_source=rss",
-       "published": "2026-12-25T14:29:32.000Z",
-       "image": null,
-       "source": "Al Jazeera"
       },
       {
        "title": "Sale of Meta smart glasses banned in Netherlands",
@@ -4243,18 +4378,137 @@
        "source": "BBC News"
       },
       {
+       "title": "The doctor taking on India's healthcare giants to save children",
+       "link": "https://www.bbc.co.uk/news/articles/crq8lngkyzndo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-23T22:54:43.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/ab14/live/af3d96c0-ff7d-11f1-83aa-1be806eb3ef7.jpg",
+       "source": "BBC News"
+      },
+      {
+       "title": "UK homeless remain on streets despite PM’s festive pledge",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/aje-onl-nf_uk-homeless-remain-on-streets-despite-pms-pledge-251226?traffic_source=rss",
+       "published": "2026-12-25T20:56:10.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Christmas gifts bring cheer to children with Ebola in DR Congo",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/christmas-gifts-bring-cheer-to-children-with-ebola-in-dr-congo?traffic_source=rss",
+       "published": "2026-12-25T20:51:52.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Ukrainians fear renewed attacks as Christmas ceasefire ends",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/ukrainians-fear-renewed-attacks-as-christmas-ceasefire-ends?traffic_source=rss",
+       "published": "2026-12-25T20:18:38.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "As Trump again threatens Iran, what are the war’s prospects in 2027?",
+       "link": "https://www.aljazeera.com/news/2026/12/25/as-trump-again-threatens-iran-what-are-the-wars-prospects-in-2027?traffic_source=rss",
+       "published": "2026-12-25T20:12:52.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Pakistan shuts Al Jazeera bureau in Islamabad",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/pakistan-shuts-al-jazeera-bureau-in-islamabad?traffic_source=rss",
+       "published": "2026-12-25T19:45:43.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Israeli strikes leave widespread destruction across Gaza",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/israeli-strikes-leave-widespread-destruction-across-gaza?traffic_source=rss",
+       "published": "2026-12-25T19:15:44.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Trump says ‘MERRY CHRISTMAS’ while railing against criminals, immigration",
+       "link": "https://www.aljazeera.com/economy/2026/12/25/trump-says-merry-christmas-while-railing-against-criminals-immigration?traffic_source=rss",
+       "published": "2026-12-25T19:12:43.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Jerusalem Daily: 74-year-old Palestinian woman assaulted at Israeli base",
+       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/jerusalem-daily-74-year-old-palestinian-woman-assaulted-at-israeli-base?traffic_source=rss",
+       "published": "2026-12-25T18:45:31.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Al Jazeera ‘strongly condemns’ Pakistan move to close its Islamabad bureau",
+       "link": "https://www.aljazeera.com/news/2026/12/25/al-jazeera-condemns-pakistan-decision-to-close-its-islamabad-bureau?traffic_source=rss",
+       "published": "2026-12-25T18:23:08.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "How is Iran exporting oil despite the US naval blockade?",
+       "link": "https://www.aljazeera.com/news/2026/12/25/how-is-iran-exporting-oil-despite-the-us-naval-blockade?traffic_source=rss",
+       "published": "2026-12-25T18:18:20.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Stampede at Nigeria Christmas charity event kills 19",
+       "link": "https://www.aljazeera.com/news/2026/12/25/stampede-at-nigeria-christmas-charity-event-kills-19?traffic_source=rss",
+       "published": "2026-12-25T17:57:12.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Air strike hits Yemen fuel port as Houthis claim gains in Taiz",
+       "link": "https://www.aljazeera.com/news/2026/12/25/air-attack-kills-two-at-yemen-fuel-port?traffic_source=rss",
+       "published": "2026-12-25T17:51:58.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Suspected AI hack compromises data of 860,000 travellers to South Korea",
+       "link": "https://www.aljazeera.com/news/2026/12/25/suspected-ai-hack-compromises-data-of-860000-travellers-to-south-korea?traffic_source=rss",
+       "published": "2026-12-25T16:09:27.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Europe’s far right says it is saving Christmas; but from whom?",
+       "link": "https://www.aljazeera.com/news-analysis/2026/12/25/europes-far-right-says-it-is-saving-christmas-but-from-whom?traffic_source=rss",
+       "published": "2026-12-25T15:11:51.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Finland says it likely shot down an armed Russian cruise missile",
+       "link": "https://www.aljazeera.com/news/2026/12/25/finland-says-it-likely-shot-down-an-armed-russian-cruise-missile?traffic_source=rss",
+       "published": "2026-12-25T15:10:00.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Supply chain ‘chaos’: China warns US against signing export bill",
+       "link": "https://www.aljazeera.com/economy/2026/12/25/supply-chain-chaos-china-warns-us-against-signing-export-bill?traffic_source=rss",
+       "published": "2026-12-25T15:02:20.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
+       "title": "Pope Leo laments suffering in Gaza, Sudan, Ukraine in Christmas blessing",
+       "link": "https://www.aljazeera.com/news/2026/12/25/pope-leo-laments-suffering-in-gaza-sudan-ukraine-in-christmas-blessing?traffic_source=rss",
+       "published": "2026-12-25T14:29:32.000Z",
+       "image": null,
+       "source": "Al Jazeera"
+      },
+      {
        "title": "China launches remote-sensing satellites",
        "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/china-launches-remote-sensing-satellites?traffic_source=rss",
        "published": "2026-12-25T14:28:11.000Z",
        "image": null,
        "source": "Al Jazeera"
-      },
-      {
-       "title": "At least 19 people killed in suicide bombing at Pakistan funeral",
-       "link": "https://www.bbc.co.uk/news/articles/c3j44v14x8wzo?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-24T15:31:12.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/772b/live/26495bd0-ffa3-11f1-857b-116d6e26972c.jpg",
-       "source": "BBC News"
       },
       {
        "title": "Where is Santa: How a wrong phone call started a Christmas tradition",
@@ -4264,25 +4518,11 @@
        "source": "Al Jazeera"
       },
       {
-       "title": "Nasa shares image of 'Christmas Tree' star cluster on holiday eve",
-       "link": "https://www.bbc.co.uk/news/articles/cr200g58l81yo?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-24T14:22:48.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/8da9/live/e0bcb2c0-ff9c-11f1-ac92-95e673322aa2.jpg",
-       "source": "BBC News"
-      },
-      {
        "title": "Russia says ceasefire holding as both sides report thousands of violations",
        "link": "https://www.aljazeera.com/news/2026/12/25/russia-says-ceasefire-holding-as-both-sides-report-thousands-of-violations?traffic_source=rss",
        "published": "2026-12-25T13:23:27.000Z",
        "image": null,
        "source": "Al Jazeera"
-      },
-      {
-       "title": "The doctor taking on India's healthcare giants to save children",
-       "link": "https://www.bbc.co.uk/news/articles/crq8lngkyzndo?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-23T22:54:43.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/ab14/live/af3d96c0-ff7d-11f1-83aa-1be806eb3ef7.jpg",
-       "source": "BBC News"
       },
       {
        "title": "Christmas travel disrupted as storms, floods hit US: What’s the latest?",
@@ -4318,6 +4558,13 @@
        "published": "2026-12-25T11:32:57.000Z",
        "image": null,
        "source": "Al Jazeera"
+      },
+      {
+       "title": "Australian mainland set for first white Christmas in 20 years",
+       "link": "https://www.bbc.co.uk/news/articles/cq399ndx0wwzo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-24T23:45:25.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/aa32/live/d2333ba0-ffc1-11f1-857b-116d6e26972c.png",
+       "source": "BBC News"
       },
       {
        "title": "The UN’s blue helmets: Who risks their lives to keep the peace?",
@@ -4369,6 +4616,13 @@
        "source": "Al Jazeera"
       },
       {
+       "title": "Why talk of US military action against Cuba is growing",
+       "link": "https://www.bbc.co.uk/news/videos/ckedd9l0edl9o?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-24T19:30:36.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/4a51/live/dfe32f30-ff3a-11f1-83aa-1be806eb3ef7.jpg",
+       "source": "BBC News"
+      },
+      {
        "title": "Three killed, several injured in Damascus taxi explosion",
        "link": "https://www.aljazeera.com/video/newsfeed/2026/12/24/three-killed-several-injured-in-damascus-taxi-explosion?traffic_source=rss",
        "published": "2026-12-24T19:28:18.000Z",
@@ -4381,6 +4635,13 @@
        "published": "2026-12-24T19:17:56.000Z",
        "image": null,
        "source": "Al Jazeera"
+      },
+      {
+       "title": "Demand for cash jumps in Canada after cyber-attack warning",
+       "link": "https://www.bbc.co.uk/news/articles/cm5yyxqy7nrwo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-24T19:16:27.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/e1b4/live/cbc11d60-ffcf-11f1-8c18-2bb946ba07a4.jpg",
+       "source": "BBC News"
       },
       {
        "title": "Astronauts spacewalk to fix International Space Station cooling equipment",
@@ -4446,6 +4707,13 @@
        "source": "Al Jazeera"
       },
       {
+       "title": "Belgium's king uses Christmas message to call for end to political crisis",
+       "link": "https://www.bbc.co.uk/news/articles/c65yyrjn18vno?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-24T16:58:08.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/1155/live/9e1df120-ffb2-11f1-8339-b1ccc0a8b0b9.jpg",
+       "source": "BBC News"
+      },
+      {
        "title": "Why is Ethiopia demanding Egypt pay $22.5bn for Nile water projects?",
        "link": "https://www.aljazeera.com/news/2026/12/24/why-is-ethiopia-demanding-egypt-pay-22-5bn-for-nile-water-projects?traffic_source=rss",
        "published": "2026-12-24T16:57:21.000Z",
@@ -4472,6 +4740,13 @@
        "published": "2026-12-24T15:55:10.000Z",
        "image": null,
        "source": "Al Jazeera"
+      },
+      {
+       "title": "At least 19 people killed in suicide bombing at Pakistan funeral",
+       "link": "https://www.bbc.co.uk/news/articles/c3j44v14x8wzo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-24T15:31:12.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/772b/live/26495bd0-ffa3-11f1-857b-116d6e26972c.jpg",
+       "source": "BBC News"
       },
       {
        "title": "Three killed, seven injured in car explosion in Syria’s Damascus",
@@ -4780,272 +5055,6 @@
        "published": "2026-12-23T12:36:17.000Z",
        "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/585e/live/b37ec420-fed3-11f1-857b-116d6e26972c.jpg",
        "source": "BBC News"
-      },
-      {
-       "title": "Kenya declares itself free of Ebola after 42 days with no new cases",
-       "link": "https://www.bbc.co.uk/news/articles/cqm22902kn23o?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-23T11:09:01.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/b22a/live/43ede250-fec2-11f1-b629-6b90790b66f4.png",
-       "source": "BBC News"
-      },
-      {
-       "title": "Trump confirms deal to sell historic property near White House to his library foundation",
-       "link": "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-23T10:54:54.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/bb18/live/1f293ae0-fe5f-11f1-87cb-bf3be5f69e8b.jpg",
-       "source": "BBC News"
-      },
-      {
-       "title": "UK renews calls for release of Jimmy Lai following reports he is in hospital",
-       "link": "https://www.bbc.co.uk/news/articles/cw8rrdmrgkzxo?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-23T08:04:26.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/2bba/live/9d419830-fe70-11f1-b712-a9927e494361.jpg",
-       "source": "BBC News"
-      },
-      {
-       "title": "Serbia's student movement finally agrees choice for PM two months after ousting Vučić",
-       "link": "https://www.bbc.co.uk/news/articles/cm4ggdqgv0e1o?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-23T08:03:46.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/31b9/live/90489140-fe36-11f1-b462-6bbda1ac84cb.jpg",
-       "source": "BBC News"
-      },
-      {
-       "title": "'Dunesday' lifts Hollywood box office past $10bn for first time since pandemic",
-       "link": "https://www.bbc.co.uk/news/articles/cxj004drvqj2o?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-23T03:03:02.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/880d/live/565da710-fe6b-11f1-857b-116d6e26972c.jpg",
-       "source": "BBC News"
-      },
-      {
-       "title": "India-Bangladesh tensions simmer as Hasina signals bid to return",
-       "link": "https://www.bbc.co.uk/news/articles/cx622r8r0mqqo?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-23T01:18:57.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/e950/live/5292eb70-fe13-11f1-946f-6352b676968a.jpg",
-       "source": "BBC News"
-      },
-      {
-       "title": "An uncontacted tribe has emerged from the Amazon in Brazil. What should happen now?",
-       "link": "https://www.bbc.co.uk/news/articles/cq1kk74exxmdo?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-23T00:36:26.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/f2d5/live/450d3510-fdfe-11f1-b462-6bbda1ac84cb.jpg",
-       "source": "BBC News"
-      },
-      {
-       "title": "Surrogacy ban in Georgia leaves couples racing to save their embryos",
-       "link": "https://www.bbc.co.uk/news/articles/cw7727lxj6v6o?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-23T00:24:28.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/f9c7/live/089b86c0-fb03-11f1-a65e-c357c97eeb8b.jpg",
-       "source": "BBC News"
-      },
-      {
-       "title": "Somalia's national airline is back, but for how long can it stay airborne?",
-       "link": "https://www.bbc.co.uk/news/articles/cm93rrk0yd0ko?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-23T00:23:56.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/e72c/live/32fe8420-fac8-11f1-ae35-e9a3296410f4.jpg",
-       "source": "BBC News"
-      },
-      {
-       "title": "Inside Trump's $25m deal to buy American Red Cross building",
-       "link": "https://www.bbc.co.uk/news/videos/cmd66qw0wdjdo?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-22T23:17:10.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/63f8/live/ef5f5f40-fe5b-11f1-83aa-1be806eb3ef7.jpg",
-       "source": "BBC News"
-      },
-      {
-       "title": "New Israeli PM Eisenkot meets Trump for first time, with Iran high on agenda",
-       "link": "https://www.bbc.co.uk/news/articles/cmn003y2p407o?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-22T22:17:03.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/f5dd/live/54464450-fe61-11f1-b462-6bbda1ac84cb.jpg",
-       "source": "BBC News"
-      },
-      {
-       "title": "Russia and Ukraine step up attacks on bridges ahead of first Christmas ceasefire",
-       "link": "https://www.bbc.co.uk/news/articles/cre33wvjq8qno?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-22T21:32:03.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/712f/live/882bfd80-fe27-11f1-83aa-1be806eb3ef7.jpg",
-       "source": "BBC News"
-      },
-      {
-       "title": "Father tries to build a life in Spain after Israel killed his wife and son",
-       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/22/father-tries-to-build-a-life-in-spain-after-israel-killed-his-wife-and-son?traffic_source=rss",
-       "published": "2026-12-22T21:31:52.000Z",
-       "image": null,
-       "source": "Al Jazeera"
-      },
-      {
-       "title": "Are Hezbollah protests an existential fight?",
-       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/22/are-hezbollah-protests-an-existential-fight?traffic_source=rss",
-       "published": "2026-12-22T21:26:19.000Z",
-       "image": null,
-       "source": "Al Jazeera"
-      },
-      {
-       "title": "Blackouts and high prices dim Christmas in Cuba",
-       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/22/blackouts-and-high-prices-dim-christmas-in-cuba?traffic_source=rss",
-       "published": "2026-12-22T21:21:46.000Z",
-       "image": null,
-       "source": "Al Jazeera"
-      },
-      {
-       "title": "Ethiopia seeks $22.5bn compensation from Egypt over Nile projects",
-       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/22/ethiopia-seeks-22-5bn-compensation-from-egypt-over-nile-projects?traffic_source=rss",
-       "published": "2026-12-22T21:19:02.000Z",
-       "image": null,
-       "source": "Al Jazeera"
-      },
-      {
-       "title": "UN raises Palestinian aid appeal as Israeli barriers hike costs",
-       "link": "https://www.aljazeera.com/news/2026/12/22/un-raises-palestinian-aid-appeal-as-israeli-barriers-hike-costs?traffic_source=rss",
-       "published": "2026-12-22T21:09:30.000Z",
-       "image": null,
-       "source": "Al Jazeera"
-      },
-      {
-       "title": "Hegseth summoned to answer for Iran war when Democrats take Senate control",
-       "link": "https://www.aljazeera.com/news/2026/12/22/top-senate-democrat-summons-hegseth-to-face-congress-in-january?traffic_source=rss",
-       "published": "2026-12-22T20:57:23.000Z",
-       "image": null,
-       "source": "Al Jazeera"
-      },
-      {
-       "title": "Trump picks energy official Jarrod Agen as new White House comms director",
-       "link": "https://www.aljazeera.com/news/2026/12/22/trump-picks-energy-official-jarrod-agen-as-new-white-house-comms-director?traffic_source=rss",
-       "published": "2026-12-22T20:57:10.000Z",
-       "image": null,
-       "source": "Al Jazeera"
-      },
-      {
-       "title": "Eisenkot lands in Florida as Netanyahu takes to Fox News",
-       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/22/eisenkot-lands-in-florida-as-netanyahu-takes-to-fox-news?traffic_source=rss",
-       "published": "2026-12-22T20:27:52.000Z",
-       "image": null,
-       "source": "Al Jazeera"
-      },
-      {
-       "title": "SpaceX makes historic double catch of Starship rocket",
-       "link": "https://www.bbc.co.uk/news/videos/cq988yn96773o?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-22T20:13:34.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/e7e1/live/01a34880-fe46-11f1-857b-116d6e26972c.jpg",
-       "source": "BBC News"
-      },
-      {
-       "title": "What we know about Ukraine's new ballistic missile",
-       "link": "https://www.bbc.co.uk/news/videos/c9lyylzgen4xo?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-22T20:04:03.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/c52d/live/4c430a20-fe40-11f1-b462-6bbda1ac84cb.jpg",
-       "source": "BBC News"
-      },
-      {
-       "title": "Live: Israel’s Eisenkot to meet Trump, marking first foreign trip as PM",
-       "link": "https://www.aljazeera.com/news/liveblog/2026/12/22/live-israels-eisenkot-to-meet-trump-marking-first-foreign-trip-as-pm?traffic_source=rss",
-       "published": "2026-12-22T20:01:27.000Z",
-       "image": null,
-       "source": "Al Jazeera"
-      },
-      {
-       "title": "At least 23 killed after a landslide in Peru sweeps vehicles into a river",
-       "link": "https://www.aljazeera.com/news/2026/12/22/at-least-23-killed-after-a-landslide-in-peru-sweeps-vehicles-into-a-river?traffic_source=rss",
-       "published": "2026-12-22T19:57:51.000Z",
-       "image": null,
-       "source": "Al Jazeera"
-      },
-      {
-       "title": "Can the war in Sudan widen into a regional conflict?",
-       "link": "https://www.aljazeera.com/video/inside-story/2026/12/22/can-the-war-in-sudan-widen-into-a-regional-conflict?traffic_source=rss",
-       "published": "2026-12-22T19:40:30.000Z",
-       "image": null,
-       "source": "Al Jazeera"
-      },
-      {
-       "title": "Jerusalem Daily: French FM visits Gaza crossing",
-       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/22/jerusalem-daily-french-fm-visits-gaza-crossing?traffic_source=rss",
-       "published": "2026-12-22T19:39:23.000Z",
-       "image": null,
-       "source": "Al Jazeera"
-      },
-      {
-       "title": "Israeli student says he’d rather be a Nazi than an Arab in school debate",
-       "link": "https://www.aljazeera.com/video/newsfeed/2026/12/22/israeli-student-says-hed-rather-be-a-nazi-than-an-arab-in-school-debate?traffic_source=rss",
-       "published": "2026-12-22T19:30:41.000Z",
-       "image": null,
-       "source": "Al Jazeera"
-      },
-      {
-       "title": "US FCC appeals a court ruling in Disney licence renewal dispute",
-       "link": "https://www.aljazeera.com/economy/2026/12/22/us-fcc-appeals-a-court-ruling-in-disney-licence-renewal-dispute?traffic_source=rss",
-       "published": "2026-12-22T19:25:15.000Z",
-       "image": null,
-       "source": "Al Jazeera"
-      },
-      {
-       "title": "Top ICC official says states must act ‘now’ to protect against US sanctions",
-       "link": "https://www.aljazeera.com/news/2026/12/22/top-icc-official-says-states-must-act-now-to-protect-against-us-sanctions?traffic_source=rss",
-       "published": "2026-12-22T19:15:10.000Z",
-       "image": null,
-       "source": "Al Jazeera"
-      },
-      {
-       "title": "Sixth man jailed for sexual abuse of British woman in Pelicot-like case",
-       "link": "https://www.aljazeera.com/news/2026/12/22/sixth-man-jailed-for-sexual-abuse-of-british-woman-in-pelicot-like-case?traffic_source=rss",
-       "published": "2026-12-22T18:47:59.000Z",
-       "image": null,
-       "source": "Al Jazeera"
-      },
-      {
-       "title": "Serbian ex-PM arrested for alleged corruption: Could Vucic be next?",
-       "link": "https://www.aljazeera.com/news/2026/12/22/serbian-ex-pm-arrested-for-alleged-corruption-could-vucic-be-next?traffic_source=rss",
-       "published": "2026-12-22T18:38:08.000Z",
-       "image": null,
-       "source": "Al Jazeera"
-      },
-      {
-       "title": "US Red Cross decries $25m sale of historic headquarters to Trump family org",
-       "link": "https://www.aljazeera.com/news/2026/12/22/us-red-cross-decries-25m-sale-of-historic-headquarters-to-trump-family-org?traffic_source=rss",
-       "published": "2026-12-22T18:34:17.000Z",
-       "image": null,
-       "source": "Al Jazeera"
-      },
-      {
-       "title": "France’s Macron proposes new multinational force in Lebanon",
-       "link": "https://www.aljazeera.com/news/2026/12/22/frances-macron-proposes-new-multinational-force-in-lebanon?traffic_source=rss",
-       "published": "2026-12-22T18:29:48.000Z",
-       "image": null,
-       "source": "Al Jazeera"
-      },
-      {
-       "title": "Johannesburg mayor cuts services to Nigerian diplomatic mission over unpaid bill",
-       "link": "https://www.bbc.co.uk/news/articles/c6n88y4lkl92o?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-22T18:05:19.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/0379/live/7e70a9b0-fe1f-11f1-8a12-ff4890b186c7.jpg",
-       "source": "BBC News"
-      },
-      {
-       "title": "Six members of Maradona's medical team guilty of contributing to his death",
-       "link": "https://www.bbc.co.uk/news/articles/cq9vvpgzyl84o?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-22T17:58:06.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/22ed/live/eb7958d0-fe16-11f1-946f-6352b676968a.jpg",
-       "source": "BBC News"
-      },
-      {
-       "title": "‘I’m a Nazi’: Israeli students call Palestinian prisoners ‘animals’",
-       "link": "https://www.aljazeera.com/news/2026/12/22/im-a-nazi-israeli-students-call-palestinian-prisoners-animals?traffic_source=rss",
-       "published": "2026-12-22T17:50:37.000Z",
-       "image": null,
-       "source": "Al Jazeera"
-      },
-      {
-       "title": "Nigeria shuts border crossings after influx of Arabs expelled from Niger",
-       "link": "https://www.bbc.co.uk/news/articles/cxvgg3pz8zl2o?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-22T17:38:10.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/584a/live/4acc3850-fde2-11f1-b2ba-512104b4ad08.jpg",
-       "source": "BBC News"
-      },
-      {
-       "title": "India beat Sri Lanka by 5 wickets as Axar, Abhishek and Sooryavanshi shine",
-       "link": "https://www.aljazeera.com/sports/2026/12/22/india-beat-sri-lanka-by-5-wickets-as-axar-abhishek-and-sooryavanshi-shine?traffic_source=rss",
-       "published": "2026-12-22T17:30:41.000Z",
-       "image": null,
-       "source": "Al Jazeera"
       }
      ]
     },
@@ -5152,6 +5161,20 @@
        "source": "Carbon Brief"
       },
       {
+       "title": "Nasa shares image of 'Christmas Tree' star cluster on holiday eve",
+       "link": "https://www.bbc.co.uk/news/articles/cr200g58l81yo?at_medium=RSS&at_campaign=rss",
+       "published": "2026-12-24T14:22:48.000Z",
+       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/8da9/live/e0bcb2c0-ff9c-11f1-ac92-95e673322aa2.jpg",
+       "source": "BBC News"
+      },
+      {
+       "title": "UN land report: Five key takeaways for climate, food, nature and people",
+       "link": "https://www.carbonbrief.org/un-land-report-five-key-takeaways-for-climate-food-nature-and-people",
+       "published": "2026-12-10T06:00:00.000Z",
+       "image": null,
+       "source": "Carbon Brief"
+      },
+      {
        "title": "Musk's SpaceX says it restricted satellite speeds in Ukraine over drone warfare",
        "link": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
        "published": "2026-12-24T12:52:12.000Z",
@@ -5159,9 +5182,9 @@
        "source": "BBC News"
       },
       {
-       "title": "UN land report: Five key takeaways for climate, food, nature and people",
-       "link": "https://www.carbonbrief.org/un-land-report-five-key-takeaways-for-climate-food-nature-and-people",
-       "published": "2026-12-10T06:00:00.000Z",
+       "title": "Seeking new fossil-fuel imports after Hormuz ‘like Stockholm syndrome’, says IEA’s Birol",
+       "link": "https://www.carbonbrief.org/seeking-new-fossil-fuel-imports-after-hormuz-like-stockholm-syndrome-says-ieas-birol",
+       "published": "2026-12-09T10:22:00.000Z",
        "image": null,
        "source": "Carbon Brief"
       },
@@ -5173,9 +5196,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Seeking new fossil-fuel imports after Hormuz ‘like Stockholm syndrome’, says IEA’s Birol",
-       "link": "https://www.carbonbrief.org/seeking-new-fossil-fuel-imports-after-hormuz-like-stockholm-syndrome-says-ieas-birol",
-       "published": "2026-12-09T10:22:00.000Z",
+       "title": "Explainer: How climate change is affecting the Earth’s ‘carbon sinks’",
+       "link": "https://interactive.carbonbrief.org/carbon-sinks-explainer/index.html",
+       "published": "2026-12-08T13:41:41.000Z",
        "image": null,
        "source": "Carbon Brief"
       },
@@ -5187,9 +5210,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Explainer: How climate change is affecting the Earth’s ‘carbon sinks’",
-       "link": "https://interactive.carbonbrief.org/carbon-sinks-explainer/index.html",
-       "published": "2026-12-08T13:41:41.000Z",
+       "title": "Sea level rise: At least one-third of land on tropical atolls to ‘become unsafe’ by 2100",
+       "link": "https://www.carbonbrief.org/sea-level-rise-at-least-one-third-of-land-on-tropical-atolls-to-become-unsafe-by-2100",
+       "published": "2026-12-07T20:00:00.000Z",
        "image": null,
        "source": "Carbon Brief"
       },
@@ -5201,9 +5224,9 @@
        "source": "BBC News"
       },
       {
-       "title": "Sea level rise: At least one-third of land on tropical atolls to ‘become unsafe’ by 2100",
-       "link": "https://www.carbonbrief.org/sea-level-rise-at-least-one-third-of-land-on-tropical-atolls-to-become-unsafe-by-2100",
-       "published": "2026-12-07T20:00:00.000Z",
+       "title": "Q&A: How the IPCC narrowly avoided a financial ‘precipice’ – and what happens next",
+       "link": "https://www.carbonbrief.org/qa-how-the-ipcc-narrowly-avoided-a-financial-precipice-and-what-happens-next",
+       "published": "2026-12-07T17:30:00.000Z",
        "image": null,
        "source": "Carbon Brief"
       },
@@ -5213,13 +5236,6 @@
        "published": "2026-12-24T02:24:17.000Z",
        "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/f229/live/dbc7a030-fefd-11f1-9fa6-cf13276c3d88.jpg",
        "source": "BBC News"
-      },
-      {
-       "title": "Q&A: How the IPCC narrowly avoided a financial ‘precipice’ – and what happens next",
-       "link": "https://www.carbonbrief.org/qa-how-the-ipcc-narrowly-avoided-a-financial-precipice-and-what-happens-next",
-       "published": "2026-12-07T17:30:00.000Z",
-       "image": null,
-       "source": "Carbon Brief"
       },
       {
        "title": "Severe weather threatens busy US holiday travel",
@@ -5647,20 +5663,6 @@
        "published": "2026-12-13T02:25:54.000Z",
        "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/632f/live/8acd1ec0-f693-11f1-8f90-d52a49eac251.jpg",
        "source": "BBC News"
-      },
-      {
-       "title": "Investigation after hundreds of fish found dead",
-       "link": "https://www.bbc.co.uk/news/articles/cqzjrlpzm9lro?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-12T15:02:22.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/4fee/live/3e584d70-f635-11f1-bbc1-63997c6f5d9c.jpg",
-       "source": "BBC News"
-      },
-      {
-       "title": "Rare bats get £260,000 home renovation to protect species",
-       "link": "https://www.bbc.co.uk/news/articles/c6y80dn9xkdyo?at_medium=RSS&at_campaign=rss",
-       "published": "2026-12-12T07:12:44.000Z",
-       "image": "https://ichef.bbci.co.uk/ace/standard/480/cpsprodpb/6955/live/b624a880-f49b-11f1-8195-9b194497d3ab.png",
-       "source": "BBC News"
       }
      ]
     },
@@ -5676,24 +5678,24 @@
        "source": "Ars Technica"
       },
       {
-       "title": "Boxing Day PC gaming deals 2026",
-       "link": "https://www.pcgamer.com/hardware/boxing-day-pc-gaming-deals-2026-the-best-end-of-year-discounts-on-the-gaming-gear-we-love/",
-       "published": "2026-12-25T20:00:00.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/LtKrBPb4mZNZ2EohUkhmT6-1920-80.jpg",
+       "title": "The criminally overlooked Jak & Daxter racing game has joined the original trio on PC with an unofficial port",
+       "link": "https://www.pcgamer.com/games/racing/the-criminally-overlooked-jak-and-daxter-racing-game-has-joined-the-original-trio-on-pc-with-an-unofficial-port/",
+       "published": "2026-12-26T19:44:26.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/PEgvFJKn7TpFp7pZin7suR-1920-80.jpg",
        "source": "PC Gamer"
       },
       {
        "title": "HeyGears shows the G1X for full-colour desktop printing and the A3D for dental labs at Formnext",
        "link": "https://3dprintingindustry.com/news/heygears-shows-the-g1x-for-full-colour-desktop-printing-and-the-a3d-for-dental-labs-at-formnext-290753/",
        "published": "2026-12-24T17:28:22.000Z",
-       "image": "https://3dprintingindustry.com/app/uploads/2026/12/HeyGears1-360x240.jpg",
+       "image": "https://3dprintingindustry.com/app/uploads/2026/12/IMG_1232-opq5211612736-360x240.jpg",
        "source": "3D Printing Industry"
       },
       {
-       "title": "It’s a Christmas E-ink Bauble Miracle!",
-       "link": "https://hackaday.com/2026/12/25/its-a-christmas-e-ink-bauble-miracle/",
-       "published": "2026-12-25T21:00:07.000Z",
-       "image": "https://hackaday.com/wp-content/uploads/2026/12/eink_bauble.jpg",
+       "title": "Excuse Me While I Boot My Font",
+       "link": "https://hackaday.com/2026/12/26/excuse-me-while-i-boot-my-font/",
+       "published": "2026-12-26T18:00:07.000Z",
+       "image": "https://hackaday.com/wp-content/uploads/2026/12/fontsh.png",
        "source": "Hackaday"
       },
       {
@@ -5704,10 +5706,10 @@
        "source": "Ars Technica"
       },
       {
-       "title": "Genuine question: does anyone really care about DLSS 5 now?",
-       "link": "https://www.pcgamer.com/hardware/graphics-cards/genuine-question-does-anyone-really-care-about-dlss-5-now/",
-       "published": "2026-12-25T18:00:00.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/B3ULyP68EiAPD55fRNR8S7-1920-80.jpg",
+       "title": "Spike Chunsoft says it will take 'firm action' against leaked Danganrona 2x2 footage and 'pursue further legal action' in the most serious cases",
+       "link": "https://www.pcgamer.com/games/visual-novel/spike-chunsoft-says-it-will-take-firm-action-against-leaked-danganrona-2x2-footage-and-pursue-further-legal-action-in-the-most-serious-cases/",
+       "published": "2026-12-26T18:29:55.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/doShtavqabstaSj9f5AoX-1920-80.png",
        "source": "PC Gamer"
       },
       {
@@ -5718,10 +5720,10 @@
        "source": "3D Printing Industry"
       },
       {
-       "title": "The Curiosity Rover Becomes Longest Operating Mars Surface Mission",
-       "link": "https://hackaday.com/2026/12/25/the-curiosity-rover-becomes-longest-operating-mars-surface-mission/",
-       "published": "2026-12-25T18:00:25.000Z",
-       "image": "https://hackaday.com/wp-content/uploads/2026/12/mars_curiosity_rover_nasa-e1798181016478.jpg",
+       "title": "Hiding DOOM Inside a .GIF of DOOM is Pretty Dope",
+       "link": "https://hackaday.com/2026/12/26/hiding-doom-inside-a-gif-of-doom-is-pretty-dope/",
+       "published": "2026-12-26T15:00:40.000Z",
+       "image": "https://hackaday.com/wp-content/uploads/2026/12/DopeOS-doom-running.png",
        "source": "Hackaday"
       },
       {
@@ -5732,10 +5734,10 @@
        "source": "Ars Technica"
       },
       {
-       "title": "Paralives is the first life sim I've loved in a long time, and feels like a spark of hope for the genre",
-       "link": "https://www.pcgamer.com/games/life-sim/paralives-is-the-first-life-sim-ive-loved-in-a-long-time-and-feels-like-a-spark-of-hope-for-the-genre/",
-       "published": "2026-12-25T18:00:00.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/MQA4eqc5GqrxhkqxKbWsca-1920-80.jpg",
+       "title": "Insect brains playing Doom, binocular overlap and dancing Amazon speakers were just some of our hardware highlights of 2026",
+       "link": "https://www.pcgamer.com/hardware/insect-brains-playing-doom-binocular-overlap-and-dancing-amazon-speakers-were-just-some-of-our-hardware-highlights-of-2026/",
+       "published": "2026-12-26T18:00:00.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/3wJRyTdVGbKQDMRJg9UybR-1920-80.jpg",
        "source": "PC Gamer"
       },
       {
@@ -5746,10 +5748,10 @@
        "source": "3D Printing Industry"
       },
       {
-       "title": "Egg Boy Color Was Designed to Crack a Smile No Matter the Size",
-       "link": "https://hackaday.com/2026/12/25/egg-boy-color-was-designed-to-crack-a-smile-no-matter-the-size/",
-       "published": "2026-12-25T15:00:49.000Z",
-       "image": "https://hackaday.com/wp-content/uploads/2026/12/Egg-Boy-Color-Leggo-My-Froggo-Header.jpeg",
+       "title": "Improving Atari Video Output By Several Decades",
+       "link": "https://hackaday.com/2026/12/26/improving-atari-video-output-by-several-decades/",
+       "published": "2026-12-26T12:00:07.000Z",
+       "image": "https://hackaday.com/wp-content/uploads/2026/12/2600-tiara-main.png",
        "source": "Hackaday"
       },
       {
@@ -5760,10 +5762,10 @@
        "source": "Ars Technica"
       },
       {
-       "title": "My favourite co-op game of the year lacks replayability, but that's exactly why I love it so much",
-       "link": "https://www.pcgamer.com/games/puzzle/my-favourite-co-op-game-of-the-year-lacks-replayability-but-thats-exactly-why-i-love-it-so-much/",
-       "published": "2026-12-25T17:00:00.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/CWy3wfjmUUcTRxCBqj3Ky8-1920-80.jpg",
+       "title": "Thief: The Tarnished Mirror is the best official addition to Thief in 26 years, but we owe it all to the fan missions",
+       "link": "https://www.pcgamer.com/games/sim/thief-the-tarnished-mirror-is-the-best-official-addition-to-thief-in-26-years-but-we-owe-it-all-to-the-fan-missions/",
+       "published": "2026-12-26T18:00:00.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/sGAFEK9vNZoD6zuPFq78Q3-1920-80.jpg",
        "source": "PC Gamer"
       },
       {
@@ -5774,10 +5776,10 @@
        "source": "3D Printing Industry"
       },
       {
-       "title": "MASS-ively Skeumorphic Interface Makes Digital Music Fun Again",
-       "link": "https://hackaday.com/2026/12/25/mass-ively-skeumorphic-interface-makes-digital-music-fun-again/",
-       "published": "2026-12-25T12:00:48.000Z",
-       "image": "https://hackaday.com/wp-content/uploads/2026/12/mass_feat.jpg",
+       "title": "Investigating the Purpose of Vertical Pupils in Nocturnal Mammals",
+       "link": "https://hackaday.com/2026/12/26/investigating-the-purpose-of-vertical-pupils-in-nocturnal-mammals/",
+       "published": "2026-12-26T09:00:32.000Z",
+       "image": "https://hackaday.com/wp-content/uploads/2026/12/pupil_shapes_mammals_parsons_et_al_proceedings_b_2026.png",
        "source": "Hackaday"
       },
       {
@@ -5788,10 +5790,10 @@
        "source": "Ars Technica"
       },
       {
-       "title": "I've learned it's never too late to get weirdly into a NAS and spend your evenings and weekends installing Docker containers",
-       "link": "https://www.pcgamer.com/hardware/storage/ive-learned-its-never-too-late-to-get-weirdly-into-a-nas-and-spend-your-evenings-and-weekends-installing-docker-containers/",
-       "published": "2026-12-25T16:00:00.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/QA4epyuPktsc6amdAK7uEX-1920-80.png",
+       "title": "PC Gamer FPS expert Morgan Park's top 10 games of the year",
+       "link": "https://www.pcgamer.com/games/pc-gamer-fps-expert-morgan-parks-top-10-games-of-the-year/",
+       "published": "2026-12-26T17:00:00.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/vPhTH2n3yakQq35jPZvJQS-1920-80.jpg",
        "source": "PC Gamer"
       },
       {
@@ -5802,10 +5804,10 @@
        "source": "3D Printing Industry"
       },
       {
-       "title": "Experimental Demonstration of Electron–Photon Entanglement",
-       "link": "https://hackaday.com/2026/12/25/experimental-demonstration-of-electron-photon-entanglement/",
-       "published": "2026-12-25T09:00:01.000Z",
-       "image": null,
+       "title": "Sunset Vibes with a Camper Van Night Light",
+       "link": "https://hackaday.com/2026/12/25/sunset-vibes-with-a-camper-van-night-light/",
+       "published": "2026-12-26T06:00:00.000Z",
+       "image": "https://hackaday.com/wp-content/uploads/2026/12/Screenshot-2026-12-24-115557.jpg",
        "source": "Hackaday"
       },
       {
@@ -5816,10 +5818,10 @@
        "source": "Ars Technica"
       },
       {
-       "title": "In 2026 AI reached its no ethical consumption under capitalism moment",
-       "link": "https://www.pcgamer.com/gaming-industry/in-2026-ai-reached-its-no-ethical-consumption-under-capitalism-moment/",
-       "published": "2026-12-25T16:00:00.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/9dodV2e5ccUenR7vaGRtN5-1920-80.jpg",
+       "title": "The Razer Wolverine V4 Pro is the best thing I've tested in 2026, improving on the old model while adding a hefty sprinkle of customisation to the pot",
+       "link": "https://www.pcgamer.com/hardware/controllers/the-razer-wolverine-v4-pro-is-the-best-thing-ive-tested-in-2026-improving-on-the-old-model-while-adding-a-hefty-sprinkle-of-customisation-to-the-pot/",
+       "published": "2026-12-26T16:00:00.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/6Ao6hTH5MMdarDiU8WWj5o-1920-80.jpg",
        "source": "PC Gamer"
       },
       {
@@ -5830,10 +5832,10 @@
        "source": "3D Printing Industry"
       },
       {
-       "title": "Clamshell iBook G3 Gets Display Upgrade",
-       "link": "https://hackaday.com/2026/12/24/clamshell-ibook-g3-gets-display-upgrade/",
-       "published": "2026-12-25T06:00:03.000Z",
-       "image": "https://hackaday.com/wp-content/uploads/2026/12/ibook-xga-main.png",
+       "title": "WeAreAllScrewed Is the Fallout Simulator You Wish We Didn’t Need",
+       "link": "https://hackaday.com/2026/12/25/weareallscrewed-is-the-fallout-simulator-you-wish-we-didnt-need/",
+       "published": "2026-12-26T03:00:00.000Z",
+       "image": "https://hackaday.com/wp-content/uploads/2026/12/Screenshot-2026-12-23-at-11-21-45-We-Are-All-Screwed-–-Nuclear-Fallout-Catastrophe-Simulator.png",
        "source": "Hackaday"
       },
       {
@@ -5844,10 +5846,10 @@
        "source": "Ars Technica"
       },
       {
-       "title": "The creators of Doom, Duke Nukem, Esoteric Ebb and more share their fondest PC gaming Christmas memories: 'I think that's when I realized games could be more than just games'",
-       "link": "https://www.pcgamer.com/gaming-industry/the-creators-of-doom-duke-nukem-esoteric-ebb-and-more-share-their-fondest-pc-gaming-christmas-memories-i-think-thats-when-i-realized-games-could-be-more-than-just-games/",
-       "published": "2026-12-25T15:00:00.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/mX77PBprmyUcN9KnXyHeUo-1920-80.jpg",
+       "title": "Stardew Valley is still king of cozy gaming and that's healthy, actually",
+       "link": "https://www.pcgamer.com/games/life-sim/stardew-valley-is-still-king-of-cozy-gaming-and-thats-healthy-actually/",
+       "published": "2026-12-26T16:00:00.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/WCJ7ZqY3vFxvUrRA854eFk-1920-80.jpg",
        "source": "PC Gamer"
       },
       {
@@ -5858,10 +5860,10 @@
        "source": "3D Printing Industry"
       },
       {
-       "title": "Extracting Time From Broadcast TV",
-       "link": "https://hackaday.com/2026/12/24/extracting-time-from-broadcast-tv/",
-       "published": "2026-12-25T03:00:25.000Z",
-       "image": "https://hackaday.com/wp-content/uploads/2026/12/tv-wall-featured.jpg",
+       "title": "ESP8266 DNS Blocker Makes a Hash of Ads",
+       "link": "https://hackaday.com/2026/12/25/esp8266-dns-blocker-makes-a-hash-of-ads/",
+       "published": "2026-12-26T00:00:00.000Z",
+       "image": "https://hackaday.com/wp-content/uploads/2026/04/esp8266-featured.jpg",
        "source": "Hackaday"
       },
       {
@@ -5872,10 +5874,10 @@
        "source": "Ars Technica"
       },
       {
-       "title": "PC Gamer Hardware Awards: The best PC controller of 2026 is... the GameSir Nova Lite 2",
-       "link": "https://www.pcgamer.com/hardware/controllers/pc-gamer-hardware-awards-the-best-pc-controller-of-2026-is-the-gamesir-nova-lite-2/",
-       "published": "2026-12-25T14:00:00.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/VPMrSuhzLgYJsqYZSQSkFQ-1920-80.png",
+       "title": "Remember when copy protection was fun?",
+       "link": "https://www.pcgamer.com/gaming-industry/remember-when-copy-protection-was-fun/",
+       "published": "2026-12-26T15:00:00.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/6suomP9f4tNFapJgNMLM6R-1920-80.jpg",
        "source": "PC Gamer"
       },
       {
@@ -5893,10 +5895,10 @@
        "source": "Ars Technica"
       },
       {
-       "title": "PC Gamer Hardware Awards: The best gaming laptop of 2026 is… the Razer Blade 16",
-       "link": "https://www.pcgamer.com/hardware/gaming-laptops/pc-gamer-hardware-awards-the-best-gaming-laptop-of-2026-is-the-razer-blade-16/",
-       "published": "2026-12-25T12:00:00.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/6vmtptbUDX3dUWZGDcb2da-1920-80.png",
+       "title": "PC Gamer Hardware Awards: The best gaming CPU of 2026 is… the Intel Core Ultra 7 270K Plus",
+       "link": "https://www.pcgamer.com/hardware/processors/pc-gamer-hardware-awards-the-best-gaming-cpu-of-2026-is-the-intel-core-ultra-7-270k-plus/",
+       "published": "2026-12-26T14:00:00.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/c3m2Y3F67GkjA3BBWtchAX-1920-80.png",
        "source": "PC Gamer"
       },
       {
@@ -5914,10 +5916,10 @@
        "source": "Ars Technica"
       },
       {
-       "title": "On Saturday, Path of Exile 2's Karui faction is set to unleash a 'weapon of mass corruption' on its foes",
-       "link": "https://www.pcgamer.com/games/rpg/on-saturday-path-of-exile-2s-karui-faction-is-set-to-unleash-a-weapon-of-mass-corruption-on-its-foes/",
-       "published": "2026-12-24T22:17:16.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/qprKfUiH7Z4kCRzH9MV8tT-1920-80.jpg",
+       "title": "I bloody love my Steam Machine no matter what the internet says, and I hope Valve sticks to its guns",
+       "link": "https://www.pcgamer.com/hardware/steam-machines/i-bloody-love-my-steam-machine-no-matter-what-the-internet-says-and-i-hope-valve-sticks-to-its-guns/",
+       "published": "2026-12-26T14:00:00.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/XaX7DkdMjjXCtTcP8dKPjC-1920-80.jpg",
        "source": "PC Gamer"
       },
       {
@@ -5935,10 +5937,10 @@
        "source": "Ars Technica"
       },
       {
-       "title": "Fable 4 devs support 'players who just want to break shit' because it's 'inherently funny': 'It's like taking away the swimming pool steps from your Sims'",
-       "link": "https://www.pcgamer.com/games/rpg/fable-4-devs-support-players-who-just-want-to-break-shit-because-its-inherently-funny-its-like-taking-away-the-swimming-pool-steps-from-your-sims/",
-       "published": "2026-12-24T22:02:10.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/YSjyPZL7dv2CCF7otEJNSQ-1920-80.jpg",
+       "title": "Best deals on gaming laptops",
+       "link": "https://www.pcgamer.com/gaming-laptop-deals/",
+       "published": "2026-12-26T12:15:06.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/g9z5AxmPWDfZuwquynZPyP-1920-80.jpg",
        "source": "PC Gamer"
       },
       {
@@ -5949,10 +5951,10 @@
        "source": "Ars Technica"
       },
       {
-       "title": "Knights of the Old Republic Remake took 5 years to resurface because it 'was too big' for its original devs, Saber CEO says",
-       "link": "https://www.pcgamer.com/games/rpg/knights-of-the-old-republic-remake-took-5-years-to-resurface-because-it-was-too-big-for-its-original-devs-saber-ceo-says/",
-       "published": "2026-12-24T21:55:31.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/Z93UNS42UNRNDFyW7T7DAN-1920-80.jpg",
+       "title": "PC Gamer Hardware Awards: The best gaming handheld of 2026 is... the Acer Predator Atlas 8",
+       "link": "https://www.pcgamer.com/hardware/handheld-gaming-pcs/pc-gamer-hardware-awards-the-best-gaming-handheld-of-2026-is-the-acer-predator-atlas-8/",
+       "published": "2026-12-26T12:00:00.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/C4BqWzfaTnVArUSgDPbwD3-1920-80.png",
        "source": "PC Gamer"
       },
       {
@@ -5963,10 +5965,10 @@
        "source": "Ars Technica"
       },
       {
-       "title": "Fortnite players get another $48 million in refunds from the US government",
-       "link": "https://www.pcgamer.com/games/battle-royale/fortnite-players-get-another-usd48-million-in-refunds-from-the-us-government/",
-       "published": "2026-12-24T19:33:04.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/wovx5y8i2dkyKRYRYwnggZ-1920-80.jpg",
+       "title": "Boxing Day PC gaming deals 2026",
+       "link": "https://www.pcgamer.com/hardware/boxing-day-pc-gaming-deals-2026-the-best-end-of-year-discounts-on-the-gaming-gear-we-love/",
+       "published": "2026-12-25T20:00:00.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/LtKrBPb4mZNZ2EohUkhmT6-1920-80.jpg",
        "source": "PC Gamer"
       },
       {
@@ -5977,10 +5979,10 @@
        "source": "Ars Technica"
       },
       {
-       "title": "Path of Exile 2 review: The pinnacle of modern action RPGs has arrived",
-       "link": "https://www.pcgamer.com/games/rpg/path-of-exile-2-review/",
-       "published": "2026-12-24T18:03:33.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/HqAr77E6M2ejBJHk72NEeg-1920-80.jpg",
+       "title": "Genuine question: does anyone really care about DLSS 5 now?",
+       "link": "https://www.pcgamer.com/hardware/graphics-cards/genuine-question-does-anyone-really-care-about-dlss-5-now/",
+       "published": "2026-12-25T18:00:00.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/B3ULyP68EiAPD55fRNR8S7-1920-80.jpg",
        "source": "PC Gamer"
       },
       {
@@ -5991,10 +5993,10 @@
        "source": "Ars Technica"
       },
       {
-       "title": "Star Wars: Galactic Racer was such a good time it gave me a blister on my thumb",
-       "link": "https://www.pcgamer.com/games/racing/star-wars-galactic-racer-was-such-a-good-time-it-gave-me-a-blister-on-my-thumb/",
-       "published": "2026-12-24T18:00:00.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/5xCD6PbC2BxZTZruQZr3a4-1920-80.png",
+       "title": "Paralives is the first life sim I've loved in a long time, and feels like a spark of hope for the genre",
+       "link": "https://www.pcgamer.com/games/life-sim/paralives-is-the-first-life-sim-ive-loved-in-a-long-time-and-feels-like-a-spark-of-hope-for-the-genre/",
+       "published": "2026-12-25T18:00:00.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/MQA4eqc5GqrxhkqxKbWsca-1920-80.jpg",
        "source": "PC Gamer"
       },
       {
@@ -6005,10 +6007,10 @@
        "source": "Ars Technica"
       },
       {
-       "title": "Court bans sale of Meta smart glasses in the Netherlands over 'large-scale and structural' privacy concerns",
-       "link": "https://www.pcgamer.com/hardware/court-bans-sale-of-meta-smart-glasses-in-the-netherlands-over-large-scale-and-structural-privacy-concerns/",
-       "published": "2026-12-24T17:36:37.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/daXzyAVcQtDRiezFcRtPzM-1920-80.jpg",
+       "title": "My favourite co-op game of the year lacks replayability, but that's exactly why I love it so much",
+       "link": "https://www.pcgamer.com/games/puzzle/my-favourite-co-op-game-of-the-year-lacks-replayability-but-thats-exactly-why-i-love-it-so-much/",
+       "published": "2026-12-25T17:00:00.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/CWy3wfjmUUcTRxCBqj3Ky8-1920-80.jpg",
        "source": "PC Gamer"
       },
       {
@@ -6019,10 +6021,10 @@
        "source": "Ars Technica"
       },
       {
-       "title": "2026 was the year I got into MOBAs, but only one managed to stick",
-       "link": "https://www.pcgamer.com/games/moba/2026-was-the-year-i-got-into-mobas-but-only-one-managed-to-stick/",
-       "published": "2026-12-24T17:00:00.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/67sFgAeiuuDGrj6pofQk58-1920-80.jpg",
+       "title": "I've learned it's never too late to get weirdly into a NAS and spend your evenings and weekends installing Docker containers",
+       "link": "https://www.pcgamer.com/hardware/storage/ive-learned-its-never-too-late-to-get-weirdly-into-a-nas-and-spend-your-evenings-and-weekends-installing-docker-containers/",
+       "published": "2026-12-25T16:00:00.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/QA4epyuPktsc6amdAK7uEX-1920-80.png",
        "source": "PC Gamer"
       },
       {
@@ -6033,10 +6035,10 @@
        "source": "Ars Technica"
       },
       {
-       "title": "Our GOTY 2026 list is the best one because we included 3 whole strategy games",
-       "link": "https://www.pcgamer.com/games/strategy/our-goty-2026-list-is-the-best-one-because-we-included-3-whole-strategy-games/",
-       "published": "2026-12-24T16:00:00.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/RNL6vYEAnkihvqnRV9oiSZ-1920-80.jpg",
+       "title": "In 2026 AI reached its no ethical consumption under capitalism moment",
+       "link": "https://www.pcgamer.com/gaming-industry/in-2026-ai-reached-its-no-ethical-consumption-under-capitalism-moment/",
+       "published": "2026-12-25T16:00:00.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/9dodV2e5ccUenR7vaGRtN5-1920-80.jpg",
        "source": "PC Gamer"
       },
       {
@@ -6047,10 +6049,10 @@
        "source": "Ars Technica"
       },
       {
-       "title": "I foolishly thought Valve's full ecosystem might just complete PC gaming this year",
-       "link": "https://www.pcgamer.com/hardware/i-foolishly-thought-valves-full-ecosystem-might-just-complete-pc-gaming-this-year/",
-       "published": "2026-12-24T14:00:00.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/zobmKNssCkztUXoX4gbGyC-1920-80.jpg",
+       "title": "The creators of Doom, Duke Nukem, Esoteric Ebb and more share their fondest PC gaming Christmas memories: 'I think that's when I realized games could be more than just games'",
+       "link": "https://www.pcgamer.com/gaming-industry/the-creators-of-doom-duke-nukem-esoteric-ebb-and-more-share-their-fondest-pc-gaming-christmas-memories-i-think-thats-when-i-realized-games-could-be-more-than-just-games/",
+       "published": "2026-12-25T15:00:00.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/mX77PBprmyUcN9KnXyHeUo-1920-80.jpg",
        "source": "PC Gamer"
       },
       {
@@ -6059,6 +6061,90 @@
        "published": "2026-12-22T22:30:19.000Z",
        "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2311258450-1152x648.jpg",
        "source": "Ars Technica"
+      },
+      {
+       "title": "PC Gamer Hardware Awards: The best PC controller of 2026 is... the GameSir Nova Lite 2",
+       "link": "https://www.pcgamer.com/hardware/controllers/pc-gamer-hardware-awards-the-best-pc-controller-of-2026-is-the-gamesir-nova-lite-2/",
+       "published": "2026-12-25T14:00:00.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/VPMrSuhzLgYJsqYZSQSkFQ-1920-80.png",
+       "source": "PC Gamer"
+      },
+      {
+       "title": "PC Gamer Hardware Awards: The best gaming laptop of 2026 is… the Razer Blade 16",
+       "link": "https://www.pcgamer.com/hardware/gaming-laptops/pc-gamer-hardware-awards-the-best-gaming-laptop-of-2026-is-the-razer-blade-16/",
+       "published": "2026-12-25T12:00:00.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/6vmtptbUDX3dUWZGDcb2da-1920-80.png",
+       "source": "PC Gamer"
+      },
+      {
+       "title": "On Saturday, Path of Exile 2's Karui faction is set to unleash a 'weapon of mass corruption' on its foes",
+       "link": "https://www.pcgamer.com/games/rpg/on-saturday-path-of-exile-2s-karui-faction-is-set-to-unleash-a-weapon-of-mass-corruption-on-its-foes/",
+       "published": "2026-12-24T22:17:16.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/qprKfUiH7Z4kCRzH9MV8tT-1920-80.jpg",
+       "source": "PC Gamer"
+      },
+      {
+       "title": "Fable 4 devs support 'players who just want to break shit' because it's 'inherently funny': 'It's like taking away the swimming pool steps from your Sims'",
+       "link": "https://www.pcgamer.com/games/rpg/fable-4-devs-support-players-who-just-want-to-break-shit-because-its-inherently-funny-its-like-taking-away-the-swimming-pool-steps-from-your-sims/",
+       "published": "2026-12-24T22:02:10.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/YSjyPZL7dv2CCF7otEJNSQ-1920-80.jpg",
+       "source": "PC Gamer"
+      },
+      {
+       "title": "Knights of the Old Republic Remake took 5 years to resurface because it 'was too big' for its original devs, Saber CEO says",
+       "link": "https://www.pcgamer.com/games/rpg/knights-of-the-old-republic-remake-took-5-years-to-resurface-because-it-was-too-big-for-its-original-devs-saber-ceo-says/",
+       "published": "2026-12-24T21:55:31.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/Z93UNS42UNRNDFyW7T7DAN-1920-80.jpg",
+       "source": "PC Gamer"
+      },
+      {
+       "title": "Fortnite players get another $48 million in refunds from the US government",
+       "link": "https://www.pcgamer.com/games/battle-royale/fortnite-players-get-another-usd48-million-in-refunds-from-the-us-government/",
+       "published": "2026-12-24T19:33:04.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/wovx5y8i2dkyKRYRYwnggZ-1920-80.jpg",
+       "source": "PC Gamer"
+      },
+      {
+       "title": "Path of Exile 2 review: The pinnacle of modern action RPGs has arrived",
+       "link": "https://www.pcgamer.com/games/rpg/path-of-exile-2-review/",
+       "published": "2026-12-24T18:03:33.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/HqAr77E6M2ejBJHk72NEeg-1920-80.jpg",
+       "source": "PC Gamer"
+      },
+      {
+       "title": "Star Wars: Galactic Racer was such a good time it gave me a blister on my thumb",
+       "link": "https://www.pcgamer.com/games/racing/star-wars-galactic-racer-was-such-a-good-time-it-gave-me-a-blister-on-my-thumb/",
+       "published": "2026-12-24T18:00:00.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/5xCD6PbC2BxZTZruQZr3a4-1920-80.png",
+       "source": "PC Gamer"
+      },
+      {
+       "title": "Court bans sale of Meta smart glasses in the Netherlands over 'large-scale and structural' privacy concerns",
+       "link": "https://www.pcgamer.com/hardware/court-bans-sale-of-meta-smart-glasses-in-the-netherlands-over-large-scale-and-structural-privacy-concerns/",
+       "published": "2026-12-24T17:36:37.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/daXzyAVcQtDRiezFcRtPzM-1920-80.jpg",
+       "source": "PC Gamer"
+      },
+      {
+       "title": "2026 was the year I got into MOBAs, but only one managed to stick",
+       "link": "https://www.pcgamer.com/games/moba/2026-was-the-year-i-got-into-mobas-but-only-one-managed-to-stick/",
+       "published": "2026-12-24T17:00:00.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/67sFgAeiuuDGrj6pofQk58-1920-80.jpg",
+       "source": "PC Gamer"
+      },
+      {
+       "title": "Our GOTY 2026 list is the best one because we included 3 whole strategy games",
+       "link": "https://www.pcgamer.com/games/strategy/our-goty-2026-list-is-the-best-one-because-we-included-3-whole-strategy-games/",
+       "published": "2026-12-24T16:00:00.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/RNL6vYEAnkihvqnRV9oiSZ-1920-80.jpg",
+       "source": "PC Gamer"
+      },
+      {
+       "title": "I foolishly thought Valve's full ecosystem might just complete PC gaming this year",
+       "link": "https://www.pcgamer.com/hardware/i-foolishly-thought-valves-full-ecosystem-might-just-complete-pc-gaming-this-year/",
+       "published": "2026-12-24T14:00:00.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/zobmKNssCkztUXoX4gbGyC-1920-80.jpg",
+       "source": "PC Gamer"
       },
       {
        "title": "Valve is terrorising its own MOBA with game-breaking items",
@@ -6194,88 +6280,53 @@
        "source": "PC Gamer"
       },
       {
-       "title": "FTC sues Roblox over 'empty promises' about child safety",
-       "link": "https://www.pcgamer.com/software/platforms/ftc-sues-roblox-over-empty-promises-about-child-safety/",
-       "published": "2026-12-22T19:57:44.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/YNHi59JkD3MbZAtUNyzFum-1920-80.jpg",
-       "source": "PC Gamer"
+       "title": "It’s a Christmas E-ink Bauble Miracle!",
+       "link": "https://hackaday.com/2026/12/25/its-a-christmas-e-ink-bauble-miracle/",
+       "published": "2026-12-25T21:00:07.000Z",
+       "image": "https://hackaday.com/wp-content/uploads/2026/12/eink_bauble.jpg",
+       "source": "Hackaday"
       },
       {
-       "title": "xQc streams himself cloning someone else's game with AI, demonstrating why some indies no longer release demos",
-       "link": "https://www.pcgamer.com/software/ai/xqc-streams-himself-cloning-someone-elses-game-with-ai-demonstrating-why-some-indies-no-longer-release-demos/",
-       "published": "2026-12-22T18:40:04.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/EseeswoR9VzDrHJkKe8LmU-1920-80.jpg",
-       "source": "PC Gamer"
+       "title": "The Curiosity Rover Becomes Longest Operating Mars Surface Mission",
+       "link": "https://hackaday.com/2026/12/25/the-curiosity-rover-becomes-longest-operating-mars-surface-mission/",
+       "published": "2026-12-25T18:00:25.000Z",
+       "image": "https://hackaday.com/wp-content/uploads/2026/12/mars_curiosity_rover_nasa-e1798181016478.jpg",
+       "source": "Hackaday"
       },
       {
-       "title": "You're all being too nice in Exodus' demo",
-       "link": "https://www.pcgamer.com/games/rpg/youre-all-being-too-nice-in-exodus-demo/",
-       "published": "2026-12-22T18:15:51.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/kcSfHbRAR4G3mSuxcTAmR7-1920-80.jpg",
-       "source": "PC Gamer"
+       "title": "Egg Boy Color Was Designed to Crack a Smile No Matter the Size",
+       "link": "https://hackaday.com/2026/12/25/egg-boy-color-was-designed-to-crack-a-smile-no-matter-the-size/",
+       "published": "2026-12-25T15:00:49.000Z",
+       "image": "https://hackaday.com/wp-content/uploads/2026/12/Egg-Boy-Color-Leggo-My-Froggo-Header.jpeg",
+       "source": "Hackaday"
       },
       {
-       "title": "After cancelling its planned demo over AI cloning fears, Drunken Goddess Reflux sells more than 3 million copies in just 2 weeks",
-       "link": "https://www.pcgamer.com/games/strategy/after-cancelling-its-planned-demo-over-ai-cloning-fears-drunken-goddess-reflux-sells-more-than-3-million-copies-in-just-2-weeks/",
-       "published": "2026-12-22T17:32:35.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/G85b2Jnz7HEX5JKQ75RkuD-1920-80.png",
-       "source": "PC Gamer"
+       "title": "MASS-ively Skeumorphic Interface Makes Digital Music Fun Again",
+       "link": "https://hackaday.com/2026/12/25/mass-ively-skeumorphic-interface-makes-digital-music-fun-again/",
+       "published": "2026-12-25T12:00:48.000Z",
+       "image": "https://hackaday.com/wp-content/uploads/2026/12/mass_feat.jpg",
+       "source": "Hackaday"
       },
       {
-       "title": "Nonlinearity is a big priority for the The Witcher 4's Kovir and Cintra arcs: 'Most of the things you won't have to do in [a] super special order'",
-       "link": "https://www.pcgamer.com/games/the-witcher/nonlinearity-is-a-big-priority-for-the-the-witcher-4s-kovir-and-cintra-arcs-most-of-the-things-you-wont-have-to-do-in-a-super-special-order/",
-       "published": "2026-12-22T17:24:08.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/SLjr6ocsKG2sr7BGPYqXwA-1920-80.jpg",
-       "source": "PC Gamer"
+       "title": "Experimental Demonstration of Electron–Photon Entanglement",
+       "link": "https://hackaday.com/2026/12/25/experimental-demonstration-of-electron-photon-entanglement/",
+       "published": "2026-12-25T09:00:01.000Z",
+       "image": null,
+       "source": "Hackaday"
       },
       {
-       "title": "Microsoft has dropped two new Bliss-inspired wallpapers to thank Windows 11 Insiders, but you can download them as themes, too",
-       "link": "https://www.pcgamer.com/software/windows/microsoft-has-dropped-two-new-bliss-inspired-wallpapers-to-thank-windows-11-insiders-but-you-can-download-them-as-themes-too/",
-       "published": "2026-12-22T16:07:00.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/PDTrnRUerUTGF5wfpigTkA-1920-80.jpg",
-       "source": "PC Gamer"
+       "title": "Clamshell iBook G3 Gets Display Upgrade",
+       "link": "https://hackaday.com/2026/12/24/clamshell-ibook-g3-gets-display-upgrade/",
+       "published": "2026-12-25T06:00:03.000Z",
+       "image": "https://hackaday.com/wp-content/uploads/2026/12/ibook-xga-main.png",
+       "source": "Hackaday"
       },
       {
-       "title": "Long-running MMORPG Aion is shutting down in North America next year",
-       "link": "https://www.pcgamer.com/games/mmo/long-running-mmorpg-aion-is-shutting-down-in-north-america-next-year/",
-       "published": "2026-12-22T16:04:34.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/9H5GEAmFenec3NQFjffz4N-1920-80.jpg",
-       "source": "PC Gamer"
-      },
-      {
-       "title": "PlayStation socials delete nostalgic Christmas post after it's pointed out the incoming no-disk mandate has killed that experience for good",
-       "link": "https://www.pcgamer.com/gaming-industry/playstation-socials-delete-nostalgic-christmas-post-after-its-pointed-out-the-incoming-no-disk-mandate-has-killed-that-experience-for-good/",
-       "published": "2026-12-22T14:29:12.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/PtwnLFKfjyUdppGfPnwpXY-1920-80.jpg",
-       "source": "PC Gamer"
-      },
-      {
-       "title": "Halo: Combat Evolved's development will be adapted into a satirical comedy movie about how Bungie 'got swallowed whole by Microsoft and very nearly destroyed themselves'",
-       "link": "https://www.pcgamer.com/games/halo/halo-combat-evolveds-development-will-be-adapted-into-a-satirical-comedy-movie-about-how-bungie-got-swallowed-whole-by-microsoft-and-very-nearly-destroyed-themselves/",
-       "published": "2026-12-22T14:27:19.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/aLn59iuZkhScVhgax2UmqC-1920-80.jpg",
-       "source": "PC Gamer"
-      },
-      {
-       "title": "Redditor builds $5 board that wakes their PC and TV with just the Steam Controller, and you can build it too",
-       "link": "https://www.pcgamer.com/hardware/controllers/redditor-builds-usd5-board-that-wakes-their-pc-and-tv-with-just-the-steam-controller-and-you-can-build-it-too/",
-       "published": "2026-12-22T13:44:09.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/PPeUgPLyMSJCkf7eAxhwhZ-1920-80.jpg",
-       "source": "PC Gamer"
-      },
-      {
-       "title": "Steam fan turns actual valve into gift card for their brother's Christmas present: 'it quickly escalated'",
-       "link": "https://www.pcgamer.com/hardware/steam-fan-turns-actual-valve-into-gift-card-for-their-brothers-christmas-present-it-quickly-escalated/",
-       "published": "2026-12-22T11:47:35.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/GMxEZkTgBiWqxWpdeuWULb-1920-80.jpg",
-       "source": "PC Gamer"
-      },
-      {
-       "title": "World of Warcraft: Forever's rapid-fire balance changes 'will not be the norm' going forward, say devs",
-       "link": "https://www.pcgamer.com/games/world-of-warcraft/world-of-warcraft-forevers-rapid-fire-balance-changes-will-not-be-the-norm-going-forward-say-devs/",
-       "published": "2026-12-22T11:43:27.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/bfhGbCd7pmPGqWegbfudjC-1920-80.png",
-       "source": "PC Gamer"
+       "title": "Extracting Time From Broadcast TV",
+       "link": "https://hackaday.com/2026/12/24/extracting-time-from-broadcast-tv/",
+       "published": "2026-12-25T03:00:25.000Z",
+       "image": "https://hackaday.com/wp-content/uploads/2026/12/tv-wall-featured.jpg",
+       "source": "Hackaday"
       },
       {
        "title": "One of the Last CRT Televisions, Modded with European SCART Flair",
@@ -6453,6 +6504,13 @@
        "source": "Ars Technica"
       },
       {
+       "title": "FTC sues Roblox over 'empty promises' about child safety",
+       "link": "https://www.pcgamer.com/software/platforms/ftc-sues-roblox-over-empty-promises-about-child-safety/",
+       "published": "2026-12-22T19:57:44.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/YNHi59JkD3MbZAtUNyzFum-1920-80.jpg",
+       "source": "PC Gamer"
+      },
+      {
        "title": "US unseals indictment unmasking two allegedly key ShinyHunters hackers",
        "link": "https://arstechnica.com/tech-policy/2026/12/us-unseals-indictment-unmasking-two-allegedly-key-shinyhunters-hackers/",
        "published": "2026-12-22T19:55:05.000Z",
@@ -6474,11 +6532,39 @@
        "source": "Ars Technica"
       },
       {
+       "title": "xQc streams himself cloning someone else's game with AI, demonstrating why some indies no longer release demos",
+       "link": "https://www.pcgamer.com/software/ai/xqc-streams-himself-cloning-someone-elses-game-with-ai-demonstrating-why-some-indies-no-longer-release-demos/",
+       "published": "2026-12-22T18:40:04.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/EseeswoR9VzDrHJkKe8LmU-1920-80.jpg",
+       "source": "PC Gamer"
+      },
+      {
+       "title": "You're all being too nice in Exodus' demo",
+       "link": "https://www.pcgamer.com/games/rpg/youre-all-being-too-nice-in-exodus-demo/",
+       "published": "2026-12-22T18:15:51.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/kcSfHbRAR4G3mSuxcTAmR7-1920-80.jpg",
+       "source": "PC Gamer"
+      },
+      {
        "title": "The (Fictional) Invention of the Cell Phone",
        "link": "https://hackaday.com/2026/12/22/the-fictional-invention-of-the-cell-phone/",
        "published": "2026-12-22T18:00:29.000Z",
        "image": "https://hackaday.com/wp-content/uploads/2018/02/hovercraft.jpg",
        "source": "Hackaday"
+      },
+      {
+       "title": "After cancelling its planned demo over AI cloning fears, Drunken Goddess Reflux sells more than 3 million copies in just 2 weeks",
+       "link": "https://www.pcgamer.com/games/strategy/after-cancelling-its-planned-demo-over-ai-cloning-fears-drunken-goddess-reflux-sells-more-than-3-million-copies-in-just-2-weeks/",
+       "published": "2026-12-22T17:32:35.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/G85b2Jnz7HEX5JKQ75RkuD-1920-80.png",
+       "source": "PC Gamer"
+      },
+      {
+       "title": "Nonlinearity is a big priority for the The Witcher 4's Kovir and Cintra arcs: 'Most of the things you won't have to do in [a] super special order'",
+       "link": "https://www.pcgamer.com/games/the-witcher/nonlinearity-is-a-big-priority-for-the-the-witcher-4s-kovir-and-cintra-arcs-most-of-the-things-you-wont-have-to-do-in-a-super-special-order/",
+       "published": "2026-12-22T17:24:08.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/SLjr6ocsKG2sr7BGPYqXwA-1920-80.jpg",
+       "source": "PC Gamer"
       },
       {
        "title": "Congress just made it a lot harder for Trump to keep his trade truce with China",
@@ -6495,6 +6581,20 @@
        "source": "Hackaday"
       },
       {
+       "title": "Microsoft has dropped two new Bliss-inspired wallpapers to thank Windows 11 Insiders, but you can download them as themes, too",
+       "link": "https://www.pcgamer.com/software/windows/microsoft-has-dropped-two-new-bliss-inspired-wallpapers-to-thank-windows-11-insiders-but-you-can-download-them-as-themes-too/",
+       "published": "2026-12-22T16:07:00.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/PDTrnRUerUTGF5wfpigTkA-1920-80.jpg",
+       "source": "PC Gamer"
+      },
+      {
+       "title": "Long-running MMORPG Aion is shutting down in North America next year",
+       "link": "https://www.pcgamer.com/games/mmo/long-running-mmorpg-aion-is-shutting-down-in-north-america-next-year/",
+       "published": "2026-12-22T16:04:34.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/9H5GEAmFenec3NQFjffz4N-1920-80.jpg",
+       "source": "PC Gamer"
+      },
+      {
        "title": "Uh-oh—Congress is no longer reaffirming support for its favorite rocket",
        "link": "https://arstechnica.com/space/2026/12/congress-is-no-longer-reaffirming-the-space-launch-system/",
        "published": "2026-12-22T15:22:25.000Z",
@@ -6509,6 +6609,20 @@
        "source": "Hackaday"
       },
       {
+       "title": "PlayStation socials delete nostalgic Christmas post after it's pointed out the incoming no-disk mandate has killed that experience for good",
+       "link": "https://www.pcgamer.com/gaming-industry/playstation-socials-delete-nostalgic-christmas-post-after-its-pointed-out-the-incoming-no-disk-mandate-has-killed-that-experience-for-good/",
+       "published": "2026-12-22T14:29:12.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/PtwnLFKfjyUdppGfPnwpXY-1920-80.jpg",
+       "source": "PC Gamer"
+      },
+      {
+       "title": "Halo: Combat Evolved's development will be adapted into a satirical comedy movie about how Bungie 'got swallowed whole by Microsoft and very nearly destroyed themselves'",
+       "link": "https://www.pcgamer.com/games/halo/halo-combat-evolveds-development-will-be-adapted-into-a-satirical-comedy-movie-about-how-bungie-got-swallowed-whole-by-microsoft-and-very-nearly-destroyed-themselves/",
+       "published": "2026-12-22T14:27:19.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/aLn59iuZkhScVhgax2UmqC-1920-80.jpg",
+       "source": "PC Gamer"
+      },
+      {
        "title": "\"Pervert glasses\" are just the start of the wearable surveillance nightmare",
        "link": "https://arstechnica.com/tech-policy/2026/12/pervert-glasses-are-just-the-start-of-the-wearable-surveillance-nightmare/",
        "published": "2026-12-22T14:12:21.000Z",
@@ -6516,11 +6630,32 @@
        "source": "Ars Technica"
       },
       {
+       "title": "Redditor builds $5 board that wakes their PC and TV with just the Steam Controller, and you can build it too",
+       "link": "https://www.pcgamer.com/hardware/controllers/redditor-builds-usd5-board-that-wakes-their-pc-and-tv-with-just-the-steam-controller-and-you-can-build-it-too/",
+       "published": "2026-12-22T13:44:09.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/PPeUgPLyMSJCkf7eAxhwhZ-1920-80.jpg",
+       "source": "PC Gamer"
+      },
+      {
        "title": "Making a 100 year old Airplane with 21st Century Technology",
        "link": "https://hackaday.com/2026/12/22/making-a-100-year-old-airplane-with-21st-century-technology/",
        "published": "2026-12-22T12:00:13.000Z",
        "image": "https://hackaday.com/wp-content/uploads/2026/12/wingRib.jpg",
        "source": "Hackaday"
+      },
+      {
+       "title": "Steam fan turns actual valve into gift card for their brother's Christmas present: 'it quickly escalated'",
+       "link": "https://www.pcgamer.com/hardware/steam-fan-turns-actual-valve-into-gift-card-for-their-brothers-christmas-present-it-quickly-escalated/",
+       "published": "2026-12-22T11:47:35.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/GMxEZkTgBiWqxWpdeuWULb-1920-80.jpg",
+       "source": "PC Gamer"
+      },
+      {
+       "title": "World of Warcraft: Forever's rapid-fire balance changes 'will not be the norm' going forward, say devs",
+       "link": "https://www.pcgamer.com/games/world-of-warcraft/world-of-warcraft-forevers-rapid-fire-balance-changes-will-not-be-the-norm-going-forward-say-devs/",
+       "published": "2026-12-22T11:43:27.000Z",
+       "image": "https://cdn.mos.cms.futurecdn.net/bfhGbCd7pmPGqWegbfudjC-1920-80.png",
+       "source": "PC Gamer"
       },
       {
        "title": "Doom developer confirms that it looked into making a Perfect Dark reboot: 'There was some exploration happening'",
@@ -6584,139 +6719,6 @@
        "published": "2026-12-22T07:30:19.000Z",
        "image": "https://3dprintingindustry.com/app/uploads/2026/12/images-25-360x240.jpeg",
        "source": "3D Printing Industry"
-      },
-      {
-       "title": "Metal 3D Printing Could Put Magnetic Zones in One Part",
-       "link": "https://3dprintingindustry.com/news/metal-3d-printing-could-put-magnetic-zones-in-one-part-290612/",
-       "published": "2026-12-22T07:05:18.000Z",
-       "image": "https://3dprintingindustry.com/app/uploads/2026/12/1797440958741-360x240.jpeg",
-       "source": "3D Printing Industry"
-      },
-      {
-       "title": "The Best Desktop resin 3D printers of 2026: 2026 3D Printing Industry Awards shortlist",
-       "link": "https://3dprintingindustry.com/news/the-best-desktop-resin-3d-printers-of-2026-2026-3d-printing-industry-awards-shortlist-290581/",
-       "published": "2026-12-22T06:55:49.000Z",
-       "image": "https://3dprintingindustry.com/app/uploads/2026/11/2026-3DPI-Awards-Vote-Now-360x240.png",
-       "source": "3D Printing Industry"
-      },
-      {
-       "title": "Is SpaceX's Starship finally \"operational\"? Yes, with a few caveats.",
-       "link": "https://arstechnica.com/space/2026/12/is-spacexs-starship-finally-operational-yes-with-a-few-caveats/",
-       "published": "2026-12-22T03:49:39.000Z",
-       "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2311127293-1152x648.jpg",
-       "source": "Ars Technica"
-      },
-      {
-       "title": "The Half-Life 3 subreddit has gone feral",
-       "link": "https://www.pcgamer.com/games/fps/the-half-life-3-subreddit-has-gone-feral/",
-       "published": "2026-12-21T23:55:03.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/prm6jtF2SJvdAsXF59cJp-1920-80.png",
-       "source": "PC Gamer"
-      },
-      {
-       "title": "'Next year begins the journey to bring Destiny's future into reality,' Bungie head of product says, and he's pretty upbeat about Marathon too",
-       "link": "https://www.pcgamer.com/games/fps/next-year-begins-the-journey-to-bring-destinys-future-into-reality-bungie-head-of-product-says-and-hes-pretty-upbeat-about-marathon-too/",
-       "published": "2026-12-21T22:16:23.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/cWLUpPUGjpr98xYxK9yyTR-1920-80.jpg",
-       "source": "PC Gamer"
-      },
-      {
-       "title": "EFF's new browser extension strips Google and Bing down to Just the Links",
-       "link": "https://arstechnica.com/gadgets/2026/12/effs-new-browser-extension-strips-google-and-bing-down-to-just-the-links/",
-       "published": "2026-12-21T22:11:56.000Z",
-       "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/466864-1152x648.png",
-       "source": "Ars Technica"
-      },
-      {
-       "title": "Vibe coders take on Strava's $80 \"Year in Sport\" paywall",
-       "link": "https://arstechnica.com/ai/2026/12/vibe-coders-take-on-stravas-80-year-in-sport-paywall/",
-       "published": "2026-12-21T21:44:38.000Z",
-       "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2292059313-1152x648-1797888418.jpg",
-       "source": "Ars Technica"
-      },
-      {
-       "title": "Avengers: Doomsday doesn't deserve the hate—it's also not really a great movie",
-       "link": "https://arstechnica.com/culture/2026/12/avengers-doomsday-doesnt-deserve-the-hate-its-also-not-really-a-great-movie/",
-       "published": "2026-12-21T21:31:05.000Z",
-       "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/doctordoom19-1152x648-1797796817.jpg",
-       "source": "Ars Technica"
-      },
-      {
-       "title": "When AI can outthink us, what still makes humans special?",
-       "link": "https://arstechnica.com/ai/2026/12/when-ai-can-outthink-us-what-still-makes-humans-special/",
-       "published": "2026-12-21T21:08:03.000Z",
-       "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Candid_Meghan-Sullivan-1152x648.jpg",
-       "source": "Ars Technica"
-      },
-      {
-       "title": "3D Printing the FDM Version of Wax Audio Cylinders",
-       "link": "https://hackaday.com/2026/12/21/3d-printing-the-fdm-version-of-wax-audio-cylinders/",
-       "published": "2026-12-21T21:00:20.000Z",
-       "image": "https://hackaday.com/wp-content/uploads/2026/12/fdm_printed_phonograph_cylinder_unnecessary_automation_youtube.jpg",
-       "source": "Hackaday"
-      },
-      {
-       "title": "Sony beats lawsuit seeking tariff refunds on PlayStation price increases",
-       "link": "https://www.pcgamer.com/games/sony-beats-lawsuit-seeking-tariff-refunds-on-playstation-price-increases/",
-       "published": "2026-12-21T20:37:14.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/fCZpmmPcWnSpeCe86pnft8-1920-80.jpg",
-       "source": "PC Gamer"
-      },
-      {
-       "title": "Robots build solar farms as US solar power growth faces labor shortage",
-       "link": "https://arstechnica.com/ai/2026/12/robots-build-solar-farms-as-us-solar-power-growth-faces-labor-shortage/",
-       "published": "2026-12-21T20:29:59.000Z",
-       "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Maximo-Solar-Panel-Installation-Aerial-1152x648.jpg",
-       "source": "Ars Technica"
-      },
-      {
-       "title": "LoRA Module? How about NoRA — MeshCore on the LibreSDR",
-       "link": "https://hackaday.com/2026/12/21/lora-module-how-about-nora-meshcore-on-the-libresdr/",
-       "published": "2026-12-21T19:30:26.000Z",
-       "image": "https://hackaday.com/wp-content/uploads/2026/12/MeshCoreSDR-feat.png",
-       "source": "Hackaday"
-      },
-      {
-       "title": "Private companies will land astronauts on the Moon. But who's calling the shots?",
-       "link": "https://arstechnica.com/space/2026/12/private-companies-will-land-astronauts-on-the-moon-but-whos-calling-the-shots/",
-       "published": "2026-12-21T19:11:18.000Z",
-       "image": "https://cdn.arstechnica.net/wp-content/uploads/2017/04/13-230-1152x648.jpg",
-       "source": "Ars Technica"
-      },
-      {
-       "title": "Democrats want to expose terms of shady Trump deals buying stakes in tech firms",
-       "link": "https://arstechnica.com/tech-policy/2026/12/insiders-say-trump-rushed-deals-taking-us-stakes-in-untested-tech-firms/",
-       "published": "2026-12-21T19:08:04.000Z",
-       "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2199394726-1152x648.jpg",
-       "source": "Ars Technica"
-      },
-      {
-       "title": "The Destiny 2 mobile game that was nominated at The Game Awards last year is being shut down next year",
-       "link": "https://www.pcgamer.com/games/third-person-shooter/the-destiny-2-mobile-game-that-was-nominated-at-the-game-awards-last-year-is-being-shut-down-next-year/",
-       "published": "2026-12-21T18:59:40.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/XB7J2RrfYJaiqKM3nj5Zz9-1920-80.jpg",
-       "source": "PC Gamer"
-      },
-      {
-       "title": "Hobbyist-Level 3D Scanning and the Curse of Learning Curves",
-       "link": "https://hackaday.com/2026/12/21/hobbyist-level-3d-scanning-and-the-curse-of-learning-curves/",
-       "published": "2026-12-21T18:00:18.000Z",
-       "image": "https://hackaday.com/wp-content/uploads/2026/07/3Dscan.jpg",
-       "source": "Hackaday"
-      },
-      {
-       "title": "After being laid off by Xbox in 2024, Portal designer Kim Swift has founded a new studio",
-       "link": "https://www.pcgamer.com/gaming-industry/after-being-laid-off-by-xbox-in-2024-portal-designer-kim-swift-has-founded-a-new-studio/",
-       "published": "2026-12-21T17:49:40.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/sBhdWNwskSVNzixNEqXPJP-1920-80.jpg",
-       "source": "PC Gamer"
-      },
-      {
-       "title": "Oh, so THIS is how Dune: Awakening will lure me back in 2027: It's adding companions",
-       "link": "https://www.pcgamer.com/games/survival-crafting/oh-so-this-is-how-dune-awakening-will-lure-me-back-in-2027-its-adding-companions/",
-       "published": "2026-12-21T17:45:38.000Z",
-       "image": "https://cdn.mos.cms.futurecdn.net/tjeZbLkJHHscrfpsinjegi-1920-80.jpg",
-       "source": "PC Gamer"
       }
      ]
     }
@@ -6725,48 +6727,48 @@
   }
  },
  "moon": {
-  "fetchedAt": "2026-12-25T21:48:23.834Z",
+  "fetchedAt": "2026-12-26T20:37:58.088Z",
   "stale": false,
   "error": null,
   "data": {
-   "name": "Full moon",
-   "fraction": 0.557,
-   "illumination": 97,
-   "ageDays": 16.5,
-   "daysToFull": 28,
-   "daysToNew": 13,
+   "name": "Waning gibbous",
+   "fraction": 0.59,
+   "illumination": 92,
+   "ageDays": 17.4,
+   "daysToFull": 27,
+   "daysToNew": 12,
    "waxing": false,
    "upcoming": [
     {
      "name": "Last quarter",
      "date": "2027-01-01",
-     "inDays": 6
+     "inDays": 5
     },
     {
      "name": "New moon",
      "date": "2027-01-08",
-     "inDays": 13
+     "inDays": 12
     },
     {
      "name": "First quarter",
      "date": "2027-01-15",
-     "inDays": 20
+     "inDays": 19
     },
     {
      "name": "Full moon",
      "date": "2027-01-23",
-     "inDays": 28
+     "inDays": 27
     }
    ]
   }
  },
  "space": {
-  "fetchedAt": "2026-12-25T21:48:23.834Z",
+  "fetchedAt": "2026-12-26T20:37:58.088Z",
   "stale": false,
   "error": null,
   "data": {
    "night": {
-    "date": "Sat 26 Dec",
+    "date": "Sun 27 Dec",
     "dark": "7:12 pm",
     "light": "5:03 am"
    },
@@ -6787,20 +6789,20 @@
      "bestTime": "5:02 am",
      "direction": "E",
      "altitude": 35,
-     "magnitude": -4.7,
+     "magnitude": -4.6,
      "detail": "Look ESE from 3:02 am; highest at 5:02 am, 35° up in the E."
     },
     {
      "name": "Mars",
      "visible": true,
      "when": "Before dawn",
-     "from": "11:42 pm",
+     "from": "11:32 pm",
      "until": "5:02 am",
      "bestTime": "4:32 am",
      "direction": "N",
      "altitude": 59,
      "magnitude": 0,
-     "detail": "Look ENE from 11:42 pm; highest at 4:32 am, 59° up in the N."
+     "detail": "Look ENE from 11:32 pm; highest at 4:32 am, 59° up in the N."
     },
     {
      "name": "Jupiter",
@@ -6821,52 +6823,41 @@
      "from": "7:12 pm",
      "until": "11:32 pm",
      "bestTime": "7:12 pm",
-     "direction": "NNW",
-     "altitude": 66,
+     "direction": "NW",
+     "altitude": 65,
      "magnitude": 0.7,
-     "detail": "Look NNW from 7:12 pm; highest at 7:12 pm, 66° up in the NNW."
+     "detail": "Look NW from 7:12 pm; highest at 7:12 pm, 65° up in the NW."
     }
    ],
    "iss": [
     {
      "day": "Mon 28 Dec",
-     "start": "7:40 pm",
+     "start": "7:39 pm",
      "peak": "7:42 pm",
      "minutes": 5,
      "maxElevation": 22,
      "from": "S",
      "to": "E",
      "brightness": "Low in the sky",
-     "iso": "2026-12-28T09:40:03.880Z"
-    },
-    {
-     "day": "Tue 29 Dec",
-     "start": "8:27 pm",
-     "peak": "8:30 pm",
-     "minutes": 6,
-     "maxElevation": 34,
-     "from": "WSW",
-     "to": "NNE",
-     "brightness": "Bright",
-     "iso": "2026-12-29T10:27:43.880Z"
+     "iso": "2026-12-28T09:39:58.128Z"
     },
     {
      "day": "Wed 30 Dec",
      "start": "7:39 pm",
      "peak": "7:42 pm",
      "minutes": 6,
-     "maxElevation": 82,
+     "maxElevation": 80,
      "from": "SW",
      "to": "NE",
      "brightness": "Very bright, high overhead",
-     "iso": "2026-12-30T09:39:23.880Z"
+     "iso": "2026-12-30T09:39:18.128Z"
     }
    ],
    "showers": [
     {
      "name": "Quadrantids",
      "peak": "Tue 5 Jan",
-     "inDays": 10,
+     "inDays": 9,
      "ratePerHour": 110,
      "moonLit": 12,
      "moonNote": "Dark skies: little moonlight.",
@@ -6875,7 +6866,7 @@
     {
      "name": "Lyrids",
      "peak": "Fri 23 Apr",
-     "inDays": 118,
+     "inDays": 117,
      "ratePerHour": 18,
      "moonLit": 98,
      "moonNote": "Bright moon will wash out the faint ones.",
@@ -6884,7 +6875,7 @@
     {
      "name": "Eta Aquariids",
      "peak": "Fri 7 May",
-     "inDays": 132,
+     "inDays": 131,
      "ratePerHour": 50,
      "moonLit": 0,
      "moonNote": "Dark skies: little moonlight.",
@@ -6895,38 +6886,25 @@
     {
      "type": "Partial lunar eclipse",
      "when": "Wed 12 Jan 2028, 2:13 pm",
-     "inDays": 382,
+     "inDays": 381,
      "note": "Not visible from Bowen: the Moon is below the horizon at the peak."
     },
     {
      "type": "Partial solar eclipse (next seen from Bowen)",
      "when": "Sat 22 July 2028, 1:49 pm",
-     "inDays": 574,
+     "inDays": 573,
      "note": "About 70% of the Sun covered at most. Never look at the Sun without eclipse glasses."
     }
    ],
    "launches": [
-    {
-     "name": "Unknown Payload",
-     "rocket": "Long March 4B",
-     "provider": "China Aerospace Science and Technology Corporation",
-     "missionType": "Unknown",
-     "site": "Jiuquan Satellite Launch Center, People's Republic of China",
-     "net": "2026-12-26T11:40:00.000Z",
-     "when": "Sat 26 Dec, 9:40 pm",
-     "status": "Go for Launch",
-     "firm": true,
-     "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long_march_4b_l_image_20251209044050.jpeg",
-     "link": "https://spacelaunchnow.app/launch/long-march-4b-unknown-payload"
-    },
     {
      "name": "Starlink Group 15-21",
      "rocket": "Falcon 9 Block 5",
      "provider": "SpaceX",
      "missionType": "Communications",
      "site": "Vandenberg SFB, CA, USA",
-     "net": "2026-12-26T20:00:00.000Z",
-     "when": "Sun 27 Dec, 6:00 am",
+     "net": "2026-12-26T22:13:09.000Z",
+     "when": "Sun 27 Dec, 8:13 am",
      "status": "Go for Launch",
      "firm": true,
      "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon2520925_image_20221009234147.png",
@@ -6983,6 +6961,19 @@
      "firm": true,
      "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_20260816171423.jpg",
      "link": "https://spacelaunchnow.app/launch/falcon-9-block-5-ussf-494"
+    },
+    {
+     "name": "Starlink Group 15-19",
+     "rocket": "Falcon 9 Block 5",
+     "provider": "SpaceX",
+     "missionType": "Communications",
+     "site": "Vandenberg SFB, CA, USA",
+     "net": "2027-01-02T17:38:00.000Z",
+     "when": "Sun 3 Jan, 3:38 am",
+     "status": "Go for Launch",
+     "firm": true,
+     "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon2520925_image_20221009234147.png",
+     "link": "https://spacelaunchnow.app/launch/falcon-9-block-5-starlink-group-15-19"
     }
    ],
    "crew": {
@@ -7041,16 +7032,9 @@
     ]
    },
    "weather": {
-    "kp": 2.3,
+    "kp": 1.3,
     "level": "Quiet",
     "kpHistory": [
-     0.7,
-     0.7,
-     1,
-     1,
-     2.7,
-     0.7,
-     1,
      2,
      1.3,
      1.7,
@@ -7099,15 +7083,22 @@
      2.3,
      3,
      2.7,
-     2.3
+     2.3,
+     3,
+     1,
+     1,
+     1.3,
+     1,
+     0.7,
+     1.3
     ],
-    "forecastPeakKp": 4.7,
-    "forecastPeakWhen": "Sat 26 Dec, 7:00 am",
-    "forecastLevel": "Unsettled",
+    "forecastPeakKp": 3.7,
+    "forecastPeakWhen": "Sun 27 Dec, 1:00 pm",
+    "forecastLevel": "Quiet",
     "aurora": "No aurora expected anywhere in Australia.",
     "flare": {
-     "class": "B7.2",
-     "when": "Sat 26 Dec, 7:39 am",
+     "class": "B8.5",
+     "when": "Sun 27 Dec, 4:48 am",
      "note": "background level"
     },
     "sunspots": {
@@ -7365,14 +7356,24 @@
   }
  },
  "extras": {
-  "fetchedAt": "2026-12-25T21:48:23.834Z",
+  "fetchedAt": "2026-12-26T20:37:58.088Z",
   "stale": false,
   "error": null,
   "data": {
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "wildlife": {
-    "total": 4953,
+    "total": 4954,
     "sightings": [
+     {
+      "name": "Silver Gull",
+      "scientific": "Chroicocephalus novaehollandiae",
+      "group": "Aves",
+      "date": "2026-12-26",
+      "place": "Bowen, AU-QL, AU",
+      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/777945030/medium.jpg",
+      "credit": "(c) Toren Lawley, some rights reserved (CC BY-NC)",
+      "link": "https://www.inaturalist.org/observations/421863957"
+     },
      {
       "name": "Melophorus rufoniger",
       "scientific": "Melophorus rufoniger",
@@ -7462,27 +7463,33 @@
       "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/773450564/medium.jpg",
       "credit": "(c) galahbas, some rights reserved (CC BY-NC)",
       "link": "https://www.inaturalist.org/observations/419665086"
-     },
-     {
-      "name": "Native honeysuckle",
-      "scientific": "Turraea pubescens",
-      "group": "Plantae",
-      "date": "2026-12-10",
-      "place": "Trochus St, Dingo Beach, QLD, AU",
-      "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/773126975/medium.jpg",
-      "credit": "(c) C. Peterson, some rights reserved (CC BY-NC)",
-      "link": "https://www.inaturalist.org/observations/419504737"
      }
     ]
    },
    "freeGames": [
     {
-     "title": "DEATHLOOP",
+     "title": "UNBEATABLE",
      "store": "Epic Games",
-     "worth": "$59.99",
-     "ends": "2026-12-26T23:59:00Z",
-     "image": "https://www.gamerpower.com/offers/1/6841b32328955.jpg",
-     "link": "https://www.gamerpower.com/open/deathloop-epic-games-giveaway"
+     "worth": "$27.99",
+     "ends": "2026-12-27T23:59:00Z",
+     "image": "https://www.gamerpower.com/offers/1/6b2fe5aef27a2.jpg",
+     "link": "https://www.gamerpower.com/open/unbeatable-epic-games-giveaway"
+    },
+    {
+     "title": "Together After Dark",
+     "store": "Epic Games",
+     "worth": "$2.99",
+     "ends": "2027-01-02T23:59:00Z",
+     "image": "https://www.gamerpower.com/offers/1/69cafab460c8e.jpg",
+     "link": "https://www.gamerpower.com/open/together-after-dark-epic-games-giveaway"
+    },
+    {
+     "title": "The Seven Enchantments",
+     "store": "Epic Games",
+     "worth": "$9.99",
+     "ends": "2026-12-29T23:59:00Z",
+     "image": "https://www.gamerpower.com/offers/1/6b2ee6f83ade8.jpg",
+     "link": "https://www.gamerpower.com/open/the-seven-enchantments-epic-games-giveaway"
     },
     {
      "title": "Memoria",
@@ -7509,14 +7516,6 @@
      "link": "https://www.gamerpower.com/open/labyrinthine-dreams-itch-io-giveaway"
     },
     {
-     "title": "Saga of the Moon Priestess",
-     "store": "Itch.io",
-     "worth": "$5.99",
-     "ends": "2026-12-25T23:59:00Z",
-     "image": "https://www.gamerpower.com/offers/1/694d5a27e244c.jpg",
-     "link": "https://www.gamerpower.com/open/saga-of-the-moon-priestess-itch-io-giveaway"
-    },
-    {
      "title": "What Happened to Squad 7",
      "store": "Itch.io",
      "worth": "$1.99",
@@ -7531,14 +7530,6 @@
      "ends": null,
      "image": "https://www.gamerpower.com/offers/1/6079878af2b57.jpg",
      "link": "https://www.gamerpower.com/open/exit-limbo-opening-pc"
-    },
-    {
-     "title": "NIGHTBELL",
-     "store": "Itch.io",
-     "worth": "$3.99",
-     "ends": "2026-12-31T23:59:00Z",
-     "image": "https://www.gamerpower.com/offers/1/6a456f543d3c9.jpg",
-     "link": "https://www.gamerpower.com/open/nightbell-itch-io-giveaway"
     }
    ],
    "gameDeals": [
@@ -7552,6 +7543,17 @@
      "steamRating": "Mixed",
      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/315210/capsule_231x87.jpg?t=1777940046",
      "link": "https://www.cheapshark.com/redirect?dealID=nF9%2FdPXYPajMwowT9vhxtb%2BbzqK%2FsuFSBFt5snmLx24%3D"
+    },
+    {
+     "title": "Marvels Midnight Suns Digital Edition",
+     "store": "GameBillet",
+     "sale": 6.78,
+     "normal": 79.99,
+     "percentOff": 92,
+     "score": null,
+     "steamRating": null,
+     "image": "https://sttc.gamersgate.com/images/product/marvels-midnight-suns-digitalplus-edition-steam/cover-180-1a15a6.jpg",
+     "link": "https://www.cheapshark.com/redirect?dealID=Rq5q1q7w6jdc8AR9z%2FSNQVM8OFID3tMIxpIEHwLU9SI%3D"
     },
     {
      "title": "Warhammer Age of Sigmar: Realms of Ruin Deluxe Edition",
@@ -7618,17 +7620,6 @@
      "steamRating": null,
      "image": "https://sttc.gamersgate.com/images/product/remnant-ii-ultimate-edition/cover-180-7b7111.jpg",
      "link": "https://www.cheapshark.com/redirect?dealID=pkOw12UM562BX4yJfDagrkUDQ6I1fP%2BgCb%2FWXyzD1gg%3D"
-    },
-    {
-     "title": "The Book of Unwritten Tales Collection",
-     "store": "WinGameStore",
-     "sale": 5.99,
-     "normal": 69.95,
-     "percentOff": 91,
-     "score": null,
-     "steamRating": null,
-     "image": "https://sttc.gamersgate.com/images/product/the-book-of-unwritten-tales-collection/cover-180-72dc4c.jpg",
-     "link": "https://www.cheapshark.com/redirect?dealID=atVBzdCGbdc5VWjW6wtGCD%2Fa190qthDq45We4qtokmY%3D"
     }
    ],
    "comic": {
@@ -7640,6 +7631,20 @@
     "link": "https://xkcd.com/3342/"
    },
    "spaceNews": [
+    {
+     "title": "Live coverage: Falcon 9 to launch 27 Starlink satellites from the West Coast after delays",
+     "source": "Spaceflight Now",
+     "published": "2026-12-26T16:07:23Z",
+     "image": "https://spaceflightnow.com/wp-content/uploads/2026/12/20261223-Falcon-9-scrub.jpg",
+     "link": "https://spaceflightnow.com/2026/12/26/live-coverage-falcon-9-to-launch-27-starlink-satellites-from-the-west-coast-after-delays/"
+    },
+    {
+     "title": "APOD: 2026 December 26 – Starry Night by Jean-François Millet",
+     "source": "NASA",
+     "published": "2026-12-26T05:05:00Z",
+     "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/ag-obj-52945-001-pub-large.jpg",
+     "link": "https://science.nasa.gov/image-article/apod-2026-december-26-starry-night-by-jean-francois-millet/"
+    },
     {
      "title": "APOD: 2026 December 25 – Star Forming Region S106: The Celestial Snow Angel",
      "source": "NASA",
@@ -7681,57 +7686,43 @@
      "published": "2026-12-24T05:05:00Z",
      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/winter_ngc2264.jpg",
      "link": "https://science.nasa.gov/image-article/apod-2026-december-24-a-christmas-tree-star-cluster-in-x-rays/"
-    },
-    {
-     "title": "NASA orders emergency spacewalks to replace space station cooling system pump",
-     "source": "Spaceflight Now",
-     "published": "2026-12-24T01:34:58Z",
-     "image": "https://spaceflightnow.com/wp-content/uploads/2026/12/iss075e0011109large.jpg",
-     "link": "https://spaceflightnow.com/2026/12/24/nasa-orders-emergency-spacewalks-to-replace-space-station-cooling-system-pump/"
-    },
-    {
-     "title": "Curiosity Blog, Sols 5111-5124: Rover-Joyed This Holiday Season on Mars",
-     "source": "NASA",
-     "published": "2026-12-23T22:42:08Z",
-     "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/msl/2026/curiosity-rover-updates/december/https___mars.nasa.gov_msl-raw-images_proj_msl_redops_ods_surface_sol_05109_opgs_edr_ncam_NLB_851051066EDR_F1271740NCAM00269M_.JPG",
-     "link": "https://science.nasa.gov/blog/curiosity-blog-sols-5111-5124-rover-joyed-this-holiday-season-on-mars/"
     }
    ],
    "onThisDay": [
     {
-     "year": 2025,
-     "text": "Israel recognises Somaliland as an independent state, becoming the first country to do so.",
-     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Israel-Somaliland_locator.svg/330px-Israel-Somaliland_locator.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-     "link": "https://en.wikipedia.org/wiki/Israel%E2%80%93Somaliland_relations"
+     "year": 2024,
+     "text": "Acting president and prime minister of South Korea Han Duck-soo was impeached by the National Assembly.",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Seal_of_the_President_of_the_Republic_of_Korea.svg/330px-Seal_of_the_President_of_the_Republic_of_Korea.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+     "link": "https://en.wikipedia.org/wiki/President_of_South_Korea"
     },
     {
-     "year": 2015,
-     "text": "A violent tornado moved through several suburbs of Dallas, United States, killing ten and injuring almost 500 others.",
-     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/2015_Garland_tornado_over_highway.jpg/330px-2015_Garland_tornado_over_highway.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-     "link": "https://en.wikipedia.org/wiki/2015_Garland%E2%80%93Rowlett_tornado"
+     "year": 2009,
+     "text": "During protests in Tehran against the recent presidential election, Iranian security forces opened fire on demonstrators.",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/3rd_Day_-_The_Green_Protest_Rally.jpg/330px-3rd_Day_-_The_Green_Protest_Rally.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+     "link": "https://en.wikipedia.org/wiki/2009_Iranian_presidential_election_protests"
     },
     {
-     "year": 2006,
-     "text": "Two earthquakes off the southwest coast of Taiwan damaged submarine communications cables, disrupting Internet services in Asia and affecting financial transactions.",
-     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Taiwan_tectonics.png/330px-Taiwan_tectonics.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-     "link": "https://en.wikipedia.org/wiki/2006_Hengchun_earthquakes"
+     "year": 2007,
+     "text": "Former prime minister Benazir Bhutto was assassinated while leaving a Pakistan People's Party political rally at Liaqat National Bagh in Rawalpindi.",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Oliver_Mark_-_Benazir_Bhutto%2C_Dubai_2006_%28cropped%29.jpg/330px-Oliver_Mark_-_Benazir_Bhutto%2C_Dubai_2006_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+     "link": "https://en.wikipedia.org/wiki/Benazir_Bhutto"
     },
     {
-     "year": 2004,
-     "text": "A major earthquake and tsunami devastated communities around the Indian Ocean, killing an estimated 227,898 people in 14 countries.",
-     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/US_Navy_050102-N-9593M-040_A_village_near_the_coast_of_Sumatra_lays_in_ruin_after_the_Tsunami_that_struck_South_East_Asia.jpg/330px-US_Navy_050102-N-9593M-040_A_village_near_the_coast_of_Sumatra_lays_in_ruin_after_the_Tsunami_that_struck_South_East_Asia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-     "link": "https://en.wikipedia.org/wiki/2004_Indian_Ocean_earthquake_and_tsunami"
+     "year": 1997,
+     "text": "Loyalist Volunteer Force leader Billy Wright was assassinated in HM Prison Maze by members of the Irish National Liberation Army.",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Emblem_of_the_LVF.png/330px-Emblem_of_the_LVF.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+     "link": "https://en.wikipedia.org/wiki/Loyalist_Volunteer_Force"
     }
    ],
    "fact": {
-    "text": "Babies are born without knee caps. They don't appear until the child reaches 2-6 years of age.",
+    "text": "The U.S. Post Office handles 43 percent of the world’s mail.",
     "source": "djtech.net"
    },
    "trivia": null,
    "holiday": {
     "name": "Boxing Day",
     "date": "2026-12-28",
-    "inDays": 2
+    "inDays": 1
    },
    "errors": []
   }
