@@ -5,6 +5,18 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.Typeface
+import android.text.StaticLayout
+import android.text.TextPaint
+import android.text.TextUtils
+import android.util.TypedValue
+import androidx.core.content.res.ResourcesCompat
+import androidx.glance.Image
+import androidx.glance.ImageProvider
+import androidx.glance.LocalContext
+import androidx.glance.LocalSize
+import com.dailyreport.app.R
+import kotlin.math.ceil
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -78,8 +90,8 @@ fun WidgetFrame(
     Column(
         modifier = GlanceModifier
             .fillMaxSize()
-            .background(ColorProvider(Palette.Card))
-            .cornerRadius(22.dp)
+            .background(ImageProvider(R.drawable.widget_glass))
+            .cornerRadius(24.dp)
             .padding(if (compact) 8.dp else 12.dp)
             .clickable(onClick),
         verticalAlignment = if (compact) Alignment.CenterVertically else Alignment.Top,
@@ -88,6 +100,10 @@ fun WidgetFrame(
     )
 }
 
+/**
+ * Text in the app's font. Widgets can only use the phone's own fonts, so each piece of text is
+ * drawn to a picture in Adventor and shown as an image. Lines wrap to the widget's width.
+ */
 @Composable
 fun WidgetText(
     text: String,
@@ -97,21 +113,55 @@ fun WidgetText(
     maxLines: Int = 1,
     modifier: GlanceModifier = GlanceModifier,
 ) {
-    Text(
-        text = text,
-        modifier = modifier,
-        maxLines = maxLines,
-        style = TextStyle(
-            color = ColorProvider(color),
-            fontSize = size,
-            fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
-        ),
-    )
+    val context = LocalContext.current
+    val room = (LocalSize.current.width.value - 24f).coerceAtLeast(40f)
+    val picture = textPicture(context, text, size.value, color, bold, maxLines, room)
+    Image(ImageProvider(picture), contentDescription = text, modifier = modifier)
 }
 
 @Composable
 fun WidgetLabel(text: String) {
-    WidgetText(text.uppercase(), size = 10.sp, color = Palette.Muted, bold = true)
+    WidgetText(text, size = 11.sp, color = Palette.Muted, bold = true)
+}
+
+private var regularFace: Typeface? = null
+private var boldFace: Typeface? = null
+
+private fun face(context: Context, bold: Boolean): Typeface {
+    val cached = if (bold) boldFace else regularFace
+    if (cached != null) return cached
+    val loaded = ResourcesCompat.getFont(context, if (bold) R.font.adventor_bold else R.font.adventor_regular)
+        ?: Typeface.DEFAULT
+    if (bold) boldFace = loaded else regularFace = loaded
+    return loaded
+}
+
+/** Draws [text] at [sizeSp] in the app's font, wrapped to at most [maxWidthDp] and [maxLines]. */
+fun textPicture(context: Context, text: String, sizeSp: Float, color: Color, bold: Boolean, maxLines: Int, maxWidthDp: Float): Bitmap {
+    val metrics = context.resources.displayMetrics
+    val paint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+        typeface = face(context, bold)
+        textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sizeSp, metrics)
+        this.color = color.toArgb()
+    }
+    val shown = text.ifEmpty { " " }
+    val limit = (maxWidthDp * metrics.density).toInt().coerceAtLeast(1)
+    val natural = ceil(paint.measureText(shown)).toInt().coerceAtLeast(1)
+    val layout = StaticLayout.Builder.obtain(shown, 0, shown.length, paint, minOf(natural, limit))
+        .setMaxLines(maxLines)
+        .setEllipsize(TextUtils.TruncateAt.END)
+        .setIncludePad(false)
+        .setLineSpacing(0f, 1.08f)
+        .build()
+    val lines = minOf(layout.lineCount, maxLines).coerceAtLeast(1)
+    var width = 1
+    for (i in 0 until lines) width = maxOf(width, ceil(layout.getLineWidth(i)).toInt())
+    val height = layout.getLineBottom(lines - 1).coerceAtLeast(1)
+    val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+    // Marked with the screen's density, so the widget shows it at its real size.
+    bitmap.density = metrics.densityDpi
+    layout.draw(Canvas(bitmap))
+    return bitmap
 }
 
 /** Glance has no canvas, so the trend line is drawn to a bitmap and shown as an image. */
