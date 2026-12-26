@@ -173,7 +173,7 @@ class WaterWeekWidget : GlanceAppWidget() {
                     Column(GlanceModifier.defaultWeight()) {
                         WidgetText(Format.litres(water.today), size = 24.sp, color = if (water.today >= water.goal) Palette.Calm else Palette.Text, bold = true)
                         WidgetText(
-                            if (water.left == 0) "Goal reached · streak ${water.streak}" else "${Format.litres(water.left)} to go · ${water.goalBottles - water.bottles} bottles",
+                            if (water.left == 0) "Goal reached · streak ${water.streak}" else "${Format.litres(water.left)} to go · ${water.goalBottles - water.bottles} more bottles",
                             size = 11.sp,
                             color = Palette.Muted,
                         )
