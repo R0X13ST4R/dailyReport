@@ -24,6 +24,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,9 +53,28 @@ internal fun BomdOutCard(mode: String? = null, title: String = "BOM'D OUT live r
     var fullScreen by remember { mutableStateOf(false) }
 
     Card(title = title) {
-        Box(Modifier.fillMaxWidth().height(height.dp).clip(RoundedCornerShape(14.dp)).background(Palette.CardRaised)) {
+        // The map is a whole web page, so it only runs while its tab is showing and it is on
+        // screen, and it is not built at all until it first is.
+        val page = LocalPage.current
+        var onScreen by remember { mutableStateOf(false) }
+        val screenHeight = with(LocalDensity.current) { LocalConfiguration.current.screenHeightDp.dp.toPx() }
+        val active = onScreen && (page < 0 || Shortcuts.settledPage == page) && !fullScreen && !Shortcuts.openRadar
+        var built by remember { mutableStateOf(false) }
+        if (active) built = true
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .height(height.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .background(Palette.CardRaised)
+                .onGloballyPositioned {
+                    val box = it.boundsInWindow()
+                    onScreen = box.bottom > 0f && box.top < screenHeight && box.height > 0f
+                },
+        ) {
             // While the map is open full screen the small one is removed, so only one copy runs.
-            if (!fullScreen && !Shortcuts.openRadar) BomdOutView(Modifier.fillMaxSize(), mode)
+            if (built && !fullScreen && !Shortcuts.openRadar) BomdOutView(Modifier.fillMaxSize(), mode, active)
+            if (!built) Text("Loading map…", color = Palette.Muted, fontSize = 12.sp, modifier = Modifier.align(Alignment.Center))
         }
         Row(Modifier.fillMaxWidth().padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Text("Drag and pinch to move the map.", color = Palette.Muted, fontSize = 12.sp, modifier = Modifier.weight(1f))
@@ -76,7 +100,12 @@ internal object Shortcuts {
     var openRadar by mutableStateOf(false)
     /** A tab to switch to, or -1. */
     var openTab by mutableStateOf(-1)
+    /** The tab the pager has come to rest on. */
+    var settledPage by mutableStateOf(0)
 }
+
+/** Which tab a piece of the screen is on, so live maps can pause when their tab is not showing. */
+internal val LocalPage = compositionLocalOf { -1 }
 
 /** The map over the whole screen, with a Close button. */
 @Composable
@@ -102,10 +131,12 @@ internal fun BomdOutFullScreen(onClose: () -> Unit, mode: String? = null) {
 }
 
 @Composable
-private fun BomdOutView(modifier: Modifier, mode: String? = null) {
+private fun BomdOutView(modifier: Modifier, mode: String? = null, active: Boolean = true) {
     AndroidView(
         modifier = modifier,
         factory = { context -> bomdOutWebView(context, mode) },
+        // A paused page stops animating and drawing, so an off-screen map costs nothing.
+        update = { view -> if (active) view.onResume() else view.onPause() },
         onRelease = { it.destroy() },
     )
 }

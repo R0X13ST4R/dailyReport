@@ -79,6 +79,9 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
     LaunchedEffect(pager) {
         snapshotFlow { pager.currentPage }.collect { TabAccents.current = TabAccents.all[it] }
     }
+    LaunchedEffect(pager) {
+        snapshotFlow { pager.settledPage }.collect { Shortcuts.settledPage = it }
+    }
 
     // Set when a water reminder is tapped.
     LaunchedEffect(Shortcuts.openTab) {
@@ -104,7 +107,7 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
                     beyondViewportPageCount = 1,
                     key = { it },
                 ) { page ->
-                    CompositionLocalProvider(LocalAccent provides TabAccents.all[page]) {
+                    CompositionLocalProvider(LocalAccent provides TabAccents.all[page], LocalPage provides page) {
                         val scroll = rememberScrollState()
                         Column(
                             Modifier

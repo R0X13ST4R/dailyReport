@@ -18,6 +18,10 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -56,6 +60,11 @@ internal fun SpaceTab(report: Report) {
     if (section?.stale == true) Text("Space data was not updated last night.", color = Palette.Warm, fontSize = 12.sp)
     // Order chosen by the user.
     SkyTonightCard(space)
+    // The compass and the list share one choice: tap a sight in the list to get an arrow to it.
+    val sky = rememberSkyView()
+    var target by rememberSaveable { mutableStateOf<String?>(null) }
+    SkyCompassCard(sky, target) { target = it }
+    InViewCard(sky, target) { target = it }
     LaunchesCard(space.launches.filterNot { Format.isPast(it.net) })
     ShowersCard(space)
     space.weather?.let { SpaceWeatherCard(it) }
