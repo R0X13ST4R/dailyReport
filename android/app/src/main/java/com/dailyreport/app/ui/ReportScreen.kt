@@ -60,12 +60,13 @@ import com.dailyreport.app.data.Format
 import com.dailyreport.app.data.Report
 import kotlinx.coroutines.launch
 
+// Order chosen by the user: Today, Water, Weather, Space, News.
 internal const val TAB_TODAY = 0
-internal const val TAB_WEATHER = 1
-internal const val TAB_NEWS = 2
+internal const val TAB_WATER = 1
+internal const val TAB_WEATHER = 2
 internal const val TAB_SPACE = 3
-internal const val TAB_WATER = 4
-private val TABS = listOf("Today", "Weather", "News", "Space", "Water")
+internal const val TAB_NEWS = 4
+private val TABS = listOf("Today", "Water", "Weather", "Space", "News")
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

@@ -62,7 +62,8 @@ object TabAccents {
     val News = Color(0xFFFF7A6B)
     val Space = Color(0xFFA78BFA)
     val Water = Color(0xFF2DD4BF)
-    val all = listOf(Today, Weather, News, Space, Water)
+    /** In tab order. */
+    val all = listOf(Today, Water, Weather, Space, News)
 
     /** Follows the tab the pager is on; read by Palette.Accent. */
     var current by mutableStateOf(Today)
