@@ -9,6 +9,8 @@ import android.graphics.Color
 import android.view.View
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -88,6 +90,26 @@ object RadarSnapshot {
 
     // ---------- The hidden browser ----------
 
+    /**
+     * Runs before the site's scripts. The site draws its smooth rain with WebGL, which a hidden
+     * browser cannot photograph; with WebGL unavailable it falls back to plain radar images.
+     */
+    private const val NO_WEBGL_JS = """
+(function () {
+  function block(proto) {
+    if (!proto || proto.__noWebgl) return;
+    var original = proto.getContext;
+    proto.getContext = function (type) {
+      if (type === 'webgl2' || type === 'webgl' || type === 'experimental-webgl') return null;
+      return original.apply(this, arguments);
+    };
+    proto.__noWebgl = true;
+  }
+  block(window.HTMLCanvasElement && HTMLCanvasElement.prototype);
+  block(window.OffscreenCanvas && OffscreenCanvas.prototype);
+})();
+"""
+
     /** True once the site's map and radar timeline are ready. */
     private const val READY_JS =
         "!!(window.BOMDOUT && BOMDOUT.state && BOMDOUT.state.map && BOMDOUT.state.timestamps && BOMDOUT.state.timestamps.length)"
@@ -132,8 +154,18 @@ object RadarSnapshot {
                 view.measure(exact, exact)
                 view.layout(0, 0, VIEW_PX, VIEW_PX)
 
+                if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+                    WebViewCompat.addDocumentStartJavaScript(view, NO_WEBGL_JS, setOf("*"))
+                }
                 suspendCancellableCoroutine<Unit> { done ->
                     view.webViewClient = object : WebViewClient() {
+                        // Older WebViews without start scripts: as early as possible instead.
+                        override fun onPageStarted(page: WebView, url: String, favicon: Bitmap?) {
+                            if (!WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+                                page.evaluateJavascript(NO_WEBGL_JS, null)
+                            }
+                        }
+
                         override fun onPageFinished(page: WebView, url: String) {
                             if (done.isActive) done.resume(Unit)
                         }

@@ -156,11 +156,15 @@ fun textPicture(context: Context, text: String, sizeSp: Float, color: Color, bol
     val lines = minOf(layout.lineCount, maxLines).coerceAtLeast(1)
     var width = 1
     for (i in 0 until lines) width = maxOf(width, ceil(layout.getLineWidth(i)).toInt())
-    val height = layout.getLineBottom(lines - 1).coerceAtLeast(1)
+    // A little room above and below, so stacked lines of text don't touch.
+    val pad = (paint.textSize * 0.14f).toInt()
+    val height = layout.getLineBottom(lines - 1).coerceAtLeast(1) + pad * 2
     val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
     // Marked with the screen's density, so the widget shows it at its real size.
     bitmap.density = metrics.densityDpi
-    layout.draw(Canvas(bitmap))
+    val canvas = Canvas(bitmap)
+    canvas.translate(0f, pad.toFloat())
+    layout.draw(canvas)
     return bitmap
 }
 

@@ -137,6 +137,14 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
                 }
             }
         }
+        // Content fades to black under the tab bar instead of showing through it.
+        Box(
+            Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .height(150.dp)
+                .background(Brush.verticalGradient(listOf(Color.Transparent, Palette.Background.copy(alpha = 0.92f), Palette.Background))),
+        )
         TabBar(
             selected = pager.currentPage,
             onSelect = goTo,
@@ -180,7 +188,7 @@ private fun TabBar(selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = 
         modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(Color(0xE6070709))
+            .background(Color(0xFA0A0A0D))
             .border(1.dp, Palette.GlassEdge, shape)
             .padding(6.dp),
     ) {

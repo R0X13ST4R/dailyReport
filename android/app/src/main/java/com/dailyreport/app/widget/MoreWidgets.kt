@@ -152,7 +152,7 @@ private fun ColumnScope.WaterContent(today: Int, goal: Int, week: List<Int>, str
                 color = Palette.Muted,
             )
             if (!size.isShort && size.width >= 170.dp) {
-                WidgetText("Tap to add ${WaterStore.SERVE_ML} ml", size = 11.sp, color = Palette.Accent)
+                WidgetText("Tap to add ${WaterStore.SERVE_ML} ml", size = 11.sp, color = com.dailyreport.app.ui.TabAccents.Water)
             }
             if (size.isTall) WidgetText("Streak: $streak day${if (streak == 1) "" else "s"}", size = 11.sp, color = Palette.Muted)
             if (size.isTall) WidgetText("200 L drum: ${Format.litres(bigDrum)}", size = 11.sp, color = Palette.Muted)
@@ -289,7 +289,7 @@ private fun ColumnScope.SpaceContent(space: Space?, size: DpSize) {
     WidgetLabel("Space tonight")
     if (launch != null) {
         WidgetText("${launch.name}", size = 14.sp, bold = true)
-        WidgetText("${Format.countdown(launch.net)} · ${launch.provider}", size = 11.sp, color = Palette.Accent)
+        WidgetText("${Format.countdown(launch.net)} · ${launch.provider}", size = 11.sp, color = com.dailyreport.app.ui.TabAccents.Space)
     }
     Spacer(GlanceModifier.height(4.dp))
     if (pass != null) {
