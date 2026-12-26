@@ -41,6 +41,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import kotlin.math.abs
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -112,6 +114,13 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
                         Column(
                             Modifier
                                 .fillMaxSize()
+                                // The tabs either side are kept built so a swipe is instant, but
+                                // they are only drawn once part of them slides onto the screen.
+                                // Read while drawing, so this costs no recomposition.
+                                .drawWithContent {
+                                    val away = abs(pager.currentPage - page + pager.currentPageOffsetFraction)
+                                    if (away < 0.999f) drawContent()
+                                }
                                 .verticalScroll(scroll)
                                 .padding(horizontal = 16.dp)
                                 .padding(top = 6.dp, bottom = 120.dp),
