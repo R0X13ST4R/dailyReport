@@ -19,6 +19,9 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
 import java.io.File
 import kotlin.coroutines.resume
 
@@ -144,8 +147,20 @@ object RadarSnapshot {
     var t = document.getElementById('timestampDisplay');
     var label = t ? t.textContent.trim() : '';
     var css = document.createElement('style');
-    css.textContent = '#mainContainer > :not(#map), body > :not(#mainContainer), .leaflet-control-container { display: none !important; }';
+    css.textContent = '#mainContainer > :not(#map), body > :not(#mainContainer), .leaflet-control-container { display: none !important; } .leaflet-marker-pane, .leaflet-tooltip-pane { visibility: hidden !important; }';
     document.head.appendChild(css);
+    // The off-screen browser draws the site's own markers and labels squashed, so they come
+    // off the map here and the app draws them itself, from the positions CITIES_JS reports.
+    window.__drCities = [];
+    if (s.cityLayer) {
+      s.cityLayer.eachLayer(function (l) {
+        if (l.options && l.options.icon && l.options.icon.options.className === 'city-label') {
+          window.__drCities.push({ n: String(l.options.icon.options.html), ll: l.getLatLng() });
+        }
+      });
+      s.map.removeLayer(s.cityLayer);
+    }
+    try { B.setBowenRingsVisible(false); } catch (e) {}
     s.map.invalidateSize();
     s.map.setView(B.CONFIG.center, B.CONFIG.zoom, { animate: false });
     return label;
@@ -168,6 +183,22 @@ object RadarSnapshot {
     if (s.currentIndex !== last) { B.scrubRadar(last); clearTimeout(s.resumeTimeout); return 'again'; }
     var t = document.getElementById('timestampDisplay');
     return t ? t.textContent.trim() : '';
+  } catch (e) {
+    return '';
+  }
+})()
+"""
+
+    /** Where the towns sit on the map now, in page pixels, with the map's width. */
+    private const val CITIES_JS = """
+(function () {
+  try {
+    var m = window.BOMDOUT.state.map, size = m.getSize(), out = [];
+    (window.__drCities || []).forEach(function (c) {
+      var p = m.latLngToContainerPoint(c.ll);
+      if (p.x > -60 && p.y > -20 && p.x < size.x + 60 && p.y < size.y + 20) out.push({ n: c.n, x: p.x, y: p.y });
+    });
+    return JSON.stringify({ w: size.x, c: out });
   } catch (e) {
     return '';
   }
@@ -238,22 +269,17 @@ object RadarSnapshot {
                 }
                 if (label == "again") label = ""
 
-                // Diagnostics for the widget's shape: what size the page thinks it is.
-                android.util.Log.i(
-                    "RadarSnapshot",
-                    "view ${VIEW_PX}x$viewHeight shape ${shape(context)} page " + run(
-                        view,
-                        "(function(){var m=document.getElementById('map');return innerWidth+'x'+innerHeight+' dpr '+devicePixelRatio+' map '+(m?m.offsetWidth+'x'+m.offsetHeight:'none')+' vv '+(window.visualViewport?visualViewport.width+'x'+visualViewport.height+' s'+visualViewport.scale:'');})()",
-                    ),
-                )
+                val towns = text(run(view, CITIES_JS))
                 val picture = Bitmap.createBitmap(VIEW_PX, viewHeight, Bitmap.Config.ARGB_8888)
-                view.draw(Canvas(picture))
+                val canvas = Canvas(picture)
+                view.draw(canvas)
+                drawTowns(context, canvas, towns)
+                // A copy to compare against the live site while the town drawing is checked.
                 try {
                     context.getExternalFilesDir(null)?.let { dir ->
                         java.io.File(dir, "radar_raw.png").outputStream().use { picture.compress(Bitmap.CompressFormat.PNG, 100, it) }
                     }
                 } catch (e: Exception) {
-                    // Only a debugging copy.
                 }
                 if (isBlank(picture)) null else picture to label
             }
@@ -262,6 +288,42 @@ object RadarSnapshot {
         } finally {
             view.stopLoading()
             view.destroy()
+        }
+    }
+
+    /**
+     * The site's town dots and names, drawn as the site styles them (red dot, white edge, bold
+     * name under it) at the positions the page gave, in the app's font.
+     */
+    private fun drawTowns(context: Context, canvas: Canvas, towns: String) {
+        if (towns.isEmpty()) return
+        try {
+            val data = Json.parseToJsonElement(towns).jsonObject
+            val pageWidth = data["w"]?.jsonPrimitive?.content?.toFloatOrNull() ?: return
+            val k = VIEW_PX / pageWidth
+            val dot = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { color = 0xCCFF4444.toInt() }
+            val ring = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+                style = android.graphics.Paint.Style.STROKE
+                strokeWidth = 2 * k
+                color = 0xE6FFFFFF.toInt()
+            }
+            val name = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+                typeface = com.dailyreport.app.art.WaterArt.face(context, true)
+                textSize = 12 * k
+                color = 0xFFF2F2F5.toInt()
+                textAlign = android.graphics.Paint.Align.CENTER
+                setShadowLayer(2.5f * k, 0f, 0f, 0xE6000000.toInt())
+            }
+            data["c"]?.jsonArray?.forEach { item ->
+                val town = item.jsonObject
+                val x = (town["x"]?.jsonPrimitive?.content?.toFloatOrNull() ?: return@forEach) * k
+                val y = (town["y"]?.jsonPrimitive?.content?.toFloatOrNull() ?: return@forEach) * k
+                canvas.drawCircle(x, y, 5 * k, dot)
+                canvas.drawCircle(x, y, 5 * k, ring)
+                canvas.drawText(town["n"]?.jsonPrimitive?.content.orEmpty(), x, y + 22 * k, name)
+            }
+        } catch (e: Exception) {
+            // No towns is better than no picture.
         }
     }
 
