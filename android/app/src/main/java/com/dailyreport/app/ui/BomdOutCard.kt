@@ -58,9 +58,11 @@ internal fun BomdOutCard(mode: String? = null, title: String = "BOM'D OUT live r
         val page = LocalPage.current
         var onScreen by remember { mutableStateOf(false) }
         val screenHeight = with(LocalDensity.current) { LocalConfiguration.current.screenHeightDp.dp.toPx() }
-        val active = onScreen && (page < 0 || Shortcuts.settledPage == page) && !fullScreen && !Shortcuts.openRadar
+        // Its animation also holds still while the page scrolls, so scrolling stays smooth.
+        val scrolling = LocalPageScroll.current?.isScrollInProgress == true
+        val active = onScreen && !scrolling && (page < 0 || Shortcuts.settledPage == page) && !fullScreen && !Shortcuts.openRadar
         var built by remember { mutableStateOf(false) }
-        if (active) built = true
+        if (onScreen && (page < 0 || Shortcuts.settledPage == page)) built = true
         Box(
             Modifier
                 .fillMaxWidth()
@@ -106,6 +108,9 @@ internal object Shortcuts {
 
 /** Which tab a piece of the screen is on, so live maps can pause when their tab is not showing. */
 internal val LocalPage = compositionLocalOf { -1 }
+
+/** The page's scroll, so a live map can hold still while the page moves. */
+internal val LocalPageScroll = compositionLocalOf<androidx.compose.foundation.ScrollState?> { null }
 
 /** The map over the whole screen, with a Close button. */
 @Composable

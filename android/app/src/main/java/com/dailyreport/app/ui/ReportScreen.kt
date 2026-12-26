@@ -109,8 +109,8 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
                     beyondViewportPageCount = 1,
                     key = { it },
                 ) { page ->
-                    CompositionLocalProvider(LocalAccent provides TabAccents.all[page], LocalPage provides page) {
-                        val scroll = rememberScrollState()
+                    val scroll = rememberScrollState()
+                    CompositionLocalProvider(LocalAccent provides TabAccents.all[page], LocalPage provides page, LocalPageScroll provides scroll) {
                         Column(
                             Modifier
                                 .fillMaxSize()
