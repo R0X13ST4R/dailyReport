@@ -74,6 +74,12 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        // Opening the app refreshes the radar widget's picture, even on mobile data.
+        com.dailyreport.app.work.RadarWorker.refreshNow(this, force = true)
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         handleShortcut(intent)

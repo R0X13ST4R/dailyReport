@@ -61,6 +61,7 @@ class RadarWidget : GlanceAppWidget() {
         provideContent {
             val change by RadarSnapshot.changes.collectAsState()
             val (picture, time) = produceState(first, change) { value = loadSnapshot(context) }.value
+            val label = RadarSnapshot.siteLabel(context)
             val size = LocalSize.current
             val tiny = size.width < 100.dp || size.height < 70.dp
 
@@ -90,8 +91,12 @@ class RadarWidget : GlanceAppWidget() {
                         picture == null -> WidgetText("Radar loading…", size = 12.sp, bold = true)
                         tiny -> WidgetText(TIME.format(Instant.ofEpochSecond(time)).lowercase(), size = 10.sp, bold = true)
                         else -> {
-                            WidgetText("BOM'D OUT · radar ${TIME.format(Instant.ofEpochSecond(time)).lowercase()}", size = 12.sp, bold = true)
-                            WidgetText("RainViewer · © OpenStreetMap", size = 9.sp, color = Palette.Muted)
+                            WidgetText("BOM'D OUT", size = 12.sp, bold = true)
+                            WidgetText(
+                                label.ifEmpty { "radar" } + " · taken ${TIME.format(Instant.ofEpochSecond(time)).lowercase()}",
+                                size = 10.sp,
+                                color = Palette.Muted,
+                            )
                         }
                     }
                 }
