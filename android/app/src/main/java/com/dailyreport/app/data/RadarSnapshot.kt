@@ -139,6 +139,25 @@ object RadarSnapshot {
 })()
 """
 
+    /**
+     * Checked just before the picture: keeps the loop stopped, and answers with the time the
+     * site shows, or "again" if it is not on the newest frame yet (after jumping there again).
+     */
+    private const val SETTLED_JS = """
+(function () {
+  try {
+    var B = window.BOMDOUT, s = B.state, last = s.timestamps.length - 1;
+    if (s.isPlaying) B.stopPlayback();
+    clearTimeout(s.resumeTimeout);
+    if (s.currentIndex !== last) { B.scrubRadar(last); clearTimeout(s.resumeTimeout); return 'again'; }
+    var t = document.getElementById('timestampDisplay');
+    return t ? t.textContent.trim() : '';
+  } catch (e) {
+    return '';
+  }
+})()
+"""
+
     /** True once every picture on the page (map and radar tiles) has finished loading. */
     private const val LOADED_JS = "Array.prototype.every.call(document.images, function (i) { return i.complete; })"
 
@@ -184,14 +203,21 @@ object RadarSnapshot {
                 }
                 if (!ready) return@withTimeoutOrNull null
 
-                val label = text(run(view, PREPARE_JS))
-                // Give the newest frame's tiles time to arrive, then up to 12 s more for stragglers.
-                delay(4_000)
-                for (i in 0 until 24) {
-                    if (run(view, LOADED_JS) == "true") break
-                    delay(500)
+                run(view, PREPARE_JS)
+                var label = ""
+                // Up to three tries for the site to settle on the newest frame. Each gives its
+                // tiles time to arrive, then up to 12 s more for stragglers.
+                for (attempt in 0 until 3) {
+                    delay(4_000)
+                    for (i in 0 until 24) {
+                        if (run(view, LOADED_JS) == "true") break
+                        delay(500)
+                    }
+                    delay(1_500)
+                    label = text(run(view, SETTLED_JS))
+                    if (label != "again") break
                 }
-                delay(1_500)
+                if (label == "again") label = ""
 
                 val picture = Bitmap.createBitmap(VIEW_PX, VIEW_PX, Bitmap.Config.ARGB_8888)
                 view.draw(Canvas(picture))
