@@ -79,6 +79,14 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
         snapshotFlow { pager.currentPage }.collect { TabAccents.current = TabAccents.all[it] }
     }
 
+    // Set when a water reminder is tapped.
+    LaunchedEffect(Shortcuts.openTab) {
+        if (Shortcuts.openTab >= 0) {
+            pager.scrollToPage(Shortcuts.openTab)
+            Shortcuts.openTab = -1
+        }
+    }
+
     // Set when the radar widget is tapped: the map opens full screen over whichever tab is showing.
     if (Shortcuts.openRadar) BomdOutFullScreen(onClose = { Shortcuts.openRadar = false })
 
@@ -107,7 +115,7 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
                         ) {
                             if (page == TAB_WATER) {
                                 // The water log lives on the phone, so this works without a report.
-                                WaterTab()
+                                WaterTab(report)
                             } else if (report == null) {
                                 Card {
                                     Text(

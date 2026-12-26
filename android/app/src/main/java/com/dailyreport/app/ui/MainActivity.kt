@@ -80,11 +80,15 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun handleShortcut(intent: Intent?) {
-        if (intent?.getStringExtra(EXTRA_OPEN) == OPEN_RADAR) Shortcuts.openRadar = true
+        when (intent?.getStringExtra(EXTRA_OPEN)) {
+            OPEN_RADAR -> Shortcuts.openRadar = true
+            OPEN_WATER -> Shortcuts.openTab = TAB_WATER
+        }
     }
 
     companion object {
         const val EXTRA_OPEN = "open"
         const val OPEN_RADAR = "radar"
+        const val OPEN_WATER = "water"
     }
 }

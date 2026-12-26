@@ -33,6 +33,9 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import com.dailyreport.app.art.Art
 import com.dailyreport.app.data.Format
 import com.dailyreport.app.data.WaterStore
+import com.dailyreport.app.data.WaterStats
+import com.dailyreport.app.data.BowenHeat
+import androidx.compose.runtime.produceState
 import com.dailyreport.app.widget.updateWaterWidgets
 import kotlinx.coroutines.launch
 import java.time.format.TextStyle
@@ -46,6 +49,9 @@ internal class WaterState(
     val month: List<WaterStore.Day>,
     val streak: Int,
     val total: Int,
+    val remindOn: Boolean,
+    val remindFrom: Int,
+    val remindTo: Int,
 )
 
 /** Reads the water log, and re-reads it after every change and whenever the app comes back. */
@@ -64,6 +70,9 @@ internal fun rememberWater(): Pair<WaterState, (() -> Unit) -> Unit> {
             month = WaterStore.history(context, 30),
             streak = WaterStore.streak(context),
             total = WaterStore.total(context),
+            remindOn = WaterStore.remindersOn(context),
+            remindFrom = WaterStore.remindFrom(context),
+            remindTo = WaterStore.remindTo(context),
         )
     }
     val change: (() -> Unit) -> Unit = { action ->
@@ -88,7 +97,7 @@ internal fun WaterTodayCard(water: WaterState, change: (() -> Unit) -> Unit) {
             Picture(glass, "Drum filled to ${(fraction * 100).toInt()} percent", Modifier.size(width = 148.dp, height = 170.dp))
             Spacer(Modifier.width(16.dp))
             Column {
-                Text(Format.litres(water.today), color = Palette.Text, fontSize = 44.sp, fontWeight = FontWeight.Light)
+                Text(Format.litres(water.today), color = Palette.Text, fontSize = 44.sp, fontWeight = FontWeight.Bold)
                 Text("of ${Format.litres(water.goal)} · ${(fraction * 100).toInt()}%", color = Palette.Muted, fontSize = 15.sp)
                 Text(
                     if (left == 0) "Goal reached" else "$serves more bottle${if (serves == 1) "" else "s"} to go",
@@ -113,10 +122,9 @@ internal fun WaterTodayCard(water: WaterState, change: (() -> Unit) -> Unit) {
 
 }
 
-/** The 200 litre drum, the 7 and 30 day charts and the goal setting. */
+/** The 200 litre drum: every bottle ever logged pours into it. */
 @Composable
-internal fun WaterHistoryCards(water: WaterState, change: (() -> Unit) -> Unit) {
-    val context = LocalContext.current
+internal fun DrumCard(water: WaterState) {
     // The long game: every bottle ever logged goes into a 200 L drum.
     val inDrum = water.total % WaterStore.BIG_DRUM_ML
     val drumsFilled = water.total / WaterStore.BIG_DRUM_ML
@@ -144,6 +152,10 @@ internal fun WaterHistoryCards(water: WaterState, change: (() -> Unit) -> Unit) 
         Caption("Every bottle you log pours into this drum. All-time total: ${Format.litres(water.total)}.")
     }
 
+}
+
+@Composable
+internal fun WeekCard(water: WaterState) {
     Card(title = "Last 7 days") {
         val bars = remember(water.week, water.goal) { Art.waterBars(water.week.map { it.ml }, water.goal, 900, 300) }
         Picture(bars, "Water each day this week", Modifier.fillMaxWidth().height(120.dp))
@@ -163,6 +175,10 @@ internal fun WaterHistoryCards(water: WaterState, change: (() -> Unit) -> Unit) 
         Caption("Litres per day. Green bars reached the goal; the dashed line is the goal.")
     }
 
+}
+
+@Composable
+internal fun MonthCard(water: WaterState) {
     Card(title = "Last 30 days") {
         val logged = water.month.filter { it.ml > 0 }
         val average = if (logged.isEmpty()) 0 else logged.sumOf { it.ml } / logged.size
@@ -178,6 +194,11 @@ internal fun WaterHistoryCards(water: WaterState, change: (() -> Unit) -> Unit) 
         Caption("The average counts only days with something logged.")
     }
 
+}
+
+@Composable
+internal fun GoalCard(water: WaterState, change: (() -> Unit) -> Unit) {
+    val context = LocalContext.current
     Card(title = "Daily goal") {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Button("−", Palette.CardRaised, Palette.Text, Modifier.width(56.dp)) {
@@ -244,8 +265,23 @@ internal fun WaterSummaryCard(onClick: () -> Unit) {
 
 /** The Water tab. Everything here is kept on the phone, so it works without a report. */
 @Composable
-internal fun WaterTab() {
+internal fun WaterTab(report: com.dailyreport.app.data.Report?) {
     val (water, change) = rememberWater()
+    val context = LocalContext.current
+    val heat by produceState(emptyMap<java.time.LocalDate, Double>()) { value = BowenHeat.load(context) }
+    val stats = remember(water, heat) {
+        WaterStats(WaterStore.allDays(context), WaterStore.allTaps(context), water.goal, heat)
+    }
+    val todayMax = report?.weather?.data?.daily?.firstOrNull()?.max
     WaterTodayCard(water, change)
-    WaterHistoryCards(water, change)
+    YourDayCard(stats)
+    WeekCard(water)
+    HeatCard(stats, todayMax)
+    NumbersCard(stats)
+    BadgesCard(stats)
+    WhenCard(stats)
+    DrumCard(water)
+    MonthCard(water)
+    RemindersCard(water, change)
+    GoalCard(water, change)
 }

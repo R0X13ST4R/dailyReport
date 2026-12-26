@@ -70,6 +70,8 @@ internal fun BomdOutCard() {
 /** Set from outside the screen (a widget tap) to ask for something to be opened. */
 internal object Shortcuts {
     var openRadar by mutableStateOf(false)
+    /** A tab to switch to, or -1. */
+    var openTab by mutableStateOf(-1)
 }
 
 /** The map over the whole screen, with a Close button. */
