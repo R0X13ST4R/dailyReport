@@ -104,33 +104,47 @@ private fun ColumnScope.WeatherContent(weather: Weather?, size: DpSize) {
         return
     }
 
-    WidgetLabel("Bowen")
-    Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        WidgetWeatherIcon(now.icon, !now.isDay, 32)
-        Spacer(GlanceModifier.width(6.dp))
-        WidgetText(Format.degrees(now.temp), size = 34.sp, bold = true)
-        if (size.wide) {
-            Spacer(GlanceModifier.width(14.dp))
-            Column {
-                WidgetText(now.text, size = 14.sp, bold = true)
-                WidgetText("Feels like ${Format.degrees(now.feelsLike)}", size = 12.sp, color = Palette.Muted)
+    // Wide: two clear lines at the top. Icon, temperature and the sky on the left; today's
+    // high, low and rain on the right. Wind, UV and humidity only when there is room to spare.
+    if (size.wide) {
+        Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            WidgetWeatherIcon(now.icon, !now.isDay, 44)
+            Spacer(GlanceModifier.width(8.dp))
+            WidgetText(Format.degrees(now.temp), size = 40.sp, bold = true)
+            Spacer(GlanceModifier.width(12.dp))
+            Column(modifier = GlanceModifier.defaultWeight()) {
+                WidgetText(now.text, size = 16.sp, bold = true)
+                WidgetText("Feels ${Format.degrees(now.feelsLike)}", size = 13.sp, color = Palette.Muted)
+            }
+            if (today != null) {
+                Column(horizontalAlignment = Alignment.End) {
+                    WidgetText("${Format.degrees(today.max)} / ${Format.degrees(today.min)}", size = 16.sp, bold = true)
+                    WidgetText("Rain ${Format.percent(today.rainChance)}", size = 13.sp, color = Palette.Rain)
+                }
             }
         }
-    }
-    if (!size.wide) WidgetText(now.text, size = 13.sp)
-    if (today != null) {
-        WidgetText(
-            "${Format.degrees(today.max)} / ${Format.degrees(today.min)} · rain ${Format.percent(today.rainChance)}",
-            size = 12.sp,
-            color = Palette.Muted,
-        )
-    }
-    if (size.wide) {
-        WidgetText(
-            "Wind ${now.windKmh?.toInt() ?: "–"} km/h ${now.windDir} · UV ${today?.uvMax?.toInt() ?: "–"} · humidity ${Format.percent(now.humidity)}",
-            size = 12.sp,
-            color = Palette.Muted,
-        )
+        if (size.veryTall) {
+            WidgetText(
+                "Wind ${now.windKmh?.toInt() ?: "–"} km/h ${now.windDir} · UV ${today?.uvMax?.toInt() ?: "–"} · humidity ${Format.percent(now.humidity)}",
+                size = 12.sp,
+                color = Palette.Muted,
+            )
+        }
+    } else {
+        WidgetLabel("Bowen")
+        Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            WidgetWeatherIcon(now.icon, !now.isDay, 32)
+            Spacer(GlanceModifier.width(6.dp))
+            WidgetText(Format.degrees(now.temp), size = 34.sp, bold = true)
+        }
+        WidgetText(now.text, size = 13.sp)
+        if (today != null) {
+            WidgetText(
+                "${Format.degrees(today.max)} / ${Format.degrees(today.min)} · rain ${Format.percent(today.rainChance)}",
+                size = 12.sp,
+                color = Palette.Muted,
+            )
+        }
     }
 
     // Taller: a forecast strip, with as many days as the width allows.
@@ -140,10 +154,10 @@ private fun ColumnScope.WeatherContent(weather: Weather?, size: DpSize) {
         Row(modifier = GlanceModifier.fillMaxWidth()) {
             weather.daily.take(days).forEach { day ->
                 Column(modifier = GlanceModifier.defaultWeight(), horizontalAlignment = Alignment.CenterHorizontally) {
-                    WidgetText(Format.dayName(day.date).take(3), size = 11.sp, color = Palette.Muted)
-                    WidgetWeatherIcon(day.icon, false, 22)
-                    WidgetText(Format.degrees(day.max), size = 12.sp, bold = true)
-                    WidgetText(Format.degrees(day.min), size = 11.sp, color = Palette.Muted)
+                    WidgetText(Format.dayName(day.date).take(3), size = 12.sp, color = Palette.Muted)
+                    WidgetWeatherIcon(day.icon, false, 26)
+                    WidgetText(Format.degrees(day.max), size = 14.sp, bold = true)
+                    WidgetText(Format.degrees(day.min), size = 12.sp, color = Palette.Muted)
                     if (size.veryTall) WidgetText(Format.percent(day.rainChance), size = 10.sp, color = Palette.Rain)
                 }
             }

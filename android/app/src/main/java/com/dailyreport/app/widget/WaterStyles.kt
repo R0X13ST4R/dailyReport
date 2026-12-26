@@ -53,7 +53,8 @@ import java.util.Locale
 
 // Extra water widget styles to try side by side: Ring, Week, Bottles and Dashboard.
 
-private val ACCENT = TabAccents.Water
+// The blue of the water in the drum, rather than the Water tab's teal.
+private val ACCENT = androidx.compose.ui.graphics.Color(0xFF4CA6FF)
 private val CLOCK: DateTimeFormatter = DateTimeFormatter.ofPattern("h:mm a", Locale.ENGLISH)
 
 /** Bitmap pixels for [dp]: doubled so pictures stay sharp. */
