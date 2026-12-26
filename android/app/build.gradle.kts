@@ -36,9 +36,19 @@ android {
     }
 
     buildTypes {
+        // The phone gets the release build: debug builds run Compose several times slower.
+        // It is signed with the same fixed key, so it installs over earlier debug builds.
         release {
             isMinifyEnabled = false
+            isDebuggable = false
+            signingConfig = signingConfigs.getByName("debug")
         }
+    }
+
+    // Release builds would otherwise stop on lint findings that never stopped the debug builds.
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
     }
 
     compileOptions {
@@ -67,8 +77,6 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
     implementation("androidx.glance:glance-appwidget:1.1.1")
     implementation("androidx.work:work-runtime-ktx:2.10.0")
-    // The newest Health Connect client that builds with compileSdk 35.
-    implementation("androidx.health.connect:connect-client:1.1.0-beta01")
     implementation("io.coil-kt:coil-compose:2.7.0")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")

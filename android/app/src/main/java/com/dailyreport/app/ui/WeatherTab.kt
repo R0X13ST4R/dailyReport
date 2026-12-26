@@ -47,7 +47,8 @@ internal fun WeatherTab(report: Report) {
     val section = report.weather
     val weather = section?.data
     val moon = report.moon?.data
-    // Order chosen by the user: live radar first, then conditions now, then the forecasts.
+    // Order chosen by the user: conditions now at the top, then the live radar, then the forecasts.
+    if (weather != null) SkyHero(weather, moon?.fraction)
     BomdOutCard()
     if (weather == null) {
         Card(title = "Bowen", stale = section?.stale ?: false) { Unavailable() }
@@ -59,7 +60,6 @@ internal fun WeatherTab(report: Report) {
     MoonCard(moon)
     report.warnings?.let { WarningsCard(it) }
     if (weather != null) {
-        SkyHero(weather, moon?.fraction)
         HourlyCard(weather)
         ForecastCard(weather)
         RainCard(weather)
@@ -159,7 +159,7 @@ private fun HourlyCard(weather: Weather) {
                         Modifier
                             .width(column)
                             .clip(RoundedCornerShape(12.dp))
-                            .background(if (hour.isDay) Color.Transparent else Color(0x22000000))
+                            .background(if (hour.isDay) Color.Transparent else Color.White.copy(alpha = 0.04f))
                             .padding(vertical = 4.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {

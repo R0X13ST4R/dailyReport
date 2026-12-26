@@ -33,12 +33,12 @@ jobs:
           echo "VERSION_CODE=$((1000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
           echo "VERSION_NAME=build $GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
 
-      - name: Build debug APK
+      - name: Build release APK
         working-directory: android
         shell: bash
         run: |
           set -o pipefail
-          gradle assembleDebug --no-daemon 2>&1 | tee build.log
+          gradle assembleRelease --no-daemon 2>&1 | tee build.log
 
       # Compile errors are repeated as annotations, so they can be read without opening the log.
       - name: Report compile errors
@@ -49,8 +49,8 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: daily-report-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: daily-report-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       # The APK goes up first and the version file last, so the app never sees a new version
@@ -60,7 +60,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk daily-report.apk
+          cp android/app/build/outputs/apk/release/app-release.apk daily-report.apk
           echo "{\"versionCode\": $VERSION_CODE, \"versionName\": \"$VERSION_NAME\"}" > version.json
           gh release view latest >/dev/null 2>&1 || gh release create latest --title "Latest build" --notes "The newest build of the app. The app's own updater installs from here."
           gh release upload latest daily-report.apk --clobber

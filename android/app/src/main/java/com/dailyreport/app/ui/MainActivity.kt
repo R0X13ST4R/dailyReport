@@ -4,6 +4,8 @@ import android.app.Application
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -52,6 +54,11 @@ class ReportViewModel(app: Application) : AndroidViewModel(app) {
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Black behind the status and navigation bars, with light icons on them.
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+        )
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) handleShortcut(intent)
         setContent {
@@ -74,11 +81,6 @@ class MainActivity : ComponentActivity() {
 
     private fun handleShortcut(intent: Intent?) {
         if (intent?.getStringExtra(EXTRA_OPEN) == OPEN_RADAR) Shortcuts.openRadar = true
-        // Android opens the app this way when asked why it wants health data.
-        val action = intent?.action
-        if (action == "androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" || action == "android.intent.action.VIEW_PERMISSION_USAGE") {
-            Shortcuts.showHealthPrivacy = true
-        }
     }
 
     companion object {

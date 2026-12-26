@@ -56,7 +56,7 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.random.Random
 
-// The "Sea off Bowen" and "Sun" cards of the Weather tab, drawn as small live scenes.
+// The "Sea off Bowen" and "Sun" cards of the Weather tab.
 
 private val BOWEN_ZONE: ZoneId = ZoneId.of("Australia/Brisbane")
 
@@ -95,119 +95,30 @@ internal fun SeaCard(weather: Weather) {
     val sea = weather.sea ?: return
     val height = sea.waveHeightM
     val temp = sea.temp
-    val isDay = weather.current.isDay
-    val motion = rememberInfiniteTransition(label = "sea")
-    val phase by motion.animateFloat(0f, 1f, infiniteRepeatable(tween(7000, easing = LinearEasing)), label = "wave")
-    val roughness = ((height ?: 0.5) / 2.0).toFloat().coerceIn(0.18f, 1f)
-    val warm = (temp ?: 26.0) >= 27.0
 
     Card(title = "Sea off Bowen") {
-        Box(Modifier.fillMaxWidth().height(190.dp).clip(RoundedCornerShape(16.dp))) {
-            Canvas(Modifier.fillMaxSize()) {
-                val horizon = size.height * 0.46f
-                // Sky, with the sun by day or stars by night.
-                drawRect(
-                    Brush.verticalGradient(
-                        if (isDay) listOf(Color(0xFF5AA9EE), Color(0xFFCFE9FB)) else listOf(Color(0xFF060C1A), Color(0xFF1A2C4F)),
-                        endY = horizon,
-                    ),
-                    size = Size(size.width, horizon + 2f),
-                )
-                if (isDay) {
-                    val sun = Offset(size.width * 0.82f, size.height * 0.18f)
-                    drawCircle(Brush.radialGradient(listOf(Color(0xCCFFF3C4), Color.Transparent), center = sun, radius = 46.dp.toPx()), 46.dp.toPx(), sun)
-                    drawCircle(Color(0xFFFFF1B8), 13.dp.toPx(), sun)
-                } else {
-                    val random = Random(5)
-                    repeat(40) {
-                        drawCircle(
-                            Color.White.copy(alpha = 0.3f + 0.6f * random.nextFloat()),
-                            (0.6f + random.nextFloat()).dp.toPx() * 0.7f,
-                            Offset(random.nextFloat() * size.width, random.nextFloat() * horizon * 0.9f),
-                        )
-                    }
-                }
-
-                // Four bands of water, nearer ones lighter. Rougher seas make taller waves.
-                val colours = if (warm) {
-                    listOf(Color(0xFF17638F), Color(0xFF1C82AA), Color(0xFF26A0BD), Color(0xFF55C4D2))
-                } else {
-                    listOf(Color(0xFF1B4F8A), Color(0xFF2468AD), Color(0xFF2F7FD6), Color(0xFF5AA3EA))
-                }
-                fun surface(layer: Int, x: Float): Float {
-                    val base = horizon + (size.height - horizon) * (0.06f + layer * 0.24f)
-                    val amplitude = (size.height - horizon) * 0.13f * roughness * (0.7f + layer * 0.2f)
-                    val along = x / size.width * (1.4f + layer * 0.5f) + phase * (if (layer % 2 == 0) 1 else -1) + layer * 0.31f
-                    return base + sin(2 * PI * along).toFloat() * amplitude
-                }
-                for (layer in 0 until 4) {
-                    val path = Path()
-                    path.moveTo(0f, size.height)
-                    var x = 0f
-                    while (x <= size.width + 6f) {
-                        path.lineTo(x, surface(layer, x))
-                        x += 6f
-                    }
-                    path.lineTo(size.width, size.height)
-                    path.close()
-                    drawPath(path, colours[layer])
-
-                    // A little sailing boat rides the second band and leans with the swell.
-                    if (layer == 1) {
-                        val bx = size.width * 0.64f
-                        val by = surface(1, bx)
-                        val slope = (surface(1, bx + 8f) - surface(1, bx - 8f)) / 16f
-                        val u = 8.dp.toPx()
-                        rotate((atan(slope) * 180 / PI).toFloat(), pivot = Offset(bx, by)) {
-                            val hull = Path()
-                            hull.moveTo(bx - 1.7f * u, by - 0.35f * u)
-                            hull.lineTo(bx + 1.7f * u, by - 0.35f * u)
-                            hull.lineTo(bx + 1.1f * u, by + 0.35f * u)
-                            hull.lineTo(bx - 1.1f * u, by + 0.35f * u)
-                            hull.close()
-                            drawLine(Color(0xFFE8ECF1), Offset(bx, by - 0.35f * u), Offset(bx, by - 2.9f * u), strokeWidth = 1.5.dp.toPx())
-                            val sail = Path()
-                            sail.moveTo(bx + 0.15f * u, by - 2.8f * u)
-                            sail.lineTo(bx + 0.15f * u, by - 0.6f * u)
-                            sail.lineTo(bx + 1.5f * u, by - 0.6f * u)
-                            sail.close()
-                            drawPath(sail, Color.White)
-                            val jib = Path()
-                            jib.moveTo(bx - 0.15f * u, by - 2.4f * u)
-                            jib.lineTo(bx - 0.15f * u, by - 0.6f * u)
-                            jib.lineTo(bx - 1.1f * u, by - 0.6f * u)
-                            jib.close()
-                            drawPath(jib, Color(0xFFFFC857))
-                            drawPath(hull, Color(0xFFF2F4F7))
-                        }
-                    }
-                }
-            }
-            Column(Modifier.align(Alignment.TopStart).padding(14.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
                 Text(
                     temp?.let { String.format(Locale.US, "%.1f°", it) } ?: "–",
-                    color = Color.White,
+                    color = Palette.Text,
                     fontSize = 40.sp,
-                    fontWeight = FontWeight.Light,
                 )
-                Text("water temperature", color = Color.White.copy(alpha = 0.85f), fontSize = 12.sp)
+                Text("water temperature", color = Palette.Muted, fontSize = 12.sp)
             }
             if (height != null) {
                 Text(
                     seaState(height),
-                    color = Color.White,
+                    color = LocalAccent.current,
                     fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Bold,
                     modifier = Modifier
-                        .align(Alignment.BottomStart)
-                        .padding(12.dp)
                         .clip(RoundedCornerShape(50))
-                        .background(Color(0x99000000))
-                        .padding(horizontal = 12.dp, vertical = 5.dp),
+                        .background(LocalAccent.current.copy(alpha = 0.14f))
+                        .padding(horizontal = 12.dp, vertical = 6.dp),
                 )
             }
         }
-
         Spacer(Modifier.height(10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Tile("Waves", height?.let { String.format(Locale.US, "%.1f m", it) } ?: "–", height?.let { if (it < 0.5) "ankle to knee" else if (it < 1.25) "knee to chest" else "overhead" } ?: "", Modifier.weight(1f))
@@ -317,93 +228,49 @@ internal fun SunCard(weather: Weather?) {
     val tomorrow = weather?.daily?.getOrNull(1)
     val nextRise = tomorrow?.let { minutesOf(it.sunrise) } ?: rise
 
-    // How close to sunrise or sunset it is, for the colour of the sky: 1 at the moment, 0 an hour away.
-    val nearEdge = 1f - (minOf(abs(now - rise), abs(now - set)) / 55f).coerceIn(0f, 1f)
     val sky = sunFromBowen(now)
 
     Card(title = "Sun") {
-        Box(Modifier.fillMaxWidth().height(230.dp).clip(RoundedCornerShape(16.dp))) {
-            Canvas(Modifier.fillMaxSize()) {
-                val horizon = size.height * 0.76f
-                val pad = size.width * 0.09f
-                val lift = size.height * 0.40f
-                val top = lerp(if (up) Color(0xFF2F7FD6) else Color(0xFF050A16), Color(0xFF3A2F6B), nearEdge)
-                val low = lerp(if (up) Color(0xFFA9D6F7) else Color(0xFF14213F), Color(0xFFFF8A4C), nearEdge)
-                drawRect(Brush.verticalGradient(listOf(top, low), endY = horizon), size = Size(size.width, horizon))
-                // The ground below the horizon.
-                drawRect(Brush.verticalGradient(listOf(Color(0xFF10192B), Color(0xFF0B0F17)), startY = horizon), topLeft = Offset(0f, horizon), size = Size(size.width, size.height - horizon))
-
-                if (!up) {
-                    val random = Random(9)
-                    repeat(45) {
-                        drawCircle(
-                            Color.White.copy(alpha = (0.25f + 0.6f * random.nextFloat()) * (1f - nearEdge * 0.7f)),
-                            (0.6f + random.nextFloat()).dp.toPx() * 0.7f,
-                            Offset(random.nextFloat() * size.width, random.nextFloat() * horizon * 0.92f),
-                        )
-                    }
-                }
-
-                fun onArc(part: Float): Offset = Offset(pad + part * (size.width - 2 * pad), horizon - sin(PI * part).toFloat() * lift)
-                // The first and last hour of daylight, when the light is golden.
-                val golden = (60f / dayLength).coerceAtMost(0.5f)
-                for (band in listOf(0f to golden, 1f - golden to 1f)) {
-                    // A warm glow rising from the horizon, strongest at the ground.
-                    val glowTop = horizon - lift * 0.9f
-                    drawRect(
-                        Brush.verticalGradient(listOf(Color.Transparent, Color(0xFFFFC857).copy(alpha = 0.38f)), startY = glowTop, endY = horizon),
-                        topLeft = Offset(onArc(band.first).x, glowTop),
-                        size = Size(onArc(band.second).x - onArc(band.first).x, horizon - glowTop),
-                    )
-                }
-                // The whole day's path dashed, then the part already travelled in solid gold.
-                val whole = Path()
+        Text(
+            if (up) "Sets in ${span(set - now)}" else "Rises in ${span(if (now >= set) 1440 - now + nextRise else rise - now)}",
+            color = Palette.Text,
+            fontSize = 24.sp,
+            fontWeight = FontWeight.Bold,
+        )
+        Text(
+            if (sky[0] > 0) "${sky[0].roundToInt()}° up in the ${Live.compass(sky[1])}" else "Below the horizon",
+            color = Palette.Muted,
+            fontSize = 12.sp,
+        )
+        // The day's path as a thin arc: the part travelled in gold, the Sun where it is now.
+        Canvas(Modifier.fillMaxWidth().height(84.dp).padding(top = 12.dp)) {
+            val horizon = size.height - 4.dp.toPx()
+            val lift = size.height - 12.dp.toPx()
+            fun onArc(part: Float): Offset = Offset(part * size.width, horizon - sin(PI * part).toFloat() * lift)
+            val whole = Path()
+            for (step in 0..60) {
+                val point = onArc(step / 60f)
+                if (step == 0) whole.moveTo(point.x, point.y) else whole.lineTo(point.x, point.y)
+            }
+            drawPath(whole, Color.White.copy(alpha = 0.18f), style = Stroke(1.5.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 5.dp.toPx()))))
+            drawLine(Color.White.copy(alpha = 0.12f), Offset(0f, horizon), Offset(size.width, horizon), strokeWidth = 1.dp.toPx())
+            if (up) {
                 val done = Path()
+                val until = dayPart.coerceIn(0f, 1f)
                 for (step in 0..60) {
-                    val part = step / 60f
-                    val point = onArc(part)
-                    if (step == 0) whole.moveTo(point.x, point.y) else whole.lineTo(point.x, point.y)
-                    if (up && part <= dayPart) {
-                        if (step == 0) done.moveTo(point.x, point.y) else done.lineTo(point.x, point.y)
-                    }
+                    val point = onArc(until * step / 60f)
+                    if (step == 0) done.moveTo(point.x, point.y) else done.lineTo(point.x, point.y)
                 }
-                drawPath(whole, Color.White.copy(alpha = 0.45f), style = Stroke(2.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 6.dp.toPx()))))
-                drawLine(Color.White.copy(alpha = 0.35f), Offset(0f, horizon), Offset(size.width, horizon), strokeWidth = 1.5.dp.toPx())
-
-                if (up) {
-                    val sun = onArc(dayPart.coerceIn(0f, 1f))
-                    done.lineTo(sun.x, sun.y)
-                    drawPath(done, Color(0xFFFFC857), style = Stroke(4.dp.toPx(), cap = StrokeCap.Round))
-                    drawCircle(Brush.radialGradient(listOf(Color(0xDDFFE08A), Color.Transparent), center = sun, radius = 38.dp.toPx()), 38.dp.toPx(), sun)
-                    drawCircle(Color(0xFFFFF1B8), 12.dp.toPx(), sun)
-                } else {
-                    // At night the Sun is drawn under the horizon, on its way back to the east.
-                    val part = nightPart.coerceIn(0f, 1f)
-                    val sun = Offset(size.width - pad - part * (size.width - 2 * pad), horizon + sin(PI * part).toFloat() * (size.height - horizon) * 0.62f)
-                    drawCircle(Color(0xFFFFC857).copy(alpha = 0.35f), 9.dp.toPx(), sun)
-                }
-                drawCircle(Color.White, 3.5.dp.toPx(), onArc(0f))
-                drawCircle(Color.White, 3.5.dp.toPx(), onArc(1f))
-            }
-            Column(Modifier.align(Alignment.TopStart).padding(14.dp)) {
-                Text(
-                    if (up) "Sets in ${span(set - now)}" else "Rises in ${span(if (now >= set) 1440 - now + nextRise else rise - now)}",
-                    color = Color.White,
-                    fontSize = 22.sp,
-                    fontWeight = FontWeight.SemiBold,
-                )
-                Text(
-                    if (sky[0] > 0) "${sky[0].roundToInt()}° up in the ${Live.compass(sky[1])}" else "below the horizon",
-                    color = Color.White.copy(alpha = 0.85f),
-                    fontSize = 12.sp,
-                )
-            }
-            Row(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
-                Text("↑ ${Format.clock(today.sunrise)}", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                Text("${Format.clock(today.sunset)} ↓", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                drawPath(done, Color(0xFFFFC857), style = Stroke(3.dp.toPx(), cap = StrokeCap.Round))
+                val sun = onArc(until)
+                drawCircle(Color(0x33FFC857), 14.dp.toPx(), sun)
+                drawCircle(Color(0xFFFFD77A), 7.dp.toPx(), sun)
             }
         }
-
+        Row(Modifier.fillMaxWidth().padding(top = 6.dp)) {
+            Text("Sunrise ${Format.clock(today.sunrise)}", color = Palette.Muted, fontSize = 12.sp, modifier = Modifier.weight(1f))
+            Text("Sunset ${Format.clock(today.sunset)}", color = Palette.Muted, fontSize = 12.sp)
+        }
         Spacer(Modifier.height(10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Tile("Daylight", span(dayLength), if (up) "${(dayPart * 100).roundToInt()}% gone" else "", Modifier.weight(1f))
@@ -428,6 +295,5 @@ internal fun SunCard(weather: Weather?) {
                 Modifier.weight(1f),
             )
         }
-        Caption("The warm glow at each end marks the golden hours after sunrise and before sunset, when the light is soft.")
     }
 }

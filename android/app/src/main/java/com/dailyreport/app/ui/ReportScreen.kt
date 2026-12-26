@@ -1,9 +1,13 @@
 package com.dailyreport.app.ui
 
-import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -11,43 +15,44 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Tab
-import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.runtime.SideEffect
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.compositionLocalOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import com.dailyreport.app.widget.updateAllWidgets
-import androidx.compose.ui.unit.TextUnit
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.foundation.shape.CutCornerShape
-import androidx.compose.foundation.border
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -59,84 +64,82 @@ internal const val TAB_TODAY = 0
 internal const val TAB_WEATHER = 1
 internal const val TAB_NEWS = 2
 internal const val TAB_SPACE = 3
-/** Health holds the watch data and the water counter. */
-internal const val TAB_HEALTH = 4
-private val TABS = listOf("Today", "Weather", "News", "Space", "Health")
+internal const val TAB_WATER = 4
+private val TABS = listOf("Today", "Weather", "News", "Space", "Water")
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh: () -> Unit) {
     val pager = rememberPagerState(pageCount = { TABS.size })
     val scope = rememberCoroutineScope()
     val goTo: (Int) -> Unit = { page -> scope.launch { pager.animateScrollToPage(page) } }
 
+    // The accent follows the tab on screen.
+    LaunchedEffect(pager) {
+        snapshotFlow { pager.currentPage }.collect { TabAccents.current = TabAccents.all[it] }
+    }
+
     // Set when the radar widget is tapped: the map opens full screen over whichever tab is showing.
     if (Shortcuts.openRadar) BomdOutFullScreen(onClose = { Shortcuts.openRadar = false })
-    if (Shortcuts.showHealthPrivacy) HealthPrivacyDialog(onClose = { Shortcuts.showHealthPrivacy = false })
 
-    Column(Modifier.fillMaxSize().background(Palette.Background).safeDrawingPadding()) {
-        Header(report, error)
-        UpdateBanner()
-        TabRow(
-            selectedTabIndex = pager.currentPage,
-            containerColor = Palette.Background,
-            contentColor = Palette.Accent,
-        ) {
-            TABS.forEachIndexed { index, title ->
-                Tab(
-                    selected = pager.currentPage == index,
-                    onClick = { goTo(index) },
-                    selectedContentColor = Palette.Accent,
-                    unselectedContentColor = Palette.Muted,
-                ) {
-                    // Laid out by hand: the standard tab's side padding cut off "Weather" on a phone.
-                    Text(
-                        title,
-                        fontSize = 13.sp,
-                        softWrap = false,
-                        fontWeight = FontWeight.SemiBold,
-                        maxLines = 1,
-                        modifier = Modifier.padding(vertical = 14.dp),
-                    )
-                }
-            }
-        }
-        PullToRefreshBox(isRefreshing = refreshing, onRefresh = onRefresh, modifier = Modifier.fillMaxSize()) {
-            HorizontalPager(state = pager, modifier = Modifier.fillMaxSize(), verticalAlignment = Alignment.Top) { page ->
-                val scroll = rememberScrollState()
-                Column(
-                    Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 16.dp, vertical = 14.dp),
-                    verticalArrangement = Arrangement.spacedBy(14.dp),
-                ) {
-                    if (page == TAB_HEALTH) {
-                        // Health and water data live on the phone, so this works without a report.
-                        HealthTab()
-                    } else if (report == null) {
-                        Card {
-                            Text(
-                                if (refreshing) "Downloading the first report…" else "No report yet. Pull down to refresh.",
-                                color = Palette.Muted,
-                            )
-                        }
-                    } else {
-                        when (page) {
-                            TAB_TODAY -> TodayTab(report, goTo)
-                            TAB_WEATHER -> WeatherTab(report)
-                            TAB_SPACE -> SpaceTab(report)
-                            else -> NewsTab(report, scroll)
+    Box(Modifier.fillMaxSize().background(Palette.Background)) {
+        Column(Modifier.fillMaxSize().statusBarsPadding()) {
+            Header(report, error)
+            UpdateBanner()
+            PullToRefreshBox(isRefreshing = refreshing, onRefresh = onRefresh, modifier = Modifier.fillMaxSize()) {
+                HorizontalPager(
+                    state = pager,
+                    modifier = Modifier.fillMaxSize(),
+                    verticalAlignment = Alignment.Top,
+                    // The pages either side are built ahead of time, so a swipe never waits for one.
+                    beyondViewportPageCount = 1,
+                    key = { it },
+                ) { page ->
+                    CompositionLocalProvider(LocalAccent provides TabAccents.all[page]) {
+                        val scroll = rememberScrollState()
+                        Column(
+                            Modifier
+                                .fillMaxSize()
+                                .verticalScroll(scroll)
+                                .padding(horizontal = 16.dp)
+                                .padding(top = 6.dp, bottom = 120.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            if (page == TAB_WATER) {
+                                // The water log lives on the phone, so this works without a report.
+                                WaterTab()
+                            } else if (report == null) {
+                                Card {
+                                    Text(
+                                        if (refreshing) "Downloading the first report…" else "No report yet. Pull down to refresh.",
+                                        color = Palette.Muted,
+                                    )
+                                }
+                            } else {
+                                when (page) {
+                                    TAB_TODAY -> TodayTab(report, goTo)
+                                    TAB_WEATHER -> WeatherTab(report)
+                                    TAB_SPACE -> SpaceTab(report)
+                                    else -> NewsTab(report, scroll)
+                                }
+                            }
                         }
                     }
-                    Spacer(Modifier.height(8.dp))
                 }
             }
         }
+        TabBar(
+            selected = pager.currentPage,
+            onSelect = goTo,
+            modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+        )
     }
 }
 
 @Composable
 private fun Header(report: Report?, error: String?) {
-    Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 6.dp)) {
-        Text(Format.today(), color = Palette.Text, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+    Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 10.dp)) {
+        Text(Format.today(), color = Palette.Text, fontSize = 26.sp, fontWeight = FontWeight.Bold)
         Text("Updated ${Format.updated(report?.generatedAt)}", color = Palette.Muted, fontSize = 12.sp, modifier = Modifier.padding(top = 2.dp))
         if (report != null && Format.isStale(report.generatedAt)) {
             Notice("This report is more than ${Format.STALE_AFTER_HOURS} hours old.")
@@ -153,14 +156,112 @@ private fun Notice(text: String) {
         fontSize = 13.sp,
         modifier = Modifier
             .padding(top = 8.dp)
-            .clip(RoundedCornerShape(10.dp))
-            .background(Palette.Warm.copy(alpha = 0.12f))
+            .clip(RoundedCornerShape(12.dp))
+            .background(Palette.Warm.copy(alpha = 0.10f))
             .padding(horizontal = 10.dp, vertical = 6.dp),
     )
 }
 
+// ---------- The floating tab bar ----------
+
+@Composable
+private fun TabBar(selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
+    val shape = RoundedCornerShape(30.dp)
+    Row(
+        modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(Color(0xE6070709))
+            .border(1.dp, Palette.GlassEdge, shape)
+            .padding(6.dp),
+    ) {
+        TABS.forEachIndexed { index, title ->
+            val on = index == selected
+            val accent = TabAccents.all[index]
+            val tint by animateColorAsState(if (on) accent else Palette.Muted, label = "tab")
+            val fill by animateColorAsState(if (on) accent.copy(alpha = 0.14f) else Color.Transparent, label = "tabFill")
+            Column(
+                Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(24.dp))
+                    .background(fill)
+                    .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { onSelect(index) }
+                    .padding(vertical = 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Canvas(Modifier.size(22.dp)) { tabIcon(index, tint) }
+                Text(
+                    title,
+                    color = tint,
+                    fontSize = 10.sp,
+                    fontWeight = if (on) FontWeight.Bold else FontWeight.Normal,
+                    maxLines = 1,
+                    softWrap = false,
+                    modifier = Modifier.padding(top = 3.dp),
+                )
+            }
+        }
+    }
+}
+
+/** Simple line icons for the tabs, drawn to the size of the canvas. */
+private fun DrawScope.tabIcon(index: Int, color: Color) {
+    val w = size.width
+    val h = size.height
+    val line = Stroke(1.8.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
+    when (index) {
+        TAB_TODAY -> {
+            val c = Offset(w / 2, h / 2)
+            drawCircle(color, w * 0.2f, c, style = line)
+            for (i in 0 until 8) {
+                val a = Math.toRadians(i * 45.0)
+                val from = Offset(c.x + (kotlin.math.cos(a) * w * 0.32).toFloat(), c.y + (kotlin.math.sin(a) * h * 0.32).toFloat())
+                val to = Offset(c.x + (kotlin.math.cos(a) * w * 0.44).toFloat(), c.y + (kotlin.math.sin(a) * h * 0.44).toFloat())
+                drawLine(color, from, to, line.width, StrokeCap.Round)
+            }
+        }
+        TAB_WEATHER -> {
+            val p = Path()
+            p.moveTo(w * 0.24f, h * 0.76f)
+            p.lineTo(w * 0.78f, h * 0.76f)
+            p.arcTo(Rect(Offset(w * 0.78f, h * 0.60f), w * 0.16f), 90f, -200f, false)
+            p.arcTo(Rect(Offset(w * 0.52f, h * 0.46f), w * 0.22f), -25f, -155f, false)
+            p.arcTo(Rect(Offset(w * 0.26f, h * 0.62f), w * 0.14f), -80f, -190f, false)
+            p.close()
+            drawPath(p, color, style = line)
+        }
+        TAB_NEWS -> {
+            drawRoundRect(color, Offset(w * 0.14f, h * 0.18f), Size(w * 0.72f, h * 0.64f), androidx.compose.ui.geometry.CornerRadius(w * 0.1f), style = line)
+            drawLine(color, Offset(w * 0.30f, h * 0.38f), Offset(w * 0.70f, h * 0.38f), line.width, StrokeCap.Round)
+            drawLine(color, Offset(w * 0.30f, h * 0.52f), Offset(w * 0.70f, h * 0.52f), line.width, StrokeCap.Round)
+            drawLine(color, Offset(w * 0.30f, h * 0.66f), Offset(w * 0.54f, h * 0.66f), line.width, StrokeCap.Round)
+        }
+        TAB_SPACE -> {
+            val c = Offset(w / 2, h / 2)
+            drawCircle(color, w * 0.2f, c, style = line)
+            rotate(-22f, c) {
+                drawOval(color, Offset(w * 0.06f, h * 0.36f), Size(w * 0.88f, h * 0.28f), style = line)
+            }
+        }
+        else -> {
+            val p = Path()
+            p.moveTo(w * 0.5f, h * 0.12f)
+            p.cubicTo(w * 0.5f, h * 0.12f, w * 0.22f, h * 0.44f, w * 0.22f, h * 0.62f)
+            p.arcTo(Rect(Offset(w * 0.5f, h * 0.62f), w * 0.28f), 180f, -180f, false)
+            p.cubicTo(w * 0.78f, h * 0.44f, w * 0.5f, h * 0.12f, w * 0.5f, h * 0.12f)
+            p.close()
+            drawPath(p, color, style = line)
+        }
+    }
+}
+
 // ---------- Building blocks shared by every tab ----------
 
+private val CardShape = RoundedCornerShape(24.dp)
+private val CardSheen = Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.055f), Color.White.copy(alpha = 0.015f)))
+private val CardEdge = Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.13f), Color.White.copy(alpha = 0.035f)))
+
+/** A glass panel: near-black, a faint sheen from the top and a thin light edge. */
 @Composable
 internal fun Card(
     title: String? = null,
@@ -169,35 +270,40 @@ internal fun Card(
     onClick: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val accent = LocalAccent.current
     // Explanations inside a titled card stay hidden until its small "i" is tapped.
     val notes = remember { NoteHolder() }
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(22.dp))
+            .clip(CardShape)
             .background(Palette.Card)
-            .background(tint?.copy(alpha = 0.14f) ?: Color.Transparent)
+            .background(CardSheen)
+            .then(if (tint != null) Modifier.background(tint.copy(alpha = 0.10f)) else Modifier)
+            .border(1.dp, CardEdge, CardShape)
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .padding(18.dp),
     ) {
         if (title != null) {
             Row(Modifier.fillMaxWidth().padding(bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(6.dp).clip(CircleShape).background(tint ?: accent))
                 Text(
-                    title.uppercase(),
-                    color = Palette.Muted,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Medium,
-                    letterSpacing = 0.9.sp,
-                    modifier = Modifier.weight(1f),
+                    title,
+                    color = Palette.Text.copy(alpha = 0.9f),
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    modifier = Modifier.padding(start = 8.dp).weight(1f),
                 )
-                if (stale) Text("not updated last night", color = Palette.Warm, fontSize = 11.sp)
+                if (stale) Text("not updated", color = Palette.Warm, fontSize = 11.sp)
                 if (notes.has) {
                     Box(
                         Modifier
                             .padding(start = 8.dp)
                             .size(22.dp)
                             .clip(CircleShape)
-                            .background(if (notes.open) Palette.Accent else Palette.CardRaised)
+                            .background(if (notes.open) accent else Palette.GlassFill)
+                            .border(1.dp, if (notes.open) accent else Palette.GlassEdge, CircleShape)
                             .clickable { notes.open = !notes.open },
                         contentAlignment = Alignment.Center,
                     ) {
@@ -221,7 +327,7 @@ internal fun Unavailable() {
 internal fun Stat(label: String, value: String, modifier: Modifier = Modifier) {
     Column(modifier) {
         Text(label, color = Palette.Muted, fontSize = 11.sp, maxLines = 1)
-        Text(value, color = Palette.Text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+        Text(value, color = Palette.Text, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, modifier = Modifier.padding(top = 2.dp))
     }
 }
 
@@ -257,7 +363,7 @@ internal fun EnsoBadge(text: String, color: Color) {
     Text(
         text,
         color = Palette.Background,
-        fontSize = 16.sp,
+        fontSize = 15.sp,
         fontWeight = FontWeight.Bold,
         modifier = Modifier.clip(RoundedCornerShape(50)).background(color).padding(horizontal = 14.dp, vertical = 6.dp),
     )

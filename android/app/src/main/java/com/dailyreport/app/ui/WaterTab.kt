@@ -241,3 +241,11 @@ internal fun WaterSummaryCard(onClick: () -> Unit) {
         }
     }
 }
+
+/** The Water tab. Everything here is kept on the phone, so it works without a report. */
+@Composable
+internal fun WaterTab() {
+    val (water, change) = rememberWater()
+    WaterTodayCard(water, change)
+    WaterHistoryCards(water, change)
+}
