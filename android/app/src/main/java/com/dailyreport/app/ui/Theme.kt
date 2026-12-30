@@ -58,9 +58,10 @@ object Palette {
 
 /** Each tab has its own accent colour. */
 object TabAccents {
-    val Today = Color(0xFFFFD84D)
+    /** Today and News share one red (user's choice). */
+    val Today = Color(0xFFFF6B5E)
     val Weather = Color(0xFF4FC3F7)
-    val News = Color(0xFFFF6B5E)
+    val News = Today
     val Space = Color(0xFFA78BFA)
     val Water = Color(0xFF2DD4BF)
     /** The widgets' own red. It is separate, so changing a tab's colour leaves the widgets alone. */

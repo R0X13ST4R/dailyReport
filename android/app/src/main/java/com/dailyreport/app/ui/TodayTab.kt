@@ -13,7 +13,7 @@ internal fun TodayTab(report: Report, goTo: (Int) -> Unit, header: @Composable (
         header()
         if (weather != null) HourlyCard(weather, report.weather?.fetchedAt)
     }
-    BomdOutCard(mode = "cyclones", title = "BOM'D OUT cyclones", height = 380)
+    BomdOutCard(height = 380)
     MoonCard(report.moon?.data)
     HolidayCard(extras?.holiday)
     FactCard(extras?.fact)

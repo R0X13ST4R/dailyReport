@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
@@ -146,6 +147,26 @@ private fun DialsCard(weather: Weather) {
     }
 }
 
+private val TEMP_COLORS = listOf(
+    14.0 to Color(0xFF5AB4FF),
+    19.0 to Color(0xFF2DD4BF),
+    23.0 to Color(0xFF7BD389),
+    26.0 to Color(0xFFFFD84D),
+    29.0 to Color(0xFFFFA24A),
+    32.0 to Color(0xFFFF6A3D),
+    35.0 to Color(0xFFFF3B4E),
+)
+
+/** The colour for a temperature: blue when cool, through green and yellow, to red when hot. */
+private fun tempColor(temp: Double): Color {
+    val next = TEMP_COLORS.indexOfFirst { temp < it.first }
+    if (next == -1) return TEMP_COLORS.last().second
+    if (next == 0) return TEMP_COLORS.first().second
+    val (from, cool) = TEMP_COLORS[next - 1]
+    val (to, warm) = TEMP_COLORS[next]
+    return lerp(cool, warm, ((temp - from) / (to - from)).toFloat())
+}
+
 /** Hour-by-hour columns with the temperature drawn as one continuous curve through them. */
 @Composable
 internal fun HourlyCard(weather: Weather, fetchedAt: String?, rule: Boolean = true) {
@@ -179,9 +200,13 @@ internal fun HourlyCard(weather: Weather, fetchedAt: String?, rule: Boolean = tr
                     lineTo(x(0), size.height)
                     close()
                 }
-                drawPath(fill, Brush.verticalGradient(listOf(Palette.Warm.copy(alpha = 0.35f), Color.Transparent)))
-                drawPath(line, Palette.Warm, style = Stroke(3.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
-                temps.forEachIndexed { i, v -> drawCircle(Palette.Warm, 3.5.dp.toPx(), Offset(x(i), y(v))) }
+                // Each hour takes the colour of its own temperature, blending into the next.
+                val colors = temps.map { tempColor(it) }
+                val stops = colors.mapIndexed { i, color -> x(i) / size.width to color }.toTypedArray()
+                drawPath(fill, Brush.horizontalGradient(*stops), alpha = 0.35f)
+                drawPath(fill, Brush.verticalGradient(listOf(Color.Transparent, Palette.Background)))
+                drawPath(line, Brush.horizontalGradient(*stops), style = Stroke(3.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+                temps.forEachIndexed { i, v -> drawCircle(colors[i], 3.5.dp.toPx(), Offset(x(i), y(v))) }
             }
             Row {
                 hours.forEach { hour ->
@@ -201,7 +226,7 @@ internal fun HourlyCard(weather: Weather, fetchedAt: String?, rule: Boolean = tr
                 }
             }
         }
-        Caption("Swipe sideways to see more hours.")
+        Caption("Swipe sideways to see more hours. The line's colour follows the temperature, from blue when cool to red when hot.")
     }
 }
 
