@@ -151,15 +151,16 @@ private fun TopicBar(topics: List<String>, selected: String, compact: Boolean, o
     val accent = LocalAccent.current
     Column(Modifier.fillMaxWidth().background(Palette.Background)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()).padding(start = 10.dp)) {
+            Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()).padding(start = 13.dp)) {
                 topics.forEach { topic ->
                     val on = topic == selected
                     // The underline is as wide as its word.
-                    Column(Modifier.clickable { onSelect(topic) }.padding(horizontal = 10.dp).width(androidx.compose.foundation.layout.IntrinsicSize.Max)) {
+                    Column(Modifier.clickable { onSelect(topic) }.padding(horizontal = 7.dp).width(androidx.compose.foundation.layout.IntrinsicSize.Max)) {
                         Text(
                             topic,
                             color = if (on) Palette.Text else Palette.Muted,
-                            fontSize = 16.sp,
+                            // Small enough for all six topics to fit without scrolling.
+                            fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
                             softWrap = false,
@@ -180,7 +181,7 @@ private fun TopicBar(topics: List<String>, selected: String, compact: Boolean, o
 private fun LayoutButton(compact: Boolean, onClick: () -> Unit) {
     Box(
         Modifier.clickable(onClickLabel = if (compact) "Show as cards" else "Show as a compact list", onClick = onClick)
-            .padding(start = 12.dp, end = 20.dp, top = 12.dp, bottom = 12.dp),
+            .padding(start = 8.dp, end = 20.dp, top = 12.dp, bottom = 12.dp),
     ) {
         Canvas(Modifier.size(20.dp)) {
             val line = 1.8.dp.toPx()
