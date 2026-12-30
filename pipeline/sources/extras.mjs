@@ -1,11 +1,10 @@
-// Smaller daily extras: local wildlife, new and free games, deals, spaceflight news,
+// Smaller daily extras: new and free games, deals, spaceflight news,
 // on-this-day history, a fact, a trivia question and the next public holiday.
 // Each is fetched on its own; one failing leaves the others in place.
 
 import { fetchJson } from '../lib/http.mjs';
 import { decodeEntities } from '../lib/rss.mjs';
 
-const BOWEN = { latitude: -20.01, longitude: 148.25 };
 const TZ = 'Australia/Brisbane';
 
 /** Today's date in Bowen as { year, month, day } numbers and an ISO string. */
@@ -16,43 +15,6 @@ function bowenToday(now) {
 }
 
 const https = (url) => (typeof url === 'string' && url.startsWith('https://') ? url : null);
-
-// ---------- Wildlife near Bowen (iNaturalist) ----------
-
-async function wildlife() {
-  const params = new URLSearchParams({
-    lat: String(BOWEN.latitude),
-    lng: String(BOWEN.longitude),
-    radius: '30',
-    per_page: '30',
-    photos: 'true',
-    // Only photos their owners have openly licensed, so they can be shown with credit.
-    photo_licensed: 'true',
-    quality_grade: 'research',
-    order_by: 'observed_on',
-  });
-  const data = await fetchJson(`https://api.inaturalist.org/v1/observations?${params}`);
-  const seen = new Set();
-  const sightings = [];
-  for (const o of data.results ?? []) {
-    const photo = o.photos?.[0];
-    const name = o.taxon?.preferred_common_name ?? o.taxon?.name;
-    if (!photo?.url || !name || seen.has(name)) continue;
-    seen.add(name);
-    sightings.push({
-      name: name[0].toUpperCase() + name.slice(1),
-      scientific: o.taxon?.name ?? '',
-      group: o.taxon?.iconic_taxon_name ?? '',
-      date: o.observed_on ?? '',
-      place: o.place_guess ?? '',
-      image: https(photo.url.replace('/square.', '/medium.')),
-      credit: photo.attribution ?? '',
-      link: https(o.uri) ?? '',
-    });
-    if (sightings.length >= 10) break;
-  }
-  return { total: data.total_results ?? sightings.length, sightings };
-}
 
 // ---------- Games ----------
 
@@ -255,8 +217,7 @@ export async function getExtras(now = new Date()) {
     }
   };
 
-  const [animals, releases, giveaways, deals, news, history, dailyFact, question, holiday] = await Promise.all([
-    attempt('wildlife', wildlife),
+  const [releases, giveaways, deals, news, history, dailyFact, question, holiday] = await Promise.all([
     attempt('newGames', () => newGames(now)),
     attempt('freeGames', freeGames),
     attempt('gameDeals', gameDeals),
@@ -268,12 +229,11 @@ export async function getExtras(now = new Date()) {
     attempt('holiday', () => nextHoliday(today)),
   ]);
 
-  const parts = [animals, releases, giveaways, deals, news, history, dailyFact, question, holiday];
+  const parts = [releases, giveaways, deals, news, history, dailyFact, question, holiday];
   if (parts.every((p) => p == null)) throw new Error(`No extras available. ${errors.join('; ')}`);
 
   return {
     date: today.iso,
-    wildlife: animals,
     newGames: releases,
     freeGames: giveaways,
     gameDeals: deals,

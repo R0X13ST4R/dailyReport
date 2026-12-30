@@ -111,6 +111,7 @@ internal fun NewsTab(report: Report, modifier: Modifier, notices: @Composable ()
                 },
                 // Close together, so all seven show whole without scrolling.
                 gap = 7.dp,
+                splitFirst = true,
             )
         }
         item(key = "notices") {
@@ -141,13 +142,15 @@ internal fun NewsTab(report: Report, modifier: Modifier, notices: @Composable ()
 
 /**
  * A page's topics along its top, used by News and Weather. [gap] is the room either side of each word.
+ * [splitFirst] puts an upright line after the first topic, for one that covers all the others.
  */
 @Composable
-internal fun TopicBar(topics: List<String>, selected: String, onSelect: (String) -> Unit, gap: Dp = 10.dp) {
+internal fun TopicBar(topics: List<String>, selected: String, onSelect: (String) -> Unit, gap: Dp = 10.dp, splitFirst: Boolean = false) {
     val accent = LocalAccent.current
     Column(Modifier.fillMaxWidth().background(Palette.Background)) {
-        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp - gap)) {
-            topics.forEach { topic ->
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp - gap), verticalAlignment = Alignment.CenterVertically) {
+            topics.forEachIndexed { index, topic ->
+                if (splitFirst && index == 1) Box(Modifier.padding(horizontal = 3.dp).size(width = 1.dp, height = 18.dp).background(Palette.Outline))
                 val on = topic == selected
                 // The underline is as wide as its word.
                 Column(Modifier.clickable { onSelect(topic) }.padding(horizontal = gap).width(androidx.compose.foundation.layout.IntrinsicSize.Max)) {

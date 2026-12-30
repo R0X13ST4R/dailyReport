@@ -365,7 +365,6 @@ data class Fireball(
 @Serializable
 data class Extras(
     val date: String = "",
-    val wildlife: Wildlife? = null,
     val newGames: List<NewGame> = emptyList(),
     val freeGames: List<FreeGame> = emptyList(),
     val gameDeals: List<GameDeal> = emptyList(),
@@ -374,21 +373,6 @@ data class Extras(
     val fact: Fact? = null,
     val trivia: Trivia? = null,
     val holiday: Holiday? = null,
-)
-
-@Serializable
-data class Wildlife(val total: Int = 0, val sightings: List<Sighting> = emptyList())
-
-@Serializable
-data class Sighting(
-    val name: String = "",
-    val scientific: String = "",
-    val group: String = "",
-    val date: String = "",
-    val place: String = "",
-    val image: String? = null,
-    val credit: String = "",
-    val link: String = "",
 )
 
 @Serializable

@@ -49,7 +49,6 @@ import com.dailyreport.app.data.Headline
 import com.dailyreport.app.data.HistoryEvent
 import com.dailyreport.app.data.Holiday
 import com.dailyreport.app.data.Trivia
-import com.dailyreport.app.data.Wildlife
 import kotlinx.coroutines.delay
 import java.time.Instant
 import java.time.ZoneId
@@ -62,38 +61,7 @@ private fun Line() {
     Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.Track))
 }
 
-// ---------- Today tab: wildlife and daily fun ----------
-
-@Composable
-internal fun WildlifeCard(wildlife: Wildlife?) {
-    val sightings = wildlife?.sightings.orEmpty().filter { it.image != null }
-    if (sightings.isEmpty()) return
-    val uri = LocalUriHandler.current
-    Card(title = "Wildlife spotted near Bowen") {
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            sightings.forEach { sighting ->
-                Column(Modifier.width(168.dp).clickable(enabled = sighting.link.isNotEmpty()) { uri.openUri(sighting.link) }) {
-                    AsyncImage(
-                        model = sighting.image,
-                        contentDescription = sighting.name,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(14.dp)),
-                    )
-                    Text(sighting.name, color = Palette.Text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, modifier = Modifier.padding(top = 6.dp))
-                    Text(
-                        "${Format.shortDate(sighting.date)} · ${sighting.place.substringBefore(",")}",
-                        color = Palette.Muted,
-                        fontSize = 12.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(sighting.credit, color = Palette.Muted, fontSize = 9.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                }
-            }
-        }
-        Caption("Recent confirmed sightings within 30 km, recorded by people on iNaturalist. Swipe sideways; tap one for details.")
-    }
-}
+// ---------- Today tab: daily fun ----------
 
 @Composable
 internal fun HolidayCard(holiday: Holiday?) {
