@@ -124,14 +124,14 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
                                 .verticalScroll(scroll)
                                 .padding(horizontal = 20.dp)
                                 .padding(top = 6.dp, bottom = 150.dp),
-                            // With no panels, the gap is what separates one section from the next.
+                            // With no panels, this gap and each section's divider separate one section from the next.
                             verticalArrangement = Arrangement.spacedBy(34.dp),
                         ) {
                             if (page == TAB_WATER) {
                                 // The water log lives on the phone, so this works without a report.
                                 WaterTab(report)
                             } else if (report == null) {
-                                Card {
+                                Card(rule = false) {
                                     Text(
                                         if (refreshing) "Downloading the first report…" else "No report yet. Pull down to refresh.",
                                         color = Palette.Muted,
@@ -273,18 +273,36 @@ private fun DrawScope.tabIcon(index: Int, color: Color) {
 
 // ---------- Building blocks shared by every tab ----------
 
-/** One section of a page: a title and its content straight on the black, with no panel. [tint] colours the title's dot. */
+/**
+ * The divider that starts each section: a thin line across the page with a short thick bar at
+ * its left, in the tab's colour or [color].
+ */
+@Composable
+internal fun SectionRule(color: Color = LocalAccent.current) {
+    Canvas(Modifier.fillMaxWidth().padding(bottom = 16.dp).height(4.dp)) {
+        drawRect(Palette.Outline, size = Size(size.width, 1.dp.toPx()))
+        drawRect(color, size = Size(36.dp.toPx(), size.height))
+    }
+}
+
+/**
+ * One section of a page: a divider, a title and the content straight on the black, with no panel.
+ * [tint] colours the divider's bar. [rule] is off for content that belongs to the section above.
+ */
 @Composable
 internal fun Card(
     title: String? = null,
     stale: Boolean = false,
     tint: Color? = null,
     onClick: (() -> Unit)? = null,
+    rule: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val accent = LocalAccent.current
     // Explanations inside a titled card stay hidden until its small "i" is tapped.
     val notes = remember { NoteHolder() }
+    Column(Modifier.fillMaxWidth()) {
+    if (rule) SectionRule(tint ?: accent)
     Column(
         Modifier
             .fillMaxWidth()
@@ -292,14 +310,14 @@ internal fun Card(
     ) {
         if (title != null) {
             Row(Modifier.fillMaxWidth().padding(bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(6.dp).clip(CircleShape).background(tint ?: accent))
                 Text(
                     title,
                     color = Palette.Text,
-                    fontSize = 15.sp,
+                    fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
-                    modifier = Modifier.padding(start = 8.dp).weight(1f),
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
                 )
                 if (stale) Text("not updated", color = Palette.Warm, fontSize = 11.sp)
                 if (notes.has) {
@@ -321,6 +339,7 @@ internal fun Card(
         CompositionLocalProvider(LocalNotes provides if (title != null) notes else null) {
             content()
         }
+    }
     }
 }
 

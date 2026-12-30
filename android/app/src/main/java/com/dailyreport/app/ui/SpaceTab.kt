@@ -213,6 +213,7 @@ private fun LaunchesCard(launches: List<Launch>) {
     if (launches.isEmpty()) return
     val next = launches.first()
     Column(Modifier.fillMaxWidth()) {
+        SectionRule()
         Column(Modifier.fillMaxWidth().opens(next.link)) {
         if (next.image != null) {
             AsyncImage(

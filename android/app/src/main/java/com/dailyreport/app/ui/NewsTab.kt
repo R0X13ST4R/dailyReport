@@ -57,7 +57,10 @@ internal fun NewsTab(report: Report, @Suppress("UNUSED_PARAMETER") scroll: Scrol
     }
     groups.forEach { group -> key(group.id) {
         Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        SectionHeader(group.title, group.items.size)
+        Column {
+            SectionRule()
+            SectionHeader(group.title, group.items.size)
+        }
 
         // The first story with a picture leads the section with a large picture.
         val lead = group.items.firstOrNull { it.image != null }
@@ -96,9 +99,8 @@ internal fun NewsTab(report: Report, @Suppress("UNUSED_PARAMETER") scroll: Scrol
 /** A section's name, large, with how many stories it holds. */
 @Composable
 private fun SectionHeader(title: String, count: Int) {
-    Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.Bottom) {
-        Box(Modifier.size(width = 4.dp, height = 22.dp).clip(RoundedCornerShape(2.dp)).background(LocalAccent.current))
-        Text(title, color = Palette.Text, fontSize = 22.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 10.dp).weight(1f))
+    Row(Modifier.fillMaxWidth().padding(bottom = 2.dp), verticalAlignment = Alignment.Bottom) {
+        Text(title, color = Palette.Text, fontSize = 22.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
         Text("$count stories", color = Palette.Muted, fontSize = 12.sp, modifier = Modifier.padding(bottom = 3.dp))
     }
 }
@@ -109,7 +111,7 @@ private const val BATCH = 8
 @Composable
 private fun HeadlineList(items: List<Headline>) {
     if (items.isEmpty()) return
-    Card {
+    Card(rule = false) {
         items.forEachIndexed { index, item ->
             if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.Hairline))
             HeadlineRow(item)
