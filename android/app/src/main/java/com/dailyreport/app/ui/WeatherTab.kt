@@ -147,14 +147,14 @@ private fun DialsCard(weather: Weather) {
     }
 }
 
-/** The colour key of the 24-hour line. The user chose 20 as the lowest and 40 as the highest. */
+/** The colour key of the 24-hour line. The user chose 15 as the lowest and 40 as the highest. */
 private val TEMP_COLORS = listOf(
-    20.0 to Color(0xFF5AB4FF),
-    25.0 to Color(0xFF2DD4BF),
-    28.5 to Color(0xFF7BD389),
-    31.5 to Color(0xFFFFD84D),
-    34.5 to Color(0xFFFFA24A),
-    37.0 to Color(0xFFFF6A3D),
+    15.0 to Color(0xFF5AB4FF),
+    21.0 to Color(0xFF2DD4BF),
+    25.5 to Color(0xFF7BD389),
+    29.5 to Color(0xFFFFD84D),
+    33.0 to Color(0xFFFFA24A),
+    36.5 to Color(0xFFFF6A3D),
     40.0 to Color(0xFFFF3B4E),
 )
 
