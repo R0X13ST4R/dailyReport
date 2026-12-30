@@ -424,7 +424,7 @@ private fun ColumnScope.SummaryContent(report: Report?, size: DpSize) {
         WidgetText(
             "Updated ${Format.updated(report.generatedAt)}" + if (stale) " · out of date" else "",
             size = 10.sp,
-            color = if (stale) com.dailyreport.app.ui.TabAccents.Today else Palette.Muted,
+            color = if (stale) com.dailyreport.app.ui.TabAccents.Widget else Palette.Muted,
         )
     }
 }

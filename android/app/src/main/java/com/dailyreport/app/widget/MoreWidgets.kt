@@ -314,7 +314,7 @@ private fun ColumnScope.SpaceContent(space: Space?, size: DpSize) {
     if (size.isTall) {
         space.weather?.let {
             Spacer(GlanceModifier.height(4.dp))
-            WidgetText("Kp ${it.kp} · ${it.level}", size = 12.sp, color = if (it.kp >= 5) com.dailyreport.app.ui.TabAccents.Today else Palette.Muted)
+            WidgetText("Kp ${it.kp} · ${it.level}", size = 12.sp, color = if (it.kp >= 5) com.dailyreport.app.ui.TabAccents.Widget else Palette.Muted)
         }
         space.asteroids?.closest?.let {
             WidgetText("${it.name}: ${it.lunarDistances} Moon-distances", size = 12.sp, color = Palette.Muted)

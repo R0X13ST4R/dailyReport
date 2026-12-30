@@ -207,6 +207,6 @@ fun sparkline(points: List<EnsoPoint>, color: Color, width: Int = 320, height: I
     return bitmap
 }
 
-/** The El Nino colour on widgets: the Today red rather than the app's warm orange. */
+/** The El Nino colour on widgets: the widgets' red rather than the app's warm orange. */
 internal fun widgetEnso(status: String): androidx.compose.ui.graphics.Color =
-    if (status == "El Nino") com.dailyreport.app.ui.TabAccents.Today else Palette.enso(status)
+    if (status == "El Nino") com.dailyreport.app.ui.TabAccents.Widget else Palette.enso(status)

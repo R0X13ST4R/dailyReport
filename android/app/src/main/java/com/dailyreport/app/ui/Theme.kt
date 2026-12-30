@@ -46,7 +46,7 @@ object Palette {
     val Hairline = Color.White.copy(alpha = 0.10f)
     val Outline = Color.White.copy(alpha = 0.24f)
 
-    /** The accent of the tab on screen. Widgets, which have no tab, get Today's. */
+    /** The accent of the tab on screen. Widgets use TabAccents.Widget instead. */
     val Accent: Color get() = TabAccents.current
 
     fun enso(status: String): Color = when (status) {
@@ -58,11 +58,13 @@ object Palette {
 
 /** Each tab has its own accent colour. */
 object TabAccents {
-    val Today = Color(0xFFFF7A6B)
+    val Today = Color(0xFFFFD84D)
     val Weather = Color(0xFF4FC3F7)
-    val News = Color(0xFFFFB547)
+    val News = Color(0xFFFF6B5E)
     val Space = Color(0xFFA78BFA)
     val Water = Color(0xFF2DD4BF)
+    /** The widgets' own red. It is separate, so changing a tab's colour leaves the widgets alone. */
+    val Widget = Color(0xFFFF7A6B)
     /** In tab order. */
     val all = listOf(Today, Water, Weather, Space, News)
 
