@@ -48,6 +48,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
@@ -114,6 +115,8 @@ internal fun NewsTab(report: Report, modifier: Modifier, notices: @Composable ()
                     topic = it
                     scope.launch { list.scrollToItem(0) }
                 },
+                // Close together, so all seven show whole beside the layout button.
+                gap = 5.dp,
             ) {
                 LayoutButton(compact) {
                     compact = !compact
@@ -148,21 +151,23 @@ internal fun NewsTab(report: Report, modifier: Modifier, notices: @Composable ()
 
 // ---------- The topics ----------
 
-/** A page's topics along its top, used by News and Weather. [end] goes at the right-hand side. */
+/**
+ * A page's topics along its top, used by News and Weather. [gap] is the room either side of each
+ * word, and [end] goes at the right-hand side.
+ */
 @Composable
-internal fun TopicBar(topics: List<String>, selected: String, onSelect: (String) -> Unit, end: @Composable () -> Unit = {}) {
+internal fun TopicBar(topics: List<String>, selected: String, onSelect: (String) -> Unit, gap: Dp = 10.dp, end: @Composable () -> Unit = {}) {
     val accent = LocalAccent.current
     Column(Modifier.fillMaxWidth().background(Palette.Background)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()).padding(start = 13.dp)) {
+            Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()).padding(start = 20.dp - gap)) {
                 topics.forEach { topic ->
                     val on = topic == selected
                     // The underline is as wide as its word.
-                    Column(Modifier.clickable { onSelect(topic) }.padding(horizontal = 7.dp).width(androidx.compose.foundation.layout.IntrinsicSize.Max)) {
+                    Column(Modifier.clickable { onSelect(topic) }.padding(horizontal = gap).width(androidx.compose.foundation.layout.IntrinsicSize.Max)) {
                         Text(
                             topic,
                             color = if (on) Palette.Text else Palette.Muted,
-                            // Small enough for all seven topics to fit without scrolling.
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
