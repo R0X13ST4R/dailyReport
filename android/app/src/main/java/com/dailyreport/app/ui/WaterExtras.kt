@@ -156,7 +156,7 @@ internal fun NumbersCard(stats: WaterStats) {
 internal fun HeatCard(stats: WaterStats, todayMax: Double?) {
     val hot = stats.hotAverage
     val mild = stats.mildAverage
-    Card(title = "Water and the heat", tint = if ((todayMax ?: 0.0) >= WaterStats.HOT) Palette.Warm else null) {
+    Card(title = "Water and the heat") {
         if (todayMax != null && todayMax >= WaterStats.HOT) {
             Text("Hot one today: ${Format.degrees(todayMax)}", color = Palette.Warm, fontSize = 17.sp, fontWeight = FontWeight.Bold)
             Text("Add an extra bottle or two on top of your goal.", color = Palette.Muted, fontSize = 13.sp, modifier = Modifier.padding(bottom = 12.dp))

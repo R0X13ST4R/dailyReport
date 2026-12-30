@@ -70,7 +70,7 @@ internal fun WarningsCard(section: Section<Warnings>) {
     val data = section.data
     val uri = LocalUriHandler.current
     val active = data != null && data.relevantCount > 0
-    Card(title = "Bowen warnings & cyclones", stale = section.stale, tint = if (active) Palette.Alert else null) {
+    Card(title = "Bowen warnings & cyclones", stale = section.stale) {
         if (data == null) {
             Unavailable()
             return@Card

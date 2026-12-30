@@ -96,7 +96,7 @@ internal fun WaterTodayCard(water: WaterState, change: (() -> Unit) -> Unit) {
     val left = (water.goal - water.today).coerceAtLeast(0)
     val serves = (left + WaterStore.SERVE_ML - 1) / WaterStore.SERVE_ML
 
-    Card(title = "Water today", tint = if (fraction >= 1f) Palette.Calm else null) {
+    Card(title = "Water today") {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Picture(glass, "Drum filled to ${(fraction * 100).toInt()} percent", Modifier.size(width = 148.dp, height = 170.dp))
             Spacer(Modifier.width(16.dp))

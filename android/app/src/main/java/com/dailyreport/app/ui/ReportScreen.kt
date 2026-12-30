@@ -273,27 +273,20 @@ private fun DrawScope.tabIcon(index: Int, color: Color) {
 
 // ---------- Building blocks shared by every tab ----------
 
-/**
- * The divider that starts each section: a thin line across the page with a short thick bar at
- * its left, in the tab's colour or [color].
- */
+/** The divider that starts each section: a thin plain line across the page. */
 @Composable
-internal fun SectionRule(color: Color = LocalAccent.current) {
-    Canvas(Modifier.fillMaxWidth().padding(bottom = 16.dp).height(4.dp)) {
-        drawRect(Palette.Outline, size = Size(size.width, 1.dp.toPx()))
-        drawRect(color, size = Size(36.dp.toPx(), size.height))
-    }
+internal fun SectionRule() {
+    Box(Modifier.fillMaxWidth().padding(bottom = 18.dp).height(1.dp).background(Palette.Outline))
 }
 
 /**
  * One section of a page: a divider, a title and the content straight on the black, with no panel.
- * [tint] colours the divider's bar. [rule] is off for content that belongs to the section above.
+ * [rule] is off for content that belongs to the section above.
  */
 @Composable
 internal fun Card(
     title: String? = null,
     stale: Boolean = false,
-    tint: Color? = null,
     onClick: (() -> Unit)? = null,
     rule: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
@@ -302,7 +295,7 @@ internal fun Card(
     // Explanations inside a titled card stay hidden until its small "i" is tapped.
     val notes = remember { NoteHolder() }
     Column(Modifier.fillMaxWidth()) {
-    if (rule) SectionRule(tint ?: accent)
+    if (rule) SectionRule()
     Column(
         Modifier
             .fillMaxWidth()

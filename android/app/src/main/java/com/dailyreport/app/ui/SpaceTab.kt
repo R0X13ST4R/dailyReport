@@ -286,7 +286,7 @@ private fun CrewCard(crew: Crew) {
 @Composable
 private fun SpaceWeatherCard(weather: SpaceWeather) {
     val stormy = weather.kp >= 5
-    Card(title = "Space weather", tint = if (stormy) Palette.Warm else null) {
+    Card(title = "Space weather") {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("Kp ${Format.signed(weather.kp).removePrefix("+")}", color = Palette.Text, fontSize = 34.sp, fontWeight = FontWeight.Light)
             Spacer(Modifier.width(12.dp))
