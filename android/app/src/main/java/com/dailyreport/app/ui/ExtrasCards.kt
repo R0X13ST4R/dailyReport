@@ -210,12 +210,18 @@ internal fun NewGamesCard(games: List<NewGame>, rule: Boolean = true) {
                     model = game.image,
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
-                    modifier = Modifier.size(width = 116.dp, height = 44.dp).clip(RoundedCornerShape(8.dp)),
+                    modifier = Modifier.size(width = 98.dp, height = 37.dp).clip(RoundedCornerShape(8.dp)),
                 )
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
                     Text(game.title, color = Palette.Text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    Text("${game.liked}% liked it", color = Palette.Muted, fontSize = 12.sp, maxLines = 1)
+                    val players = when (game.players) {
+                        "single" -> " · Single-player"
+                        "multi" -> " · Multiplayer"
+                        "both" -> " · Single & multi"
+                        else -> ""
+                    }
+                    Text("${game.liked}% liked it$players", color = Palette.Muted, fontSize = 12.sp, maxLines = 1)
                 }
                 Spacer(Modifier.width(10.dp))
                 Column(horizontalAlignment = Alignment.End) {

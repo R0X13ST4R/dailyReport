@@ -37,12 +37,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
@@ -76,7 +73,7 @@ private fun topicName(id: String, title: String): String = when (id) {
 
 /**
  * The news as one long feed, in the manner of Reddit: topics along the top, which stay put, then
- * post after post with the newest first. Cards or a compact list, as the reader prefers.
+ * post after post with the newest first.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -100,9 +97,6 @@ internal fun NewsTab(report: Report, modifier: Modifier, notices: @Composable ()
     val shownTopic = if (topic in topics) topic else ALL
     val shown = remember(posts, shownTopic) { if (shownTopic == ALL) posts else posts.filter { it.topic == shownTopic } }
 
-    val settings = LocalContext.current.getSharedPreferences("news", Context.MODE_PRIVATE)
-    var compact by remember { mutableStateOf(settings.getBoolean("compact", false)) }
-
     val list = rememberLazyListState()
     val scope = rememberCoroutineScope()
 
@@ -115,14 +109,9 @@ internal fun NewsTab(report: Report, modifier: Modifier, notices: @Composable ()
                     topic = it
                     scope.launch { list.scrollToItem(0) }
                 },
-                // Close together, so all seven show whole beside the layout button.
-                gap = 5.dp,
-            ) {
-                LayoutButton(compact) {
-                    compact = !compact
-                    settings.edit().putBoolean("compact", compact).apply()
-                }
-            }
+                // Close together, so all seven show whole without scrolling.
+                gap = 7.dp,
+            )
         }
         item(key = "notices") {
             Column(Modifier.padding(horizontal = 20.dp)) {
@@ -140,9 +129,8 @@ internal fun NewsTab(report: Report, modifier: Modifier, notices: @Composable ()
                 }
             }
         } else {
-            items(shown, key = { it.story.link }, contentType = { if (compact) 0 else if (it.story.image != null) 1 else 2 }) { post ->
-                val label = if (shownTopic == ALL) post.topic else null
-                if (compact) CompactPost(post.story, label) else CardPost(post.story, label)
+            items(shown, key = { it.story.link }, contentType = { if (it.story.image != null) 1 else 2 }) { post ->
+                CardPost(post.story, if (shownTopic == ALL) post.topic else null)
                 Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.Hairline))
             }
         }
@@ -152,56 +140,31 @@ internal fun NewsTab(report: Report, modifier: Modifier, notices: @Composable ()
 // ---------- The topics ----------
 
 /**
- * A page's topics along its top, used by News and Weather. [gap] is the room either side of each
- * word, and [end] goes at the right-hand side.
+ * A page's topics along its top, used by News and Weather. [gap] is the room either side of each word.
  */
 @Composable
-internal fun TopicBar(topics: List<String>, selected: String, onSelect: (String) -> Unit, gap: Dp = 10.dp, end: @Composable () -> Unit = {}) {
+internal fun TopicBar(topics: List<String>, selected: String, onSelect: (String) -> Unit, gap: Dp = 10.dp) {
     val accent = LocalAccent.current
     Column(Modifier.fillMaxWidth().background(Palette.Background)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()).padding(start = 20.dp - gap)) {
-                topics.forEach { topic ->
-                    val on = topic == selected
-                    // The underline is as wide as its word.
-                    Column(Modifier.clickable { onSelect(topic) }.padding(horizontal = gap).width(androidx.compose.foundation.layout.IntrinsicSize.Max)) {
-                        Text(
-                            topic,
-                            color = if (on) Palette.Text else Palette.Muted,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.Bold,
-                            maxLines = 1,
-                            softWrap = false,
-                            modifier = Modifier.padding(top = 14.dp, bottom = 10.dp),
-                        )
-                        Box(Modifier.fillMaxWidth().height(3.dp).background(if (on) accent else Color.Transparent))
-                    }
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp - gap)) {
+            topics.forEach { topic ->
+                val on = topic == selected
+                // The underline is as wide as its word.
+                Column(Modifier.clickable { onSelect(topic) }.padding(horizontal = gap).width(androidx.compose.foundation.layout.IntrinsicSize.Max)) {
+                    Text(
+                        topic,
+                        color = if (on) Palette.Text else Palette.Muted,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        softWrap = false,
+                        modifier = Modifier.padding(top = 14.dp, bottom = 10.dp),
+                    )
+                    Box(Modifier.fillMaxWidth().height(3.dp).background(if (on) accent else Color.Transparent))
                 }
             }
-            end()
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.Outline))
-    }
-}
-
-/** Switches between cards and the compact list; the drawing shows what a tap changes to. */
-@Composable
-private fun LayoutButton(compact: Boolean, onClick: () -> Unit) {
-    Box(
-        Modifier.clickable(onClickLabel = if (compact) "Show as cards" else "Show as a compact list", onClick = onClick)
-            .padding(start = 8.dp, end = 20.dp, top = 12.dp, bottom = 12.dp),
-    ) {
-        Canvas(Modifier.size(20.dp)) {
-            val line = 1.8.dp.toPx()
-            if (compact) {
-                drawRoundRect(Palette.Muted, Offset(line, line), Size(size.width - 2 * line, size.height * 0.52f), CornerRadius(3.dp.toPx()), style = Stroke(line))
-                drawLine(Palette.Muted, Offset(line, size.height * 0.84f), Offset(size.width - line, size.height * 0.84f), line, StrokeCap.Round)
-            } else {
-                for (y in listOf(0.2f, 0.5f, 0.8f)) {
-                    drawLine(Palette.Muted, Offset(line, size.height * y), Offset(size.width - line, size.height * y), line, StrokeCap.Round)
-                }
-            }
-        }
     }
 }
 
@@ -291,36 +254,6 @@ private fun CardPost(item: Headline, topic: String?) {
                 drawLine(Palette.Muted, Offset(size.width - line, size.height - line), Offset(size.width - line, size.height * 0.62f), line, StrokeCap.Round)
             }
             Text("Share", color = Palette.Muted, fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 8.dp))
-        }
-    }
-}
-
-@Composable
-private fun CompactPost(item: Headline, topic: String?) {
-    Row(
-        Modifier.fillMaxWidth().clickable(onClick = openStory(item)).padding(horizontal = 20.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(
-                item.title,
-                color = if (readStories[item.link] == true) Palette.Muted else Palette.Text,
-                fontSize = 15.sp,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(
-                listOf(item.source, Format.ago(item.published), topic.orEmpty()).filter { it.isNotEmpty() }.joinToString(" · "),
-                color = Palette.Muted,
-                fontSize = 12.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(top = 4.dp),
-            )
-        }
-        if (item.image != null) {
-            Spacer(Modifier.width(12.dp))
-            Thumbnail(item)
         }
     }
 }

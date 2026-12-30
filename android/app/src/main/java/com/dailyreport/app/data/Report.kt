@@ -401,7 +401,10 @@ data class FreeGame(
     val link: String = "",
 )
 
-/** A popular game that came out lately. [liked] is the percentage of good reviews; [price] is in Australian dollars. */
+/**
+ * A popular game that came out lately. [liked] is the percentage of good reviews; [price] is in Australian dollars.
+ * [players] is "single", "multi", "both", or null when Steam does not say.
+ */
 @Serializable
 data class NewGame(
     val title: String = "",
@@ -409,6 +412,7 @@ data class NewGame(
     val liked: Int = 0,
     val reviews: Int = 0,
     val price: Double? = null,
+    val players: String? = null,
     val image: String? = null,
     val link: String = "",
 )

@@ -138,9 +138,36 @@ async function newGames(now) {
     });
   }
   if (!games.length) throw new Error('No new games could be read from Steam');
-  return games
+  const picked = games
     .sort((a, b) => b.reviews - a.reviews).slice(0, 10)
     .sort((a, b) => b.released.localeCompare(a.released));
+  const players = await playersOf(picked).catch(() => new Map());
+  return picked.map((game) => ({ ...game, players: players.get(steamId(game)) ?? null }));
+}
+
+const steamId = (game) => Number(game.link.match(/\/app\/(\d+)/)?.[1]);
+
+// Steam's category numbers: 2 is single-player; the rest are kinds of multiplayer and co-op.
+const MULTIPLAYER = [1, 9, 20, 27, 36, 37, 38, 39, 47, 48, 49];
+
+/** Whether each game is for one player, several, or both, by its Steam number. One request for all of them. */
+async function playersOf(games) {
+  const query = {
+    ids: games.map((game) => ({ appid: steamId(game) })),
+    context: { language: 'english', country_code: 'AU' },
+    data_request: { include_basic_info: true },
+  };
+  const data = await fetchJson(
+    `https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json=${encodeURIComponent(JSON.stringify(query))}`,
+  );
+  const found = new Map();
+  for (const item of data.response?.store_items ?? []) {
+    const kinds = item.categories?.supported_player_categoryids ?? [];
+    const single = kinds.includes(2);
+    const multi = kinds.some((id) => MULTIPLAYER.includes(id));
+    if (single || multi) found.set(item.appid, single && multi ? 'both' : single ? 'single' : 'multi');
+  }
+  return found;
 }
 
 // ---------- Space news ----------
