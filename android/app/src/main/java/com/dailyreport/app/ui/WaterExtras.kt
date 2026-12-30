@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -78,7 +77,7 @@ private fun Line(label: String, value: String, note: String = "") {
 
 @Composable
 private fun Hairline() {
-    Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.GlassEdge))
+    Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.Hairline))
 }
 
 // ---------- Your day ----------
@@ -252,9 +251,6 @@ internal fun BadgesCard(stats: WaterStats) {
                     Column(
                         Modifier
                             .weight(1f)
-                            .clip(RoundedCornerShape(16.dp))
-                            .background(if (badge.done) accent.copy(alpha = 0.10f) else Palette.GlassFill)
-                            .border(1.dp, if (badge.done) accent.copy(alpha = 0.4f) else Palette.GlassEdge, RoundedCornerShape(16.dp))
                             .padding(vertical = 12.dp, horizontal = 6.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
@@ -321,8 +317,8 @@ internal fun RemindersCard(water: WaterState, change: (() -> Unit) -> Unit) {
                     checkedTrackColor = accent,
                     checkedBorderColor = accent,
                     uncheckedThumbColor = Palette.Muted,
-                    uncheckedTrackColor = Palette.CardRaised,
-                    uncheckedBorderColor = Palette.GlassEdge,
+                    uncheckedTrackColor = Palette.Background,
+                    uncheckedBorderColor = Palette.Outline,
                 ),
             )
         }
@@ -358,8 +354,7 @@ private fun StepButton(label: String, onClick: () -> Unit) {
         Modifier
             .size(36.dp)
             .clip(CircleShape)
-            .background(Palette.GlassFill)
-            .border(1.dp, Palette.GlassEdge, CircleShape)
+            .border(1.dp, Palette.Outline, CircleShape)
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {

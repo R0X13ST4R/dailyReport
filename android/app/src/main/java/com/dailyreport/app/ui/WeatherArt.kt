@@ -90,7 +90,7 @@ private fun DrawScope.ring(fraction: Float, colors: List<Color>) {
     val stroke = 9.dp.toPx()
     val inset = stroke / 2
     val box = Size(size.width - stroke, size.height - stroke)
-    drawArc(Palette.CardRaised, 135f, 270f, false, Offset(inset, inset), box, style = Stroke(stroke, cap = StrokeCap.Round))
+    drawArc(Palette.Track, 135f, 270f, false, Offset(inset, inset), box, style = Stroke(stroke, cap = StrokeCap.Round))
     if (fraction > 0f) {
         drawArc(
             brush = Brush.linearGradient(colors, Offset(0f, size.height), Offset(size.width, size.height)),
@@ -128,7 +128,7 @@ internal fun WindDial(speed: Double?, degrees: Double?, direction: String, gust:
     Dial("Wind $direction", speed?.toInt()?.toString() ?: "–", "km/h · gusts ${gust?.toInt() ?: "–"}", modifier) {
         val centre = Offset(size.width / 2, size.height / 2)
         val radius = size.minDimension / 2 - 2.dp.toPx()
-        drawCircle(Palette.CardRaised, radius, centre, style = Stroke(3.dp.toPx()))
+        drawCircle(Palette.Track, radius, centre, style = Stroke(3.dp.toPx()))
         for (i in 0 until 8) {
             val angle = 2 * PI * i / 8
             val long = i % 2 == 0

@@ -30,7 +30,6 @@ import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
 import androidx.glance.appwidget.updateAll
-import androidx.glance.background
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Column
 import androidx.glance.layout.ColumnScope
@@ -43,7 +42,6 @@ import androidx.glance.layout.height
 import androidx.glance.layout.padding
 import androidx.glance.layout.size
 import androidx.glance.layout.width
-import androidx.glance.unit.ColorProvider
 import coil.imageLoader
 import coil.request.ImageRequest
 import com.dailyreport.app.art.Art
@@ -166,8 +164,6 @@ private fun ColumnScope.WaterContent(today: Int, goal: Int, week: List<Int>, str
                 size = 12.sp,
                 bold = true,
                 modifier = GlanceModifier
-                    .background(ColorProvider(Palette.CardRaised))
-                    .cornerRadius(12.dp)
                     .padding(horizontal = 12.dp, vertical = 8.dp)
                     .clickable(actionRunCallback<UndoWaterAction>()),
             )

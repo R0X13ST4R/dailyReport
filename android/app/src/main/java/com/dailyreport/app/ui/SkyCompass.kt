@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -201,7 +200,6 @@ internal fun SkyCompassCard(sky: SkyView, target: String?, onTarget: (String?) -
                     val d = r * (90 - alt.coerceIn(0.0, 90.0)) / 90
                     return Offset(c.x + (d * sin(a)).toFloat(), c.y - (d * cos(a)).toFloat())
                 }
-                drawCircle(Color.White.copy(alpha = 0.035f), r, c)
                 drawCircle(Color.White.copy(alpha = 0.16f), r, c, style = Stroke(1.5.dp.toPx()))
                 listOf(30.0, 60.0).forEach {
                     drawCircle(
@@ -302,21 +300,19 @@ internal fun InViewCard(sky: SkyView, target: String?, onTarget: (String?) -> Un
         }
         Text("${sky.label}. Tap one to point the compass at it.", color = Palette.Muted, fontSize = 12.sp, modifier = Modifier.padding(bottom = 4.dp))
         sky.inView.take(10).forEachIndexed { i, body ->
-            if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.GlassEdge))
+            if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.Hairline))
             val picked = body.name == target
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(if (picked) LocalAccent.current.copy(alpha = 0.10f) else Color.Transparent)
                     .clickable { onTarget(if (picked) null else body.name) }
-                    .padding(vertical = 8.dp, horizontal = 4.dp),
+                    .padding(vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(Modifier.size(10.dp).clip(CircleShape).background(colorOf(body)))
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(body.name, color = Palette.Text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                    Text(body.name, color = if (picked) LocalAccent.current else Palette.Text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
                     Text(body.note, color = Palette.Muted, fontSize = 11.sp, maxLines = 1)
                 }
                 Column(horizontalAlignment = Alignment.End) {

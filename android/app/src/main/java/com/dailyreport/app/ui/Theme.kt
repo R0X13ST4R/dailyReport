@@ -28,11 +28,12 @@ val AppFont = FontFamily(
     Font(R.font.adventor_bold, FontWeight.Bold),
 )
 
-/** The colours of the app: pure black (OLED) with faint glass panels. */
+/** The colours of the app: pure black (OLED) everywhere, with no panels behind anything. */
 object Palette {
     val Background = Color(0xFF000000)
-    val Card = Color(0xFF0D0D10)
-    val CardRaised = Color(0xFF18181D)
+
+    /** Only for thin lines and the unfilled part of bars and dials, never behind content. */
+    val Track = Color(0xFF1E1E24)
     val Text = Color(0xFFF2F2F5)
     val Muted = Color(0xFF8B8B96)
     val Warm = Color(0xFFFF9F5A)
@@ -41,9 +42,9 @@ object Palette {
     val Alert = Color(0xFFFF5A5F)
     val Rain = Color(0xFF5AB4FF)
 
-    /** Faint white used for glass fills and edges. */
-    val GlassFill = Color.White.copy(alpha = 0.045f)
-    val GlassEdge = Color.White.copy(alpha = 0.10f)
+    /** The line between rows, and the stronger outline around a button that has no fill. */
+    val Hairline = Color.White.copy(alpha = 0.10f)
+    val Outline = Color.White.copy(alpha = 0.24f)
 
     /** The accent of the tab on screen. Widgets, which have no tab, get Today's. */
     val Accent: Color get() = TabAccents.current
@@ -77,7 +78,9 @@ fun DailyReportTheme(content: @Composable () -> Unit) {
     val scheme = darkColorScheme(
         primary = TabAccents.Today,
         background = Palette.Background,
-        surface = Palette.Card,
+        surface = Palette.Background,
+        // The pull-to-refresh spinner sits on this one.
+        surfaceContainerHigh = Palette.Background,
         onBackground = Palette.Text,
         onSurface = Palette.Text,
         error = Palette.Alert,

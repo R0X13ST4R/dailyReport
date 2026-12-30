@@ -2,7 +2,6 @@ package com.dailyreport.app.ui
 
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -56,11 +55,11 @@ internal fun NewsTab(report: Report, @Suppress("UNUSED_PARAMETER") scroll: Scrol
     if (section?.stale == true) {
         Text("News was not updated last night.", color = Palette.Warm, fontSize = 12.sp)
     }
-    groups.forEachIndexed { index, group -> key(group.id) {
-        if (index > 0) Spacer(Modifier.height(14.dp))
+    groups.forEach { group -> key(group.id) {
+        Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         SectionHeader(group.title, group.items.size)
 
-        // The first story with a picture leads the section as a large card.
+        // The first story with a picture leads the section with a large picture.
         val lead = group.items.firstOrNull { it.image != null }
         val rest = group.items.filter { it !== lead }
         if (lead != null) LeadStory(lead)
@@ -77,11 +76,10 @@ internal fun NewsTab(report: Report, @Suppress("UNUSED_PARAMETER") scroll: Scrol
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(50))
-                    .background(LocalAccent.current.copy(alpha = 0.10f))
                     .clickable { shown = if (more) minOf(shown + BATCH, rest.size) else FIRST_BATCH }
                     .padding(vertical = 12.dp),
             )
+        }
         }
         // Games and the comic sit with the tech, games and 3D printing headlines.
         if (group.id == "tech") {
@@ -98,7 +96,7 @@ internal fun NewsTab(report: Report, @Suppress("UNUSED_PARAMETER") scroll: Scrol
 /** A section's name, large, with how many stories it holds. */
 @Composable
 private fun SectionHeader(title: String, count: Int) {
-    Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 4.dp), verticalAlignment = Alignment.Bottom) {
+    Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.Bottom) {
         Box(Modifier.size(width = 4.dp, height = 22.dp).clip(RoundedCornerShape(2.dp)).background(LocalAccent.current))
         Text(title, color = Palette.Text, fontSize = 22.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 10.dp).weight(1f))
         Text("$count stories", color = Palette.Muted, fontSize = 12.sp, modifier = Modifier.padding(bottom = 3.dp))
@@ -113,7 +111,7 @@ private fun HeadlineList(items: List<Headline>) {
     if (items.isEmpty()) return
     Card {
         items.forEachIndexed { index, item ->
-            if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.GlassEdge))
+            if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.Hairline))
             HeadlineRow(item)
         }
     }
@@ -125,18 +123,15 @@ private fun LeadStory(item: Headline) {
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(24.dp))
-            .background(Palette.Card)
-            .border(1.dp, Palette.GlassEdge, RoundedCornerShape(24.dp))
             .clickable { uri.openUri(item.link) },
     ) {
         AsyncImage(
             model = item.image,
             contentDescription = null,
             contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).background(Palette.CardRaised),
+            modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(14.dp)),
         )
-        Column(Modifier.padding(16.dp)) {
+        Column(Modifier.padding(top = 12.dp)) {
             Text(item.title, color = Palette.Text, fontSize = 19.sp, fontWeight = FontWeight.Bold, maxLines = 4, overflow = TextOverflow.Ellipsis)
             Spacer(Modifier.height(6.dp))
             Byline(item)
@@ -172,7 +167,7 @@ private fun Byline(item: Headline) {
     )
 }
 
-/** The story's picture, or a tile with the source's initials when the feed supplies none. */
+/** The story's picture, or the source's initials when the feed supplies none. */
 @Composable
 private fun Thumbnail(item: Headline) {
     val shape = RoundedCornerShape(12.dp)
@@ -181,11 +176,11 @@ private fun Thumbnail(item: Headline) {
             model = item.image,
             contentDescription = null,
             contentScale = ContentScale.Crop,
-            modifier = Modifier.size(width = 92.dp, height = 70.dp).clip(shape).background(Palette.CardRaised),
+            modifier = Modifier.size(width = 92.dp, height = 70.dp).clip(shape),
         )
     } else {
         Box(
-            Modifier.size(width = 92.dp, height = 70.dp).clip(shape).background(Palette.CardRaised),
+            Modifier.size(width = 92.dp, height = 70.dp).clip(shape),
             contentAlignment = Alignment.Center,
         ) {
             Text(

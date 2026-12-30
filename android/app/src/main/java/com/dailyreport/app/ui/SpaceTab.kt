@@ -110,7 +110,7 @@ private fun MoreLink(label: String, address: String) {
 
 @Composable
 private fun Divider() {
-    Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.CardRaised))
+    Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.Track))
 }
 
 @Composable
@@ -212,17 +212,17 @@ private fun IssCard(space: Space) {
 private fun LaunchesCard(launches: List<Launch>) {
     if (launches.isEmpty()) return
     val next = launches.first()
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Palette.Card)) {
+    Column(Modifier.fillMaxWidth()) {
         Column(Modifier.fillMaxWidth().opens(next.link)) {
         if (next.image != null) {
             AsyncImage(
                 model = next.image,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxWidth().aspectRatio(4f / 3f).background(Palette.CardRaised),
+                modifier = Modifier.fillMaxWidth().aspectRatio(4f / 3f).clip(RoundedCornerShape(14.dp)),
             )
         }
-        Column(Modifier.padding(16.dp)) {
+        Column(Modifier.padding(top = 12.dp)) {
             Text("NEXT ROCKET LAUNCH", color = Palette.Muted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
             Text(next.name, color = Palette.Text, fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 6.dp))
             Text("${next.provider} · ${next.rocket}", color = Palette.Muted, fontSize = 14.sp)
@@ -236,7 +236,7 @@ private fun LaunchesCard(launches: List<Launch>) {
             Text("${next.`when`} Bowen time · ${next.site}", color = Palette.Muted, fontSize = 13.sp)
             }
         }
-        Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp)) {
+        Column {
 
             launches.drop(1).forEach { launch ->
                 Spacer(Modifier.height(10.dp))

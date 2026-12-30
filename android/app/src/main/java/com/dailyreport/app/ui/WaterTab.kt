@@ -1,6 +1,7 @@
 package com.dailyreport.app.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -116,7 +117,7 @@ internal fun WaterTodayCard(water: WaterState, change: (() -> Unit) -> Unit) {
             Button("+ ${WaterStore.SERVE_ML} ml", Palette.Accent, Palette.Background, Modifier.weight(2f)) {
                 change { WaterStore.add(context, WaterStore.SERVE_ML) }
             }
-            Button("Undo", Palette.CardRaised, Palette.Text, Modifier.weight(1f)) {
+            Button("Undo", Palette.Background, Palette.Text, Modifier.weight(1f)) {
                 change { WaterStore.add(context, -WaterStore.SERVE_ML) }
             }
         }
@@ -206,7 +207,7 @@ internal fun GoalCard(water: WaterState, change: (() -> Unit) -> Unit) {
     val context = LocalContext.current
     Card(title = "Daily goal") {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Button("−", Palette.CardRaised, Palette.Text, Modifier.width(56.dp)) {
+            Button("−", Palette.Background, Palette.Text, Modifier.width(56.dp)) {
                 change { WaterStore.setGoal(context, water.goal - WaterStore.SERVE_ML) }
             }
             Text(
@@ -217,7 +218,7 @@ internal fun GoalCard(water: WaterState, change: (() -> Unit) -> Unit) {
                 textAlign = TextAlign.Center,
                 modifier = Modifier.weight(1f),
             )
-            Button("+", Palette.CardRaised, Palette.Text, Modifier.width(56.dp)) {
+            Button("+", Palette.Background, Palette.Text, Modifier.width(56.dp)) {
                 change { WaterStore.setGoal(context, water.goal + WaterStore.SERVE_ML) }
             }
         }
@@ -236,6 +237,8 @@ private fun Button(label: String, background: Color, textColor: Color, modifier:
         modifier = modifier
             .clip(RoundedCornerShape(16.dp))
             .background(background)
+            // A black button gets an outline, so it still reads as a button.
+            .then(if (background == Palette.Background) Modifier.border(1.dp, Palette.Outline, RoundedCornerShape(16.dp)) else Modifier)
             .clickable(onClick = onClick)
             .padding(vertical = 14.dp),
     )

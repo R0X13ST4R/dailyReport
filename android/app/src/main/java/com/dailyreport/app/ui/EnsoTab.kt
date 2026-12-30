@@ -97,7 +97,7 @@ private fun RegionsCard(enso: Enso) {
         enso.regions.forEach { region ->
             Row(Modifier.fillMaxWidth().padding(vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(region.name, color = Palette.Text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.width(72.dp))
-                Box(Modifier.weight(1f).height(14.dp).clip(RoundedCornerShape(7.dp)).background(Palette.CardRaised)) {
+                Box(Modifier.weight(1f).height(14.dp).clip(RoundedCornerShape(7.dp)).background(Palette.Track)) {
                     val fraction = (kotlin.math.abs(region.anom) / reach).toFloat().coerceIn(0.02f, 1f)
                     Box(
                         Modifier

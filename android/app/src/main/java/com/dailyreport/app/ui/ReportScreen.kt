@@ -122,9 +122,10 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
                                     if (away < 0.999f) drawContent()
                                 }
                                 .verticalScroll(scroll)
-                                .padding(horizontal = 16.dp)
-                                .padding(top = 6.dp, bottom = 120.dp),
-                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                                .padding(horizontal = 20.dp)
+                                .padding(top = 6.dp, bottom = 150.dp),
+                            // With no panels, the gap is what separates one section from the next.
+                            verticalArrangement = Arrangement.spacedBy(34.dp),
                         ) {
                             if (page == TAB_WATER) {
                                 // The water log lives on the phone, so this works without a report.
@@ -149,19 +150,20 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
                 }
             }
         }
-        // Content fades to black under the tab bar instead of showing through it.
-        Box(
-            Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .height(210.dp)
-                .background(Brush.verticalGradient(0f to Color.Transparent, 0.45f to Palette.Background.copy(alpha = 0.85f), 1f to Palette.Background)),
-        )
-        TabBar(
-            selected = pager.currentPage,
-            onSelect = goTo,
-            modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
-        )
+        // The page fades to black just above the tab bar, which is solid black to the screen's edges.
+        Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth()) {
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .height(72.dp)
+                    .background(Brush.verticalGradient(listOf(Color.Transparent, Palette.Background))),
+            )
+            TabBar(
+                selected = pager.currentPage,
+                onSelect = goTo,
+                modifier = Modifier.background(Palette.Background).navigationBarsPadding().padding(horizontal = 12.dp).padding(bottom = 6.dp),
+            )
+        }
     }
 }
 
@@ -183,37 +185,22 @@ private fun Notice(text: String) {
         text,
         color = Palette.Warm,
         fontSize = 13.sp,
-        modifier = Modifier
-            .padding(top = 8.dp)
-            .clip(RoundedCornerShape(12.dp))
-            .background(Palette.Warm.copy(alpha = 0.10f))
-            .padding(horizontal = 10.dp, vertical = 6.dp),
+        modifier = Modifier.padding(top = 6.dp),
     )
 }
 
-// ---------- The floating tab bar ----------
+// ---------- The tab bar ----------
 
 @Composable
 private fun TabBar(selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
-    val shape = RoundedCornerShape(30.dp)
-    Row(
-        modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(Color(0xFF0A0A0D))
-            .border(1.dp, Palette.GlassEdge, shape)
-            .padding(6.dp),
-    ) {
+    Row(modifier.fillMaxWidth()) {
         TABS.forEachIndexed { index, title ->
             val on = index == selected
             val accent = TabAccents.all[index]
             val tint by animateColorAsState(if (on) accent else Palette.Muted, label = "tab")
-            val fill by animateColorAsState(if (on) accent.copy(alpha = 0.14f) else Color.Transparent, label = "tabFill")
             Column(
                 Modifier
                     .weight(1f)
-                    .clip(RoundedCornerShape(24.dp))
-                    .background(fill)
                     .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { onSelect(index) }
                     .padding(vertical = 8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -286,11 +273,7 @@ private fun DrawScope.tabIcon(index: Int, color: Color) {
 
 // ---------- Building blocks shared by every tab ----------
 
-private val CardShape = RoundedCornerShape(24.dp)
-private val CardSheen = Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.055f), Color.White.copy(alpha = 0.015f)))
-private val CardEdge = Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.13f), Color.White.copy(alpha = 0.035f)))
-
-/** A glass panel: near-black, a faint sheen from the top and a thin light edge. */
+/** One section of a page: a title and its content straight on the black, with no panel. [tint] colours the title's dot. */
 @Composable
 internal fun Card(
     title: String? = null,
@@ -305,21 +288,15 @@ internal fun Card(
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(CardShape)
-            .background(Palette.Card)
-            .background(CardSheen)
-            .then(if (tint != null) Modifier.background(tint.copy(alpha = 0.10f)) else Modifier)
-            .border(1.dp, CardEdge, CardShape)
-            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-            .padding(18.dp),
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
     ) {
         if (title != null) {
             Row(Modifier.fillMaxWidth().padding(bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(6.dp).clip(CircleShape).background(tint ?: accent))
                 Text(
                     title,
-                    color = Palette.Text.copy(alpha = 0.9f),
-                    fontSize = 13.sp,
+                    color = Palette.Text,
+                    fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                     modifier = Modifier.padding(start = 8.dp).weight(1f),
@@ -331,8 +308,8 @@ internal fun Card(
                             .padding(start = 8.dp)
                             .size(22.dp)
                             .clip(CircleShape)
-                            .background(if (notes.open) accent else Palette.GlassFill)
-                            .border(1.dp, if (notes.open) accent else Palette.GlassEdge, CircleShape)
+                            .background(if (notes.open) accent else Palette.Background)
+                            .border(1.dp, if (notes.open) accent else Palette.Outline, CircleShape)
                             .clickable { notes.open = !notes.open },
                         contentAlignment = Alignment.Center,
                     ) {

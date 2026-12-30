@@ -67,7 +67,7 @@ import kotlin.math.floor
 
 @Composable
 private fun Line() {
-    Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.CardRaised))
+    Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.Track))
 }
 
 // ---------- Weather tab: air quality ----------
@@ -118,7 +118,7 @@ internal fun WildlifeCard(wildlife: Wildlife?) {
                         model = sighting.image,
                         contentDescription = sighting.name,
                         contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(14.dp)).background(Palette.CardRaised),
+                        modifier = Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(14.dp)),
                     )
                     Text(sighting.name, color = Palette.Text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, modifier = Modifier.padding(top = 6.dp))
                     Text(
@@ -176,22 +176,21 @@ internal fun TriviaCard(trivia: Trivia?) {
         Spacer(Modifier.height(10.dp))
         trivia.answers.forEachIndexed { i, answer ->
             val answered = picked >= 0
-            val background = when {
-                answered && i == trivia.correct -> Palette.Calm.copy(alpha = 0.30f)
-                answered && i == picked -> Palette.Alert.copy(alpha = 0.30f)
-                else -> Palette.CardRaised
+            val color = when {
+                answered && i == trivia.correct -> Palette.Calm
+                answered && i == picked -> Palette.Alert
+                answered -> Palette.Muted
+                else -> Palette.Text
             }
+            if (i > 0) Line()
             Text(
                 (if (answered && i == trivia.correct) "" else if (answered && i == picked) "" else "") + answer,
-                color = Palette.Text,
+                color = color,
                 fontSize = 15.sp,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 4.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(background)
                     .clickable(enabled = !answered) { picked = i }
-                    .padding(horizontal = 14.dp, vertical = 11.dp),
+                    .padding(vertical = 14.dp),
             )
         }
         if (picked >= 0) {
@@ -226,7 +225,7 @@ internal fun OnThisDayCard(events: List<HistoryEvent>) {
                         model = event.image,
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
-                        modifier = Modifier.size(72.dp).clip(RoundedCornerShape(12.dp)).background(Palette.CardRaised),
+                        modifier = Modifier.size(72.dp).clip(RoundedCornerShape(12.dp)),
                     )
                 }
             }
@@ -249,7 +248,7 @@ internal fun FreeGamesCard(games: List<FreeGame>) {
                         model = game.image,
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(12.dp)).background(Palette.CardRaised),
+                        modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(12.dp)),
                     )
                     Text(game.title, color = Palette.Text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 6.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -288,7 +287,7 @@ internal fun GameDealsCard(deals: List<GameDeal>) {
                     model = deal.image,
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
-                    modifier = Modifier.size(width = 96.dp, height = 44.dp).clip(RoundedCornerShape(8.dp)).background(Palette.CardRaised),
+                    modifier = Modifier.size(width = 96.dp, height = 44.dp).clip(RoundedCornerShape(8.dp)),
                 )
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {

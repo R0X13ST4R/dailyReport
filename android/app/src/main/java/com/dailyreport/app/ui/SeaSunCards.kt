@@ -6,7 +6,6 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,14 +16,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -60,11 +57,11 @@ import kotlin.random.Random
 
 private val BOWEN_ZONE: ZoneId = ZoneId.of("Australia/Brisbane")
 
-/** A small raised tile holding one figure and a word about it. */
+/** One figure and a word about it. */
 @Composable
 private fun Tile(label: String, value: String, note: String, modifier: Modifier = Modifier, extra: (@Composable () -> Unit)? = null) {
     Row(
-        modifier.clip(RoundedCornerShape(14.dp)).background(Palette.CardRaised).padding(horizontal = 12.dp, vertical = 10.dp),
+        modifier.padding(vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
@@ -112,21 +109,17 @@ internal fun SeaCard(weather: Weather) {
                     color = LocalAccent.current,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(50))
-                        .background(LocalAccent.current.copy(alpha = 0.14f))
-                        .padding(horizontal = 12.dp, vertical = 6.dp),
                 )
             }
         }
         Spacer(Modifier.height(10.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Tile("Waves", height?.let { String.format(Locale.US, "%.1f m", it) } ?: "–", height?.let { if (it < 0.5) "ankle to knee" else if (it < 1.25) "knee to chest" else "overhead" } ?: "", Modifier.weight(1f))
             val period = sea.wavePeriodS
             Tile("Between waves", period?.let { "${it.roundToInt()} s" } ?: "–", period?.let { if (it < 6) "short chop" else if (it < 10) "wind swell" else "long swell" } ?: "", Modifier.weight(1f))
         }
         Spacer(Modifier.height(8.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             val bearing = COMPASS_POINTS.indexOf(sea.waveDir).takeIf { it >= 0 }?.let { it * 22.5f }
             Tile("Waves from", sea.waveDir ?: "–", "", Modifier.weight(1f)) {
                 if (bearing != null) {
@@ -272,12 +265,12 @@ internal fun SunCard(weather: Weather?) {
             Text("Sunset ${Format.clock(today.sunset)}", color = Palette.Muted, fontSize = 12.sp)
         }
         Spacer(Modifier.height(10.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Tile("Daylight", span(dayLength), if (up) "${(dayPart * 100).roundToInt()}% gone" else "", Modifier.weight(1f))
             Tile("Highest at", clockOf(noon), "${sunFromBowen(noon)[0].roundToInt()}° up", Modifier.weight(1f))
         }
         Spacer(Modifier.height(8.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Tile("Golden hour", clockOf(set - 60), "evening, until sunset", Modifier.weight(1f))
             val change = tomorrow?.let { day ->
                 val r = minutesOf(day.sunrise)

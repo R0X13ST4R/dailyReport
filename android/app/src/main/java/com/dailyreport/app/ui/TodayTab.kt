@@ -11,7 +11,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.dailyreport.app.data.Report
 
-/** The at-a-glance page: one compact card per section, each opening its own tab when tapped. */
+/** The at-a-glance page: one compact section per topic; tapping one opens its tab. */
 @Composable
 internal fun TodayTab(report: Report, goTo: (Int) -> Unit) {
     val weather = report.weather?.data
@@ -28,7 +28,7 @@ internal fun TodayTab(report: Report, goTo: (Int) -> Unit) {
     if (top.isNotEmpty()) {
         Card(title = "Top headlines", stale = report.news?.stale ?: false) {
             top.forEachIndexed { index, item ->
-                if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.CardRaised))
+                if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.Hairline))
                 HeadlineRow(item)
             }
             Text("More in the News tab", color = Palette.Accent, fontSize = 13.sp)

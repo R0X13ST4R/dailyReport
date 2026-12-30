@@ -81,7 +81,7 @@ fun rememberReport(context: Context, initial: Report?): Report? {
     return produceState(initial, version) { value = loadReport(context) }.value
 }
 
-/** Dark rounded panel shared by every widget; tapping it opens the app. */
+/** Pure black panel shared by every widget; tapping it opens the app. */
 @Composable
 fun WidgetFrame(
     compact: Boolean = false,
@@ -91,7 +91,7 @@ fun WidgetFrame(
     Column(
         modifier = GlanceModifier
             .fillMaxSize()
-            .background(ImageProvider(R.drawable.widget_glass))
+            .background(ImageProvider(R.drawable.widget_black))
             .cornerRadius(24.dp)
             .padding(if (compact) 8.dp else 12.dp)
             .clickable(onClick),

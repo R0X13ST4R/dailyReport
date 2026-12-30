@@ -85,12 +85,12 @@ private fun openWater(context: Context): Action = actionStartActivity(
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
 )
 
-/** A rounded pill button. */
+/** A button: a coloured pill, or just its word on the black when not [filled]. */
 @Composable
 private fun Pill(label: String, filled: Boolean, action: Action, modifier: GlanceModifier = GlanceModifier) {
     Box(
         modifier
-            .background(ColorProvider(if (filled) ACCENT else Palette.CardRaised))
+            .background(ColorProvider(if (filled) ACCENT else Palette.Background))
             .cornerRadius(18.dp)
             .padding(horizontal = 14.dp, vertical = 8.dp)
             .clickable(action),

@@ -70,7 +70,7 @@ class RadarWidget : GlanceAppWidget() {
             Box(
                 modifier = GlanceModifier
                     .fillMaxSize()
-                    .background(ImageProvider(com.dailyreport.app.R.drawable.widget_glass))
+                    .background(ImageProvider(com.dailyreport.app.R.drawable.widget_black))
                     .cornerRadius(24.dp)
                     .clickable(open),
                 contentAlignment = Alignment.BottomStart,
@@ -86,7 +86,7 @@ class RadarWidget : GlanceAppWidget() {
                 Column(
                     GlanceModifier
                         .fillMaxWidth()
-                        .background(ColorProvider(Color(0xC7000000)))
+                        .background(ColorProvider(Color(0xFF000000)))
                         .padding(horizontal = 10.dp, vertical = if (tiny) 2.dp else 5.dp),
                 ) {
                     when {

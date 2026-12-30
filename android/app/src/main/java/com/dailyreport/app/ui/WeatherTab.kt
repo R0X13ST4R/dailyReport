@@ -1,7 +1,6 @@
 package com.dailyreport.app.ui
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
@@ -14,13 +13,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -158,8 +155,6 @@ private fun HourlyCard(weather: Weather) {
                     Column(
                         Modifier
                             .width(column)
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(if (hour.isDay) Color.Transparent else Color.White.copy(alpha = 0.04f))
                             .padding(vertical = 4.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
@@ -173,7 +168,7 @@ private fun HourlyCard(weather: Weather) {
                 }
             }
         }
-        Caption("Swipe sideways. Shaded hours are after dark.")
+        Caption("Swipe sideways to see more hours.")
     }
 }
 
@@ -200,7 +195,7 @@ private fun ForecastCard(weather: Weather) {
                     val from = (((day.min ?: weekLow) - weekLow) / (weekHigh - weekLow)).toFloat()
                     val to = (((day.max ?: weekHigh) - weekLow) / (weekHigh - weekLow)).toFloat()
                     val mid = size.height / 2
-                    drawLine(Palette.CardRaised, Offset(0f, mid), Offset(size.width, mid), size.height, StrokeCap.Round)
+                    drawLine(Palette.Track, Offset(0f, mid), Offset(size.width, mid), size.height, StrokeCap.Round)
                     drawLine(
                         Brush.horizontalGradient(listOf(Palette.Cool, Color(0xFFFFD257), Palette.Warm)),
                         Offset(size.width * from, mid),

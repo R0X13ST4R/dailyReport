@@ -68,7 +68,7 @@ internal fun BomdOutCard(mode: String? = null, title: String = "BOM'D OUT live r
                 .fillMaxWidth()
                 .height(height.dp)
                 .clip(RoundedCornerShape(14.dp))
-                .background(Palette.CardRaised)
+                .background(Palette.Background)
                 .onGloballyPositioned {
                     val box = it.boundsInWindow()
                     onScreen = box.bottom > 0f && box.top < screenHeight && box.height > 0f
