@@ -37,6 +37,14 @@ object Format {
     fun updated(iso: String?): String =
         instant(iso)?.atZone(BOWEN)?.format(UPDATED) ?: "never"
 
+    /** The next 24 hours of a forecast fetched at [fetchedAt], without the hours that have gone by since. */
+    fun nextHours(hours: List<HourForecast>, fetchedAt: String?): List<HourForecast> {
+        val fetched = instant(fetchedAt) ?: return hours.take(24)
+        // The list starts at the hour it was fetched in, so count whole clock hours, not elapsed time.
+        val gone = Instant.now().epochSecond / 3600 - fetched.epochSecond / 3600
+        return hours.drop(gone.coerceIn(0L, hours.size.toLong()).toInt()).take(24)
+    }
+
     fun hoursSince(iso: String?): Long? =
         instant(iso)?.let { Duration.between(it, Instant.now()).toHours() }
 

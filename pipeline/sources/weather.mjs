@@ -83,27 +83,6 @@ async function getSea() {
   }
 }
 
-// Air quality for Bowen. Optional: the weather section still builds if this fails.
-async function getAir() {
-  try {
-    const params = new URLSearchParams({
-      latitude: String(LOCATION.latitude),
-      longitude: String(LOCATION.longitude),
-      timezone: LOCATION.timezone,
-      current: 'pm2_5,pm10,us_aqi,dust',
-    });
-    const data = await fetchJson(`https://air-quality-api.open-meteo.com/v1/air-quality?${params}`, { retries: 1 });
-    const c = data.current;
-    if (!c || c.us_aqi == null) return null;
-    const aqi = Math.round(c.us_aqi);
-    const label =
-      aqi <= 50 ? 'Good' : aqi <= 100 ? 'Moderate' : aqi <= 150 ? 'Unhealthy for sensitive people' : aqi <= 200 ? 'Unhealthy' : 'Very unhealthy';
-    return { aqi, label, pm25: c.pm2_5 ?? null, pm10: c.pm10 ?? null, dust: c.dust ?? null };
-  } catch {
-    return null;
-  }
-}
-
 export async function getWeather() {
   const params = new URLSearchParams({
     latitude: String(LOCATION.latitude),
@@ -116,12 +95,12 @@ export async function getWeather() {
       'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,uv_index_max,sunrise,sunset,wind_speed_10m_max,wind_gusts_10m_max',
     past_days: String(PAST_DAYS),
     forecast_days: '7',
-    forecast_hours: '24',
+    // Two days, so the app still has a full 24 hours to show late in the day.
+    forecast_hours: '48',
   });
-  const [data, sea, air] = await Promise.all([
+  const [data, sea] = await Promise.all([
     fetchJson(`https://api.open-meteo.com/v1/forecast?${params}`),
     getSea(),
-    getAir(),
   ]);
   const c = data.current;
   const d = data.daily;
@@ -190,6 +169,5 @@ export async function getWeather() {
     daily,
     rain,
     sea,
-    air,
   };
 }

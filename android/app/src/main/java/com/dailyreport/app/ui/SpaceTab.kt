@@ -58,13 +58,13 @@ internal fun SpaceTab(report: Report) {
         return
     }
     if (section?.stale == true) Text("Space data was not updated last night.", color = Palette.Warm, fontSize = 12.sp)
-    // Order chosen by the user.
-    SkyTonightCard(space)
+    // Order chosen by the user: the compass and its list, then the planets.
     // The compass and the list share one choice: tap a sight in the list to get an arrow to it.
     val sky = rememberSkyView()
     var target by rememberSaveable { mutableStateOf<String?>(null) }
     SkyCompassCard(sky, target) { target = it }
     InViewCard(sky, target) { target = it }
+    SkyTonightCard(space)
     LaunchesCard(space.launches.filterNot { Format.isPast(it.net) })
     ShowersCard(space)
     space.weather?.let { SpaceWeatherCard(it) }

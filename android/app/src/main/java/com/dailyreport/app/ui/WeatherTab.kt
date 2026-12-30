@@ -52,12 +52,11 @@ internal fun WeatherTab(report: Report) {
     } else {
         if (section?.stale == true) Text("Weather was not updated last night.", color = Palette.Warm, fontSize = 12.sp)
         DialsCard(weather)
-        AirCard(weather.air)
     }
     MoonCard(moon)
     BomdOutCard(mode = "cyclones", title = "BOM'D OUT cyclones", height = 420)
     if (weather != null) {
-        HourlyCard(weather)
+        HourlyCard(weather, section?.fetchedAt)
         ForecastCard(weather)
         RainCard(weather)
         SeaCard(weather)
@@ -115,8 +114,8 @@ private fun DialsCard(weather: Weather) {
 
 /** Hour-by-hour columns with the temperature drawn as one continuous curve through them. */
 @Composable
-private fun HourlyCard(weather: Weather) {
-    val hours = weather.hourly
+internal fun HourlyCard(weather: Weather, fetchedAt: String?) {
+    val hours = Format.nextHours(weather.hourly, fetchedAt)
     if (hours.size < 2) return
     val temps = hours.map { it.temp ?: 0.0 }
     val low = temps.min()

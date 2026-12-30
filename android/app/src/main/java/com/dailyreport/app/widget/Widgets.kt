@@ -57,7 +57,7 @@ class WeatherWidget : GlanceAppWidget() {
         provideContent {
             val report = rememberReport(context, first)
             val size = LocalSize.current
-            WidgetFrame(compact = size.tiny || size.short) { WeatherContent(report?.weather?.data, size) }
+            WidgetFrame(compact = size.tiny || size.short) { WeatherContent(report?.weather?.let { s -> s.data?.let { it.copy(hourly = Format.nextHours(it.hourly, s.fetchedAt)) } }, size) }
         }
     }
 }

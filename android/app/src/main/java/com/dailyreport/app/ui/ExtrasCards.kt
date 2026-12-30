@@ -45,7 +45,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.BoxWithConstraints
 import coil.compose.AsyncImage
-import com.dailyreport.app.data.AirQuality
 import com.dailyreport.app.data.Comic
 import com.dailyreport.app.data.Extras
 import com.dailyreport.app.data.Fact
@@ -68,39 +67,6 @@ import kotlin.math.floor
 @Composable
 private fun Line() {
     Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.Track))
-}
-
-// ---------- Weather tab: air quality ----------
-
-@Composable
-internal fun AirCard(air: AirQuality?) {
-    if (air == null) return
-    val color = when {
-        air.aqi <= 50 -> Palette.Calm
-        air.aqi <= 100 -> Color(0xFFFFD257)
-        air.aqi <= 150 -> Palette.Warm
-        else -> Palette.Alert
-    }
-    Card(title = "Air quality") {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("${air.aqi}", color = Palette.Text, fontSize = 40.sp, fontWeight = FontWeight.Light)
-            Spacer(Modifier.width(12.dp))
-            Text(
-                air.label,
-                color = Palette.Background,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.clip(RoundedCornerShape(50)).background(color).padding(horizontal = 12.dp, vertical = 5.dp),
-            )
-        }
-        Spacer(Modifier.height(8.dp))
-        StatRow(
-            "Fine particles (PM2.5)" to (air.pm25?.let { String.format(Locale.US, "%.1f µg/m³", it) } ?: "–"),
-            "Coarse (PM10)" to (air.pm10?.let { String.format(Locale.US, "%.1f µg/m³", it) } ?: "–"),
-            "Dust" to (air.dust?.let { String.format(Locale.US, "%.0f µg/m³", it) } ?: "–"),
-        )
-        Caption("Air quality index: 0 to 50 is good, over 100 is unhealthy for sensitive people. Smoke from cane fires and bushfires shows up as fine particles. A model estimate, not a local monitor.")
-    }
 }
 
 // ---------- Today tab: wildlife and daily fun ----------

@@ -15,6 +15,8 @@ import com.dailyreport.app.data.Report
 @Composable
 internal fun TodayTab(report: Report, goTo: (Int) -> Unit) {
     val weather = report.weather?.data
+    // The next 24 hours come first (user's choice).
+    if (weather != null) HourlyCard(weather, report.weather?.fetchedAt)
     // The BOM'D OUT cyclone map replaces the old warnings list (user's choice).
     BomdOutCard(mode = "cyclones", title = "BOM'D OUT cyclones", height = 380)
     if (weather != null) {

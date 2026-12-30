@@ -34,16 +34,6 @@ data class Weather(
     val daily: List<DayForecast> = emptyList(),
     val rain: RainTotals? = null,
     val sea: Sea? = null,
-    val air: AirQuality? = null,
-)
-
-@Serializable
-data class AirQuality(
-    val aqi: Int = 0,
-    val label: String = "",
-    val pm25: Double? = null,
-    val pm10: Double? = null,
-    val dust: Double? = null,
 )
 
 @Serializable
