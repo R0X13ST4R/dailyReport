@@ -40,7 +40,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.BoxWithConstraints
 import coil.compose.AsyncImage
-import com.dailyreport.app.data.Comic
 import com.dailyreport.app.data.Fact
 import com.dailyreport.app.data.Format
 import com.dailyreport.app.data.FreeGame
@@ -193,7 +192,7 @@ internal fun OnThisDayCard(events: List<HistoryEvent>) {
     }
 }
 
-// ---------- News tab: games and the comic ----------
+// ---------- News tab: games ----------
 
 @Composable
 internal fun FreeGamesCard(games: List<FreeGame>, rule: Boolean = true) {
@@ -267,27 +266,6 @@ internal fun GameDealsCard(deals: List<GameDeal>) {
             }
         }
         Caption("Prices are in US dollars, from CheapShark. Tap a deal to open the store.")
-    }
-}
-
-@Composable
-internal fun ComicCard(comic: Comic?) {
-    if (comic?.image == null) return
-    val uri = LocalUriHandler.current
-    Card(title = "xkcd · ${comic.title}") {
-        // The comics are black on white, so they sit on a white panel.
-        AsyncImage(
-            model = comic.image,
-            contentDescription = comic.title,
-            contentScale = ContentScale.FillWidth,
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
-                .background(Color.White)
-                .clickable { uri.openUri(comic.link) }
-                .padding(8.dp),
-        )
-        if (comic.caption.isNotEmpty()) Caption(comic.caption)
     }
 }
 

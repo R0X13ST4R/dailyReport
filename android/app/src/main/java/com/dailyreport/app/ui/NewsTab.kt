@@ -89,7 +89,7 @@ internal fun NewsTab(report: Report, modifier: Modifier, notices: @Composable ()
             // The times are all in the same form, so they sort as text.
             .sortedByDescending { it.story.published.orEmpty() }
     }
-    val hasGames = extras != null && (extras.freeGames.isNotEmpty() || extras.gameDeals.isNotEmpty() || extras.comic != null)
+    val hasGames = extras != null && (extras.freeGames.isNotEmpty() || extras.gameDeals.isNotEmpty())
     val topics = remember(posts, hasGames) {
         listOf(ALL) + section?.data?.groups.orEmpty().filter { it.items.isNotEmpty() }.map { topicName(it.id, it.title) } +
             if (hasGames) listOf(GAMES) else emptyList()
@@ -133,7 +133,6 @@ internal fun NewsTab(report: Report, modifier: Modifier, notices: @Composable ()
                 Column(Modifier.padding(horizontal = 20.dp).padding(top = 18.dp), verticalArrangement = Arrangement.spacedBy(34.dp)) {
                     FreeGamesCard(extras.freeGames, rule = false)
                     GameDealsCard(extras.gameDeals)
-                    ComicCard(extras.comic)
                 }
             }
         } else {

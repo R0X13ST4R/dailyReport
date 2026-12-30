@@ -368,7 +368,6 @@ data class Extras(
     val wildlife: Wildlife? = null,
     val freeGames: List<FreeGame> = emptyList(),
     val gameDeals: List<GameDeal> = emptyList(),
-    val comic: Comic? = null,
     val spaceNews: List<Headline> = emptyList(),
     val onThisDay: List<HistoryEvent> = emptyList(),
     val fact: Fact? = null,
@@ -411,16 +410,6 @@ data class GameDeal(
     val score: Int? = null,
     val steamRating: String? = null,
     val image: String? = null,
-    val link: String = "",
-)
-
-@Serializable
-data class Comic(
-    val number: Int = 0,
-    val title: String = "",
-    val image: String? = null,
-    val caption: String = "",
-    val date: String = "",
     val link: String = "",
 )
 

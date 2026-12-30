@@ -1,4 +1,4 @@
-// Smaller daily extras: local wildlife, free games and deals, a comic, spaceflight news,
+// Smaller daily extras: local wildlife, free games and deals, spaceflight news,
 // on-this-day history, a fact, a trivia question and the next public holiday.
 // Each is fetched on its own; one failing leaves the others in place.
 
@@ -95,18 +95,6 @@ async function gameDeals() {
     }));
 }
 
-async function comic() {
-  const c = await fetchJson('https://xkcd.com/info.0.json');
-  return {
-    number: c.num,
-    title: c.title,
-    image: https(c.img),
-    caption: c.alt ?? '',
-    date: `${c.year}-${String(c.month).padStart(2, '0')}-${String(c.day).padStart(2, '0')}`,
-    link: `https://xkcd.com/${c.num}/`,
-  };
-}
-
 // ---------- Space news ----------
 
 async function spaceNews() {
@@ -192,11 +180,10 @@ export async function getExtras(now = new Date()) {
     }
   };
 
-  const [animals, giveaways, deals, strip, news, history, dailyFact, question, holiday] = await Promise.all([
+  const [animals, giveaways, deals, news, history, dailyFact, question, holiday] = await Promise.all([
     attempt('wildlife', wildlife),
     attempt('freeGames', freeGames),
     attempt('gameDeals', gameDeals),
-    attempt('comic', comic),
     attempt('spaceNews', spaceNews),
     attempt('onThisDay', () => onThisDay(today)),
     attempt('fact', fact),
@@ -205,7 +192,7 @@ export async function getExtras(now = new Date()) {
     attempt('holiday', () => nextHoliday(today)),
   ]);
 
-  const parts = [animals, giveaways, deals, strip, news, history, dailyFact, question, holiday];
+  const parts = [animals, giveaways, deals, news, history, dailyFact, question, holiday];
   if (parts.every((p) => p == null)) throw new Error(`No extras available. ${errors.join('; ')}`);
 
   return {
@@ -213,7 +200,6 @@ export async function getExtras(now = new Date()) {
     wildlife: animals,
     freeGames: giveaways,
     gameDeals: deals,
-    comic: strip,
     spaceNews: news,
     onThisDay: history,
     fact: dailyFact,
