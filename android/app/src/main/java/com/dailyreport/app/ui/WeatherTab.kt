@@ -58,11 +58,7 @@ internal fun WeatherTab(report: Report) {
         HourlyCard(weather, section?.fetchedAt)
         ForecastCard(weather)
         RainCard(weather)
-    }
-    BushfiresCard(section?.fetchedAt)
-    if (weather != null) {
         SeaCard(weather)
-        TidesCard(weather.sea)
     }
     SunCard(weather)
     EarthquakesCard(section?.fetchedAt)

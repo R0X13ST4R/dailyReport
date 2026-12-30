@@ -20,15 +20,14 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 /**
- * Things near Bowen that should not wait for the nightly report, so the app fetches them itself:
- * bushfires and earthquakes.
+ * Earthquakes near Bowen, which should not wait for the nightly report, so the app fetches them
+ * itself.
  */
 object Live {
 
     const val BOWEN_LAT = -20.01
     const val BOWEN_LON = 148.25
 
-    const val FIRE_REACH_KM = 250
     const val QUAKE_REACH_KM = 500
 
     private val json = Json { ignoreUnknownKeys = true }
@@ -45,52 +44,6 @@ object Live {
             return withContext(Dispatchers.IO) { Checked(fetch(), System.currentTimeMillis()) }.also { last = it }
         }
     }
-
-    // ---------- Bushfires (Queensland Fire Department) ----------
-
-    data class Fire(
-        val place: String,
-        val kind: String,
-        val status: String,
-        /** Information, Advice, Watch and Act, or Emergency Warning. */
-        val level: String,
-        val advice: String,
-        val since: String?,
-        val distanceKm: Double,
-        val bearing: String,
-    ) {
-        /** 0 for plain information, up to 3 for an emergency warning. */
-        val severity: Int = when {
-            level.contains("emergency", ignoreCase = true) -> 3
-            level.contains("act", ignoreCase = true) -> 2
-            level.contains("advice", ignoreCase = true) -> 1
-            else -> 0
-        }
-    }
-
-    private const val FIRES =
-        "https://publiccontent-gis-psba-qld-gov-au.s3.amazonaws.com/content/Feeds/BushfireCurrentIncidents/bushfireAlert.json"
-
-    private val keptFires = Kept(::fetchFires)
-
-    /** Fires the department lists within [FIRE_REACH_KM] of Bowen: the most serious first, then the nearest. */
-    suspend fun fires(): Checked<Fire> = keptFires.get()
-
-    private fun fetchFires(): List<Fire> = features(FIRES).mapNotNull { p ->
-        val lat = p.number("Latitude") ?: return@mapNotNull null
-        val lon = p.number("Longitude") ?: return@mapNotNull null
-        Fire(
-            place = titleCase(p.text("Locality").ifEmpty { p.text("WarningArea") }),
-            kind = if (p.text("GroupedType").contains("PERMITTED", ignoreCase = true)) "Permitted burn" else "Vegetation fire",
-            status = p.text("CurrentStatus"),
-            level = p.text("WarningLevel"),
-            advice = p.text("CallToAction"),
-            since = instantOf(p.text("ItemDateTimeLocal_ISO")),
-            distanceKm = distanceKm(BOWEN_LAT, BOWEN_LON, lat, lon),
-            bearing = compass(bearing(BOWEN_LAT, BOWEN_LON, lat, lon)),
-        )
-    }.filter { it.distanceKm <= FIRE_REACH_KM }
-        .sortedWith(compareByDescending<Fire> { it.severity }.thenBy { it.distanceKm })
 
     // ---------- Earthquakes (Geoscience Australia) ----------
 
@@ -150,9 +103,6 @@ object Live {
     /** A time with any offset, as the plain UTC form the rest of the app reads. */
     private fun instantOf(text: String): String? =
         runCatching { OffsetDateTime.parse(text).toInstant().toString() }.getOrNull()
-
-    private fun titleCase(text: String): String =
-        text.lowercase().split(" ").joinToString(" ") { word -> word.replaceFirstChar { it.uppercase() } }
 
     // ---------- Distances ----------
 

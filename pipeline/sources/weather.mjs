@@ -60,26 +60,6 @@ const PAST_DAYS = 31;
 const round1 = (n) => Math.round(n * 10) / 10;
 const sum = (list) => round1(list.reduce((total, n) => total + (n ?? 0), 0));
 
-// High and low tides: the peaks and troughs of the hourly sea level. A curve through the three
-// readings around each one gives the time between the hours. Times come in Bowen's clock (UTC+10).
-function tides(times, levels) {
-  const found = [];
-  for (let i = 1; i < levels.length - 1; i++) {
-    const [a, b, c] = [levels[i - 1], levels[i], levels[i + 1]];
-    if (a == null || b == null || c == null) continue;
-    const high = b > a && b >= c;
-    const low = b < a && b <= c;
-    if (!high && !low) continue;
-    const shift = (a - c) / (2 * (a - 2 * b + c));
-    found.push({
-      time: new Date(Date.parse(`${times[i]}:00+10:00`) + Math.round(shift * 60) * 60000).toISOString(),
-      high,
-      metres: Math.round((b - ((a - c) * shift) / 4) * 100) / 100,
-    });
-  }
-  return found;
-}
-
 // Sea state just off Bowen. Optional: the weather section still builds if this fails.
 async function getSea() {
   try {
@@ -88,8 +68,6 @@ async function getSea() {
       longitude: String(LOCATION.longitude),
       timezone: LOCATION.timezone,
       current: 'wave_height,wave_direction,wave_period,sea_surface_temperature',
-      hourly: 'sea_level_height_msl',
-      forecast_days: '4',
     });
     const data = await fetchJson(`https://marine-api.open-meteo.com/v1/marine?${params}`, { retries: 1 });
     const c = data.current;
@@ -99,7 +77,6 @@ async function getSea() {
       waveHeightM: c.wave_height ?? null,
       wavePeriodS: c.wave_period ?? null,
       waveDir: c.wave_direction == null ? null : compass(c.wave_direction),
-      tides: tides(data.hourly?.time ?? [], data.hourly?.sea_level_height_msl ?? []),
     };
   } catch {
     return null;
