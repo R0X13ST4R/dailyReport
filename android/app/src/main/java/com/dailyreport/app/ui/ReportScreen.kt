@@ -68,6 +68,9 @@ internal const val TAB_WATER = 1
 internal const val TAB_WEATHER = 2
 internal const val TAB_SPACE = 3
 internal const val TAB_NEWS = 4
+/** Room at the foot of every page, so its last line clears the tab bar and the fade above it. */
+internal val PAGE_BOTTOM = 175.dp
+
 private val TABS = listOf("Today", "Water", "Weather", "Space", "News")
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -98,7 +101,6 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
 
     Box(Modifier.fillMaxSize().background(Palette.Background)) {
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
-            Header(report, error)
             UpdateBanner()
             PullToRefreshBox(isRefreshing = refreshing, onRefresh = onRefresh, modifier = Modifier.fillMaxSize()) {
                 HorizontalPager(
@@ -111,26 +113,30 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
                 ) { page ->
                     val scroll = rememberScrollState()
                     CompositionLocalProvider(LocalAccent provides TabAccents.all[page], LocalPage provides page, LocalPageScroll provides scroll) {
-                        Column(
-                            Modifier
-                                .fillMaxSize()
-                                // The tabs either side are kept built so a swipe is instant, but
-                                // they are only drawn once part of them slides onto the screen.
-                                // Read while drawing, so this costs no recomposition.
-                                .drawWithContent {
-                                    val away = abs(pager.currentPage - page + pager.currentPageOffsetFraction)
-                                    if (away < 0.999f) drawContent()
-                                }
+                        // The tabs either side are kept built so a swipe is instant, but they are only
+                        // drawn once part of them slides onto the screen. Read while drawing, so this
+                        // costs no recomposition.
+                        val pageModifier = Modifier.fillMaxSize().drawWithContent {
+                            val away = abs(pager.currentPage - page + pager.currentPageOffsetFraction)
+                            if (away < 0.999f) drawContent()
+                        }
+                        if (page == TAB_NEWS && report != null) {
+                            // Hundreds of stories, so this page is a list that only builds what is on screen.
+                            NewsTab(report, pageModifier) { Notices(report, error) }
+                        } else Column(
+                            pageModifier
                                 .verticalScroll(scroll)
                                 .padding(horizontal = 20.dp)
-                                .padding(top = 6.dp, bottom = 175.dp),
+                                .padding(top = 10.dp, bottom = PAGE_BOTTOM),
                             // With no panels, this gap and each section's divider separate one section from the next.
                             verticalArrangement = Arrangement.spacedBy(34.dp),
                         ) {
+                            if (page != TAB_TODAY) Notices(report, error)
                             if (page == TAB_WATER) {
                                 // The water log lives on the phone, so this works without a report.
                                 WaterTab()
                             } else if (report == null) {
+                                if (page == TAB_TODAY) Header(report, error)
                                 Card(rule = false) {
                                     Text(
                                         if (refreshing) "Downloading the first report…" else "No report yet. Pull down to refresh.",
@@ -139,10 +145,9 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
                                 }
                             } else {
                                 when (page) {
-                                    TAB_TODAY -> TodayTab(report, goTo)
+                                    TAB_TODAY -> TodayTab(report, goTo) { Header(report, error) }
                                     TAB_WEATHER -> WeatherTab(report)
-                                    TAB_SPACE -> SpaceTab(report)
-                                    else -> NewsTab(report, scroll)
+                                    else -> SpaceTab(report)
                                 }
                             }
                         }
@@ -167,14 +172,23 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
     }
 }
 
+/** The date and when the report was made, at the top of the Today page. */
 @Composable
 private fun Header(report: Report?, error: String?) {
-    Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 10.dp)) {
+    Column(Modifier.padding(top = 6.dp, bottom = 16.dp)) {
         Text(Format.today(), color = Palette.Text, fontSize = 26.sp, fontWeight = FontWeight.Bold)
         Text("Updated ${Format.updated(report?.generatedAt)}", color = Palette.Muted, fontSize = 12.sp, modifier = Modifier.padding(top = 2.dp))
-        if (report != null && Format.isStale(report.generatedAt)) {
-            Notice("This report is more than ${Format.STALE_AFTER_HOURS} hours old.")
-        }
+        Notices(report, error)
+    }
+}
+
+/** Anything wrong with the report. Shown on every page, and takes no room when all is well. */
+@Composable
+private fun Notices(report: Report?, error: String?) {
+    val old = report != null && Format.isStale(report.generatedAt)
+    if (!old && error == null) return
+    Column {
+        if (old) Notice("This report is more than ${Format.STALE_AFTER_HOURS} hours old.")
         if (error != null) Notice("Could not refresh: $error")
     }
 }

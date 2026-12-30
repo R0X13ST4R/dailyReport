@@ -41,7 +41,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.BoxWithConstraints
 import coil.compose.AsyncImage
 import com.dailyreport.app.data.Comic
-import com.dailyreport.app.data.Extras
 import com.dailyreport.app.data.Fact
 import com.dailyreport.app.data.Format
 import com.dailyreport.app.data.FreeGame
@@ -292,7 +291,7 @@ internal fun ComicCard(comic: Comic?) {
     }
 }
 
-// ---------- Space tab: news and planes ----------
+// ---------- Space tab: news ----------
 
 @Composable
 internal fun SpaceNewsCard(news: List<Headline>) {
@@ -303,14 +302,4 @@ internal fun SpaceNewsCard(news: List<Headline>) {
             HeadlineRow(item)
         }
     }
-}
-
-/** Everything from the extras section that belongs on the Today tab, in order. */
-@Composable
-internal fun TodayExtras(extras: Extras?) {
-    if (extras == null) return
-    HolidayCard(extras.holiday)
-    WildlifeCard(extras.wildlife)
-    FactCard(extras.fact)
-    OnThisDayCard(extras.onThisDay)
 }

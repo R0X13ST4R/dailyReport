@@ -277,14 +277,15 @@ internal fun WaterTab() {
     val stats = remember(water) {
         WaterStats(WaterStore.allDays(context), WaterStore.allTaps(context), water.goal)
     }
+    // Order chosen by the user, with achievements, reminders and the goal last.
+    MonthCard(water)
     WaterTodayCard(water, change)
     YourDayCard(stats)
-    WeekCard(water)
     NumbersCard(stats)
-    BadgesCard(stats)
     WhenCard(stats)
+    WeekCard(water)
     DrumCard(water)
-    MonthCard(water)
+    BadgesCard(stats)
     RemindersCard(water, change)
     GoalCard(water, change)
 }

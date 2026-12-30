@@ -3,6 +3,7 @@
 
 import { createRequire } from 'node:module';
 import { fetchJson, fetchText } from '../lib/http.mjs';
+import { decodeEntities } from '../lib/rss.mjs';
 import { getMoon } from './moon.mjs';
 
 const require = createRequire(import.meta.url);
@@ -353,6 +354,33 @@ async function fireballs() {
   });
 }
 
+// ---------- Astronomy Picture of the Day ----------
+
+// NASA's own feed for it (the older api.nasa.gov one was failing when this was written, Dec 2026).
+// Some days are a video or an animation; then the latest day with a picture is used.
+async function pictureOfTheDay() {
+  const xml = await fetchText('https://science.nasa.gov/feed/apod-basic/');
+  const plain = (html) =>
+    decodeEntities(html.replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, ''))
+      .replace(/\s+/g, ' ').trim();
+  for (const [, item] of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const field = (name) => item.match(new RegExp(`<${name}>([\\s\\S]*?)</${name}>`))?.[1] ?? '';
+    const full = plain(field('apod:hdurl'));
+    if (!/^https:\/\/\S+\.(jpe?g|png|webp)$/i.test(full)) continue;
+    const published = Date.parse(field('pubDate'));
+    return {
+      title: plain(field('title')),
+      date: Number.isFinite(published) ? new Date(published).toISOString().slice(0, 10) : '',
+      // The site's resized copy: the originals can be tens of megabytes.
+      image: full.includes('/content/dam/') ? `${full.replace('/content/dam/', '/dynamicimage/assets/')}?w=1200&h=1200&fit=clip` : full,
+      link: plain(field('link')),
+      credit: plain(field('apod:credit')),
+      explanation: plain(field('apod:explanation')).replace(/^Explanation:\s*/i, '').replace(/\s*Tomorrow's picture:.*$/i, ''),
+    };
+  }
+  throw new Error('No picture in the feed');
+}
+
 // ---------- Everything together ----------
 
 export async function getSpace(now = new Date()) {
@@ -367,7 +395,7 @@ export async function getSpace(now = new Date()) {
   };
 
   const night = nightWindow(now);
-  const [planets, showers, upcomingEclipses, iss, upcomingLaunches, crew, weather, rocks, bolides] = await Promise.all([
+  const [planets, showers, upcomingEclipses, iss, upcomingLaunches, crew, weather, rocks, bolides, picture] = await Promise.all([
     attempt('planets', () => planetsTonight(night)),
     attempt('showers', () => meteorShowers(now)),
     attempt('eclipses', () => eclipses(now)),
@@ -377,6 +405,7 @@ export async function getSpace(now = new Date()) {
     attempt('weather', () => spaceWeather()),
     attempt('asteroids', () => asteroids()),
     attempt('fireballs', () => fireballs()),
+    attempt('picture', () => pictureOfTheDay()),
   ]);
 
   const parts = [planets, iss, upcomingLaunches, weather, rocks];
@@ -393,6 +422,7 @@ export async function getSpace(now = new Date()) {
     weather,
     asteroids: rocks,
     fireballs: bolides,
+    picture,
     errors,
   };
 }

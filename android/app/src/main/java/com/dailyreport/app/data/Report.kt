@@ -228,8 +228,20 @@ data class Space(
     val weather: SpaceWeather? = null,
     val asteroids: Asteroids? = null,
     val fireballs: List<Fireball> = emptyList(),
+    val picture: SpacePicture? = null,
     /** Parts of the section that could not be fetched, as "name: reason". */
     val errors: List<String> = emptyList(),
+)
+
+/** NASA's Astronomy Picture of the Day. */
+@Serializable
+data class SpacePicture(
+    val title: String = "",
+    val date: String = "",
+    val image: String = "",
+    val link: String = "",
+    val credit: String = "",
+    val explanation: String = "",
 )
 
 @Serializable

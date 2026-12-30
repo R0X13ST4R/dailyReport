@@ -39,6 +39,7 @@ import com.dailyreport.app.data.Format
 import com.dailyreport.app.data.Launch
 import com.dailyreport.app.data.Report
 import com.dailyreport.app.data.Space
+import com.dailyreport.app.data.SpacePicture
 import com.dailyreport.app.data.SpaceWeather
 
 private val PLANET_COLORS = mapOf(
@@ -58,6 +59,7 @@ internal fun SpaceTab(report: Report) {
         return
     }
     if (section?.stale == true) Text("Space data was not updated last night.", color = Palette.Warm, fontSize = 12.sp)
+    space.picture?.let { PictureCard(it) }
     // Order chosen by the user: the compass and its list, then the planets.
     // The compass and the list share one choice: tap a sight in the list to get an arrow to it.
     val sky = rememberSkyView()
@@ -210,6 +212,37 @@ private fun IssCard(space: Space) {
         }
         Caption("It looks like a bright star gliding steadily across the sky, with no flashing lights. 90° is straight overhead.")
         MoreLink("Every pass, with sky charts", ISS_PASSES)
+    }
+}
+
+/** NASA's picture of the day. The explanation is cut short until it is tapped. */
+@Composable
+private fun PictureCard(picture: SpacePicture) {
+    if (picture.image.isEmpty()) return
+    var open by rememberSaveable(picture.link) { mutableStateOf(false) }
+    Card(title = "Space picture of the day") {
+        AsyncImage(
+            model = picture.image,
+            contentDescription = picture.title,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxWidth().aspectRatio(4f / 3f).clip(RoundedCornerShape(14.dp)).opens(picture.link),
+        )
+        Text(picture.title, color = Palette.Text, fontSize = 19.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 12.dp))
+        Text(
+            listOf(Format.shortDate(picture.date), picture.credit).filter { it.isNotEmpty() }.joinToString(" · "),
+            color = Palette.Muted,
+            fontSize = 12.sp,
+            modifier = Modifier.padding(top = 2.dp, bottom = 8.dp),
+        )
+        Text(
+            picture.explanation,
+            color = Palette.Text.copy(alpha = 0.85f),
+            fontSize = 14.sp,
+            maxLines = if (open) Int.MAX_VALUE else 3,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.clickable { open = !open },
+        )
+        MoreLink("See it full size at NASA", picture.link)
     }
 }
 

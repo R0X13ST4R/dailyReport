@@ -1,12 +1,16 @@
 package com.dailyreport.app.ui
 
-import androidx.compose.foundation.ScrollState
+import android.content.Context
+import android.content.Intent
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -15,21 +19,32 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.key
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -39,107 +54,276 @@ import coil.compose.AsyncImage
 import com.dailyreport.app.data.Format
 import com.dailyreport.app.data.Headline
 import com.dailyreport.app.data.Report
+import kotlinx.coroutines.launch
+
+/** A story in the feed, with the topic it came from. */
+private class Post(val story: Headline, val topic: String)
+
+private const val ALL = "All"
+private const val GAMES = "Games"
+
+/** Stories opened since the app started, so they can be shown as read. */
+private val readStories = mutableStateMapOf<String, Boolean>()
+
+private fun topicName(id: String, title: String): String = when (id) {
+    "climate" -> "Climate"
+    "tech" -> "Tech"
+    else -> title
+}
 
 /**
- * The news as one page of sections, one per group (Australia, World, Weather & climate, Tech):
- * each opens with a picture story and a few headlines, and a button shows more.
+ * The news as one long feed, in the manner of Reddit: topics along the top, which stay put, then
+ * post after post with the newest first. Cards or a compact list, as the reader prefers.
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-internal fun NewsTab(report: Report, @Suppress("UNUSED_PARAMETER") scroll: ScrollState) {
+internal fun NewsTab(report: Report, modifier: Modifier, notices: @Composable () -> Unit) {
     val section = report.news
-    val groups = section?.data?.groups.orEmpty().filter { it.items.isNotEmpty() }
-    if (groups.isEmpty()) {
-        Card(title = "News", stale = section?.stale ?: false) { Unavailable() }
-        return
+    val extras = report.extras?.data
+    val posts = remember(section) {
+        section?.data?.groups.orEmpty()
+            .flatMap { group -> group.items.map { Post(it, topicName(group.id, group.title)) } }
+            .distinctBy { it.story.link }
+            // The times are all in the same form, so they sort as text.
+            .sortedByDescending { it.story.published.orEmpty() }
     }
-    if (section?.stale == true) {
-        Text("News was not updated last night.", color = Palette.Warm, fontSize = 12.sp)
+    val hasGames = extras != null && (extras.freeGames.isNotEmpty() || extras.gameDeals.isNotEmpty() || extras.comic != null)
+    val topics = remember(posts, hasGames) {
+        listOf(ALL) + section?.data?.groups.orEmpty().filter { it.items.isNotEmpty() }.map { topicName(it.id, it.title) } +
+            if (hasGames) listOf(GAMES) else emptyList()
     }
-    groups.forEach { group -> key(group.id) {
-        Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Column {
-            SectionRule()
-            SectionHeader(group.title, group.items.size)
-        }
 
-        // The first story with a picture leads the section with a large picture.
-        val lead = group.items.firstOrNull { it.image != null }
-        val rest = group.items.filter { it !== lead }
-        if (lead != null) LeadStory(lead)
+    var topic by rememberSaveable { mutableStateOf(ALL) }
+    val shownTopic = if (topic in topics) topic else ALL
+    val shown = remember(posts, shownTopic) { if (shownTopic == ALL) posts else posts.filter { it.topic == shownTopic } }
 
-        var shown by rememberSaveable(group.id) { mutableIntStateOf(FIRST_BATCH) }
-        HeadlineList(rest.take(shown))
-        if (rest.size > FIRST_BATCH) {
-            val more = shown < rest.size
-            Text(
-                if (more) "More ${group.title}  ·  ${rest.size - shown} left" else "Show less",
-                color = LocalAccent.current,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Bold,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable { shown = if (more) minOf(shown + BATCH, rest.size) else FIRST_BATCH }
-                    .padding(vertical = 12.dp),
+    val settings = LocalContext.current.getSharedPreferences("news", Context.MODE_PRIVATE)
+    var compact by remember { mutableStateOf(settings.getBoolean("compact", false)) }
+
+    val list = rememberLazyListState()
+    val scope = rememberCoroutineScope()
+
+    LazyColumn(modifier, state = list, contentPadding = PaddingValues(bottom = PAGE_BOTTOM)) {
+        stickyHeader(key = "topics") {
+            TopicBar(
+                topics = topics,
+                selected = shownTopic,
+                compact = compact,
+                onSelect = {
+                    topic = it
+                    scope.launch { list.scrollToItem(0) }
+                },
+                onCompact = {
+                    compact = !compact
+                    settings.edit().putBoolean("compact", compact).apply()
+                },
             )
         }
-        }
-        // Games and the comic sit with the tech, games and 3D printing headlines.
-        if (group.id == "tech") {
-            val extras = report.extras?.data
-            if (extras != null) {
-                FreeGamesCard(extras.freeGames)
-                GameDealsCard(extras.gameDeals)
-                ComicCard(extras.comic)
+        item(key = "notices") {
+            Column(Modifier.padding(horizontal = 20.dp)) {
+                notices()
+                if (section?.stale == true) Text("News was not updated last night.", color = Palette.Warm, fontSize = 12.sp, modifier = Modifier.padding(top = 8.dp))
+                if (posts.isEmpty() && shownTopic != GAMES) Text("No news yet. Pull down to refresh.", color = Palette.Muted, fontSize = 14.sp, modifier = Modifier.padding(top = 20.dp))
             }
         }
-    } }
-}
-
-/** A section's name, large, with how many stories it holds. */
-@Composable
-private fun SectionHeader(title: String, count: Int) {
-    Row(Modifier.fillMaxWidth().padding(bottom = 2.dp), verticalAlignment = Alignment.Bottom) {
-        Text(title, color = Palette.Text, fontSize = 22.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-        Text("$count stories", color = Palette.Muted, fontSize = 12.sp, modifier = Modifier.padding(bottom = 3.dp))
-    }
-}
-
-private const val FIRST_BATCH = 4
-private const val BATCH = 8
-
-@Composable
-private fun HeadlineList(items: List<Headline>) {
-    if (items.isEmpty()) return
-    Card(rule = false) {
-        items.forEachIndexed { index, item ->
-            if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.Hairline))
-            HeadlineRow(item)
+        if (shownTopic == GAMES && extras != null) {
+            item(key = "games") {
+                Column(Modifier.padding(horizontal = 20.dp).padding(top = 18.dp), verticalArrangement = Arrangement.spacedBy(34.dp)) {
+                    FreeGamesCard(extras.freeGames)
+                    GameDealsCard(extras.gameDeals)
+                    ComicCard(extras.comic)
+                }
+            }
+        } else {
+            items(shown, key = { it.story.link }, contentType = { if (compact) 0 else if (it.story.image != null) 1 else 2 }) { post ->
+                val label = if (shownTopic == ALL) post.topic else null
+                if (compact) CompactPost(post.story, label) else CardPost(post.story, label)
+                Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.Hairline))
+            }
         }
     }
 }
 
+// ---------- The topics ----------
+
 @Composable
-private fun LeadStory(item: Headline) {
-    val uri = LocalUriHandler.current
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .clickable { uri.openUri(item.link) },
+private fun TopicBar(topics: List<String>, selected: String, compact: Boolean, onSelect: (String) -> Unit, onCompact: () -> Unit) {
+    val accent = LocalAccent.current
+    Column(Modifier.fillMaxWidth().background(Palette.Background)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()).padding(start = 10.dp)) {
+                topics.forEach { topic ->
+                    val on = topic == selected
+                    // The underline is as wide as its word.
+                    Column(Modifier.clickable { onSelect(topic) }.padding(horizontal = 10.dp).width(androidx.compose.foundation.layout.IntrinsicSize.Max)) {
+                        Text(
+                            topic,
+                            color = if (on) Palette.Text else Palette.Muted,
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            softWrap = false,
+                            modifier = Modifier.padding(top = 14.dp, bottom = 10.dp),
+                        )
+                        Box(Modifier.fillMaxWidth().height(3.dp).background(if (on) accent else Color.Transparent))
+                    }
+                }
+            }
+            LayoutButton(compact, onCompact)
+        }
+        Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.Outline))
+    }
+}
+
+/** Switches between cards and the compact list; the drawing shows what a tap changes to. */
+@Composable
+private fun LayoutButton(compact: Boolean, onClick: () -> Unit) {
+    Box(
+        Modifier.clickable(onClickLabel = if (compact) "Show as cards" else "Show as a compact list", onClick = onClick)
+            .padding(start = 12.dp, end = 20.dp, top = 12.dp, bottom = 12.dp),
     ) {
-        AsyncImage(
-            model = item.image,
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(14.dp)),
-        )
-        Column(Modifier.padding(top = 12.dp)) {
-            Text(item.title, color = Palette.Text, fontSize = 19.sp, fontWeight = FontWeight.Bold, maxLines = 4, overflow = TextOverflow.Ellipsis)
-            Spacer(Modifier.height(6.dp))
-            Byline(item)
+        Canvas(Modifier.size(20.dp)) {
+            val line = 1.8.dp.toPx()
+            if (compact) {
+                drawRoundRect(Palette.Muted, Offset(line, line), Size(size.width - 2 * line, size.height * 0.52f), CornerRadius(3.dp.toPx()), style = Stroke(line))
+                drawLine(Palette.Muted, Offset(line, size.height * 0.84f), Offset(size.width - line, size.height * 0.84f), line, StrokeCap.Round)
+            } else {
+                for (y in listOf(0.2f, 0.5f, 0.8f)) {
+                    drawLine(Palette.Muted, Offset(line, size.height * y), Offset(size.width - line, size.height * y), line, StrokeCap.Round)
+                }
+            }
         }
     }
 }
+
+// ---------- Posts ----------
+
+private val SOURCE_COLORS = mapOf(
+    "ABC News" to Color(0xFF4FA8FF),
+    "BBC News" to Color(0xFFFF6B6B),
+    "Al Jazeera" to Color(0xFFFFB547),
+    "Carbon Brief" to Color(0xFF5EE0A0),
+    "Ars Technica" to Color(0xFFFF8A4C),
+    "PC Gamer" to Color(0xFFF472B6),
+    "3D Printing Industry" to Color(0xFF2DD4BF),
+    "Hackaday" to Color(0xFFD9E04C),
+)
+
+/** Who published it, how long ago, and the topic when the feed is mixed. */
+@Composable
+private fun PostSource(item: Headline, topic: String?) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Box(
+            Modifier.size(24.dp).clip(CircleShape).background(SOURCE_COLORS[item.source] ?: Palette.Muted),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(item.source.take(1).uppercase(), color = Palette.Background, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+        }
+        Text(item.source, color = Palette.Text, fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1, modifier = Modifier.padding(start = 8.dp))
+        val ago = Format.ago(item.published)
+        if (ago.isNotEmpty()) Text(" · $ago", color = Palette.Muted, fontSize = 12.sp, maxLines = 1)
+        Spacer(Modifier.weight(1f))
+        if (topic != null) Text(topic, color = Palette.Muted, fontSize = 12.sp, maxLines = 1)
+    }
+}
+
+@Composable
+private fun openStory(item: Headline): () -> Unit {
+    val uri = LocalUriHandler.current
+    return {
+        readStories[item.link] = true
+        try {
+            uri.openUri(item.link)
+        } catch (e: Exception) {
+            // No browser to open it with.
+        }
+    }
+}
+
+@Composable
+private fun CardPost(item: Headline, topic: String?) {
+    val context = LocalContext.current
+    Column(Modifier.fillMaxWidth().clickable(onClick = openStory(item)).padding(horizontal = 20.dp).padding(top = 16.dp, bottom = 6.dp)) {
+        PostSource(item, topic)
+        Text(
+            item.title,
+            color = if (readStories[item.link] == true) Palette.Muted else Palette.Text,
+            fontSize = 18.sp,
+            fontWeight = FontWeight.Bold,
+            maxLines = 4,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = 10.dp),
+        )
+        if (item.image != null) {
+            AsyncImage(
+                model = item.image,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.padding(top = 12.dp).fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(14.dp)),
+            )
+        }
+        Row(
+            Modifier.clickable { share(context, item) }.padding(top = 10.dp, bottom = 10.dp, end = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Canvas(Modifier.size(14.dp)) {
+                // An arrow leaving a tray.
+                val line = 1.6.dp.toPx()
+                val mid = size.width / 2
+                drawLine(Palette.Muted, Offset(mid, line), Offset(mid, size.height * 0.66f), line, StrokeCap.Round)
+                drawLine(Palette.Muted, Offset(mid, line), Offset(mid - size.width * 0.24f, size.height * 0.30f), line, StrokeCap.Round)
+                drawLine(Palette.Muted, Offset(mid, line), Offset(mid + size.width * 0.24f, size.height * 0.30f), line, StrokeCap.Round)
+                drawLine(Palette.Muted, Offset(line, size.height * 0.62f), Offset(line, size.height - line), line, StrokeCap.Round)
+                drawLine(Palette.Muted, Offset(line, size.height - line), Offset(size.width - line, size.height - line), line, StrokeCap.Round)
+                drawLine(Palette.Muted, Offset(size.width - line, size.height - line), Offset(size.width - line, size.height * 0.62f), line, StrokeCap.Round)
+            }
+            Text("Share", color = Palette.Muted, fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 8.dp))
+        }
+    }
+}
+
+@Composable
+private fun CompactPost(item: Headline, topic: String?) {
+    Row(
+        Modifier.fillMaxWidth().clickable(onClick = openStory(item)).padding(horizontal = 20.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(
+                item.title,
+                color = if (readStories[item.link] == true) Palette.Muted else Palette.Text,
+                fontSize = 15.sp,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                listOf(item.source, Format.ago(item.published), topic.orEmpty()).filter { it.isNotEmpty() }.joinToString(" · "),
+                color = Palette.Muted,
+                fontSize = 12.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = 4.dp),
+            )
+        }
+        if (item.image != null) {
+            Spacer(Modifier.width(12.dp))
+            Thumbnail(item)
+        }
+    }
+}
+
+private fun share(context: Context, item: Headline) {
+    val send = Intent(Intent.ACTION_SEND).setType("text/plain")
+        .putExtra(Intent.EXTRA_SUBJECT, item.title)
+        .putExtra(Intent.EXTRA_TEXT, "${item.title}\n${item.link}")
+    try {
+        context.startActivity(Intent.createChooser(send, null))
+    } catch (e: Exception) {
+        // Nothing on the phone can share it.
+    }
+}
+
+// ---------- Headline rows, used by the Today and Space tabs ----------
 
 @Composable
 internal fun HeadlineRow(item: Headline) {
