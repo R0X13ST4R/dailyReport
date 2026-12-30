@@ -20,14 +20,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
-import androidx.compose.ui.graphics.drawscope.rotate
-import androidx.compose.ui.graphics.Path
-import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -54,7 +49,6 @@ import com.dailyreport.app.data.GameDeal
 import com.dailyreport.app.data.Headline
 import com.dailyreport.app.data.HistoryEvent
 import com.dailyreport.app.data.Holiday
-import com.dailyreport.app.data.Live
 import com.dailyreport.app.data.Trivia
 import com.dailyreport.app.data.Wildlife
 import kotlinx.coroutines.delay
@@ -266,6 +260,7 @@ internal fun GameDealsCard(deals: List<GameDeal>) {
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
+                Spacer(Modifier.width(10.dp))
                 Column(horizontalAlignment = Alignment.End) {
                     Text(String.format(Locale.US, "US$%.2f", deal.sale), color = Palette.Calm, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                     Text("−${deal.percentOff}%", color = Palette.Muted, fontSize = 12.sp)
@@ -307,64 +302,6 @@ internal fun SpaceNewsCard(news: List<Headline>) {
             if (index > 0) Line()
             HeadlineRow(item)
         }
-    }
-}
-
-/** Aircraft in the air near Bowen right now, fetched when the Space tab is opened. */
-@Composable
-internal fun PlanesCard() {
-    var planes by remember { mutableStateOf<List<Live.Plane>?>(null) }
-    var failed by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) {
-        try {
-            planes = Live.planesNearBowen()
-        } catch (e: Exception) {
-            failed = true
-        }
-    }
-    Card(title = "Planes overhead now") {
-        val list = planes
-        when {
-            failed -> Text("Could not load live aircraft. It needs a connection, and the free service limits how often it can be asked.", color = Palette.Muted, fontSize = 14.sp)
-            list == null -> Text("Looking up…", color = Palette.Muted, fontSize = 14.sp)
-            list.isEmpty() -> Text("No aircraft in the air within about 250 km right now.", color = Palette.Muted, fontSize = 14.sp)
-            else -> list.take(8).forEachIndexed { index, plane ->
-                if (index > 0) Line()
-                Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    // A small arrow pointing the way the aircraft is flying (up is north).
-                    Canvas(Modifier.size(18.dp)) {
-                        rotate(plane.heading?.toFloat() ?: 0f) {
-                            val arrow = Path()
-                            arrow.moveTo(size.width / 2, 0f)
-                            arrow.lineTo(size.width * 0.88f, size.height)
-                            arrow.lineTo(size.width / 2, size.height * 0.72f)
-                            arrow.lineTo(size.width * 0.12f, size.height)
-                            arrow.close()
-                            drawPath(arrow, Palette.Accent)
-                        }
-                    }
-                    Spacer(Modifier.width(10.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(plane.callsign.ifEmpty { "Unknown" }, color = Palette.Text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                        // Two short lines, so nothing wraps mid-phrase on a narrow screen.
-                        listOf(
-                            listOfNotNull(
-                                plane.country.ifEmpty { null },
-                                plane.altitudeM?.let { String.format(Locale.US, "%,d m up", it.toInt()) },
-                            ),
-                            listOfNotNull(
-                                plane.speedKmh?.let { "${it.toInt()} km/h" },
-                                plane.heading?.let { "heading ${Live.compass(it)}" },
-                            ),
-                        ).filter { it.isNotEmpty() }.forEach { parts ->
-                            Text(parts.joinToString(" · "), color = Palette.Muted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        }
-                    }
-                    Text("${plane.distanceKm.toInt()} km ${plane.bearing}", color = Palette.Accent, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                }
-            }
-        }
-        Caption("Live from the OpenSky Network when you open this tab. Only aircraft whose signals volunteers' receivers pick up are shown, so coverage near Bowen is patchy.")
     }
 }
 

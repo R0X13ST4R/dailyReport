@@ -2,8 +2,10 @@ name: Nightly report
 
 on:
   schedule:
-    # 17:00 UTC = 3:00 am in Bowen (UTC+10, no daylight saving)
-    - cron: "0 17 * * *"
+    # 14:17 UTC = 12:17 am in Bowen (UTC+10, no daylight saving). GitHub starts scheduled runs
+    # hours late (3 to 8 hours, Dec 2026), so this asks early to have the report by morning. Not
+    # before midnight, or the report would be dated the day before.
+    - cron: "17 14 * * *"
   workflow_dispatch:
 
 permissions:

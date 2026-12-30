@@ -15,7 +15,7 @@ import java.util.concurrent.TimeUnit
 
 /**
  * Background refresh. Runs every six hours when the phone is online, so the report published
- * at about 3 am is on the phone by morning even if one run is delayed by battery saving.
+ * overnight is on the phone by morning even if one run is delayed by battery saving.
  */
 class RefreshWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
 

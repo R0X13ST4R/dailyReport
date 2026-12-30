@@ -58,7 +58,7 @@ internal fun SkyHero(weather: Weather, moonFraction: Double?, onClick: (() -> Un
     Card(onClick = onClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(weather.location, color = Palette.Muted, fontSize = 13.sp)
+                Text(weather.location + now.time.substringAfter('T', "").let { if (it.isEmpty()) "" else " · ${Format.clock(it)}" }, color = Palette.Muted, fontSize = 13.sp)
                 Text(Format.degrees(now.temp), color = Palette.Text, fontSize = 76.sp, fontWeight = FontWeight.Normal)
                 Text(now.text, color = LocalAccent.current, fontSize = 18.sp, fontWeight = FontWeight.Bold)
             }

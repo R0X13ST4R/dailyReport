@@ -54,14 +54,18 @@ internal fun WeatherTab(report: Report) {
         DialsCard(weather)
     }
     MoonCard(moon)
-    BomdOutCard(mode = "cyclones", title = "BOM'D OUT cyclones", height = 420)
     if (weather != null) {
         HourlyCard(weather, section?.fetchedAt)
         ForecastCard(weather)
         RainCard(weather)
+    }
+    BushfiresCard(section?.fetchedAt)
+    if (weather != null) {
         SeaCard(weather)
+        TidesCard(weather.sea)
     }
     SunCard(weather)
+    EarthquakesCard(section?.fetchedAt)
     EnsoSection(report)
 }
 

@@ -2,110 +2,159 @@ package com.dailyreport.app.data
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.doubleOrNull
-import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
+import java.net.URLEncoder
+import java.time.OffsetDateTime
 import kotlin.math.PI
 import kotlin.math.asin
 import kotlin.math.atan2
 import kotlin.math.cos
-import kotlin.math.ln
 import kotlin.math.pow
 import kotlin.math.sin
 import kotlin.math.sqrt
-import kotlin.math.tan
 
 /**
- * Things that go out of date within minutes, so the app fetches them itself when the screen
- * opens rather than taking them from the nightly report: the rain radar and planes overhead.
+ * Things near Bowen that should not wait for the nightly report, so the app fetches them itself:
+ * bushfires and earthquakes.
  */
 object Live {
 
     const val BOWEN_LAT = -20.01
     const val BOWEN_LON = 148.25
+
+    const val FIRE_REACH_KM = 250
+    const val QUAKE_REACH_KM = 500
+
     private val json = Json { ignoreUnknownKeys = true }
 
-    // ---------- Rain radar (RainViewer) ----------
+    /** A fetched list, with when it was fetched (milliseconds). */
+    class Checked<T>(val items: List<T>, val at: Long)
 
-    @Serializable
-    private data class RadarIndex(val host: String = "", val radar: RadarFrames = RadarFrames())
+    /** Keeps an answer for ten minutes, so moving between tabs does not ask again. */
+    private class Kept<T>(private val fetch: () -> List<T>) {
+        private var last: Checked<T>? = null
 
-    @Serializable
-    private data class RadarFrames(val past: List<RadarFrame> = emptyList(), val nowcast: List<RadarFrame> = emptyList())
-
-    @Serializable
-    private data class RadarFrame(val time: Long = 0, val path: String = "")
-
-    /** One moment of radar: when it was, and the address prefix of its map tiles. */
-    data class Frame(val epochSeconds: Long, val tilePrefix: String)
-
-    suspend fun radarFrames(): List<Frame> = withContext(Dispatchers.IO) {
-        val index = json.decodeFromString<RadarIndex>(
-            ReportRepository.download("https://api.rainviewer.com/public/weather-maps.json")
-        )
-        index.radar.past.map { Frame(it.time, index.host + it.path) }
+        suspend fun get(): Checked<T> {
+            last?.takeIf { System.currentTimeMillis() - it.at < 10 * 60_000 }?.let { return it }
+            return withContext(Dispatchers.IO) { Checked(fetch(), System.currentTimeMillis()) }.also { last = it }
+        }
     }
 
-    /** Radar tile for a frame: 256 px, colour scheme 2, smoothed, with snow shown. */
-    fun radarTile(frame: Frame, zoom: Int, x: Int, y: Int): String = "${frame.tilePrefix}/256/$zoom/$x/$y/2/1_1.png"
+    // ---------- Bushfires (Queensland Fire Department) ----------
 
-    /** Standard OpenStreetMap tile, used as the base map under the radar snapshot. */
-    fun mapTile(zoom: Int, x: Int, y: Int): String = "https://tile.openstreetmap.org/$zoom/$x/$y.png"
-
-    /** Where a place falls on the web-map tile grid, as fractional tile numbers. */
-    fun tilePosition(lat: Double, lon: Double, zoom: Int): Pair<Double, Double> {
-        val n = 2.0.pow(zoom)
-        val rad = lat * PI / 180
-        return (lon + 180) / 360 * n to (1 - ln(tan(rad) + 1 / cos(rad)) / PI) / 2 * n
-    }
-
-    // ---------- Planes overhead (OpenSky Network) ----------
-
-    data class Plane(
-        val callsign: String,
-        val country: String,
-        val altitudeM: Double?,
-        val speedKmh: Double?,
-        val heading: Double?,
+    data class Fire(
+        val place: String,
+        val kind: String,
+        val status: String,
+        /** Information, Advice, Watch and Act, or Emergency Warning. */
+        val level: String,
+        val advice: String,
+        val since: String?,
         val distanceKm: Double,
         val bearing: String,
+    ) {
+        /** 0 for plain information, up to 3 for an emergency warning. */
+        val severity: Int = when {
+            level.contains("emergency", ignoreCase = true) -> 3
+            level.contains("act", ignoreCase = true) -> 2
+            level.contains("advice", ignoreCase = true) -> 1
+            else -> 0
+        }
+    }
+
+    private const val FIRES =
+        "https://publiccontent-gis-psba-qld-gov-au.s3.amazonaws.com/content/Feeds/BushfireCurrentIncidents/bushfireAlert.json"
+
+    private val keptFires = Kept(::fetchFires)
+
+    /** Fires the department lists within [FIRE_REACH_KM] of Bowen: the most serious first, then the nearest. */
+    suspend fun fires(): Checked<Fire> = keptFires.get()
+
+    private fun fetchFires(): List<Fire> = features(FIRES).mapNotNull { p ->
+        val lat = p.number("Latitude") ?: return@mapNotNull null
+        val lon = p.number("Longitude") ?: return@mapNotNull null
+        Fire(
+            place = titleCase(p.text("Locality").ifEmpty { p.text("WarningArea") }),
+            kind = if (p.text("GroupedType").contains("PERMITTED", ignoreCase = true)) "Permitted burn" else "Vegetation fire",
+            status = p.text("CurrentStatus"),
+            level = p.text("WarningLevel"),
+            advice = p.text("CallToAction"),
+            since = instantOf(p.text("ItemDateTimeLocal_ISO")),
+            distanceKm = distanceKm(BOWEN_LAT, BOWEN_LON, lat, lon),
+            bearing = compass(bearing(BOWEN_LAT, BOWEN_LON, lat, lon)),
+        )
+    }.filter { it.distanceKm <= FIRE_REACH_KM }
+        .sortedWith(compareByDescending<Fire> { it.severity }.thenBy { it.distanceKm })
+
+    // ---------- Earthquakes (Geoscience Australia) ----------
+
+    data class Quake(
+        val magnitude: Double,
+        val place: String,
+        val time: String?,
+        val depthKm: Double?,
+        val distanceKm: Double,
+        val bearing: String,
+        val link: String,
     )
 
-    private const val REACH_DEGREES = 2.5
+    private val keptQuakes = Kept(::fetchQuakes)
 
-    /** Aircraft in the air within roughly 250 km of Bowen, nearest first. */
-    suspend fun planesNearBowen(): List<Plane> = withContext(Dispatchers.IO) {
-        val url = "https://opensky-network.org/api/states/all" +
-            "?lamin=${BOWEN_LAT - REACH_DEGREES}&lomin=${BOWEN_LON - REACH_DEGREES}" +
-            "&lamax=${BOWEN_LAT + REACH_DEGREES}&lomax=${BOWEN_LON + REACH_DEGREES}"
-        val root = json.parseToJsonElement(ReportRepository.download(url)).jsonObject
-        val states = root["states"] as? JsonArray ?: return@withContext emptyList()
-        states.mapNotNull { element ->
-            val s = element.jsonArray
-            fun text(i: Int) = (s.getOrNull(i) as? JsonPrimitive)?.takeIf { it !is JsonNull }?.content?.trim().orEmpty()
-            fun number(i: Int) = (s.getOrNull(i) as? JsonPrimitive)?.doubleOrNull
-            val lon = number(5) ?: return@mapNotNull null
-            val lat = number(6) ?: return@mapNotNull null
-            val onGround = (s.getOrNull(8) as? JsonPrimitive)?.content == "true"
-            if (onGround) return@mapNotNull null
-            Plane(
-                callsign = text(1).ifEmpty { text(0).uppercase() },
-                country = text(2),
-                altitudeM = number(13) ?: number(7),
-                speedKmh = number(9)?.times(3.6),
-                heading = number(10),
+    /** The latest earthquakes within [QUAKE_REACH_KM] of Bowen, newest first. */
+    suspend fun quakes(): Checked<Quake> = keptQuakes.get()
+
+    private fun fetchQuakes(): List<Quake> {
+        // A box around the circle; the corners are dropped below.
+        val area = "display_flag='Y' AND latitude BETWEEN -24.6 AND -15.4 AND longitude BETWEEN 143.4 AND 153.1"
+        val url = "https://earthquakes.ga.gov.au/geoserver/earthquakes/wfs?service=WFS&request=getfeature" +
+            "&typeNames=earthquakes:earthquakes&outputFormat=application/json&count=12" +
+            "&sortBy=" + encode("origin_time D") + "&CQL_FILTER=" + encode(area)
+        return features(url).mapNotNull { p ->
+            val lat = p.number("latitude") ?: return@mapNotNull null
+            val lon = p.number("longitude") ?: return@mapNotNull null
+            val id = p.text("event_id")
+            Quake(
+                magnitude = p.number("preferred_magnitude") ?: return@mapNotNull null,
+                place = p.text("description").removeSuffix(", Australia").removeSuffix(", QLD"),
+                time = instantOf(p.text("origin_time")),
+                depthKm = p.number("depth"),
                 distanceKm = distanceKm(BOWEN_LAT, BOWEN_LON, lat, lon),
                 bearing = compass(bearing(BOWEN_LAT, BOWEN_LON, lat, lon)),
+                link = "https://earthquakes.ga.gov.au/" + if (id.isEmpty()) "" else "event/$id",
             )
-        }.sortedBy { it.distanceKm }
+        }.filter { it.distanceKm <= QUAKE_REACH_KM }
     }
+
+    // ---------- Reading map feeds ----------
+
+    /** The properties of every feature in a GeoJSON document. Fails if it is not one. */
+    private fun features(url: String): List<JsonObject> {
+        val root = json.parseToJsonElement(ReportRepository.download(url)).jsonObject
+        val list = root["features"] as? JsonArray ?: throw IllegalStateException("The feed had no list in it")
+        return list.mapNotNull { (it as? JsonObject)?.get("properties") as? JsonObject }
+    }
+
+    private fun JsonObject.text(name: String): String =
+        (get(name) as? JsonPrimitive)?.takeIf { it !is JsonNull }?.content?.trim().orEmpty()
+
+    private fun JsonObject.number(name: String): Double? = (get(name) as? JsonPrimitive)?.doubleOrNull
+
+    private fun encode(text: String): String = URLEncoder.encode(text, "UTF-8")
+
+    /** A time with any offset, as the plain UTC form the rest of the app reads. */
+    private fun instantOf(text: String): String? =
+        runCatching { OffsetDateTime.parse(text).toInstant().toString() }.getOrNull()
+
+    private fun titleCase(text: String): String =
+        text.lowercase().split(" ").joinToString(" ") { word -> word.replaceFirstChar { it.uppercase() } }
+
+    // ---------- Distances ----------
 
     private fun distanceKm(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
         val p1 = lat1 * PI / 180

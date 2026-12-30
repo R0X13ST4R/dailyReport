@@ -150,44 +150,6 @@ internal fun NumbersCard(stats: WaterStats) {
     }
 }
 
-// ---------- Water and the heat ----------
-
-@Composable
-internal fun HeatCard(stats: WaterStats, todayMax: Double?) {
-    val hot = stats.hotAverage
-    val mild = stats.mildAverage
-    Card(title = "Water and the heat") {
-        if (todayMax != null && todayMax >= WaterStats.HOT) {
-            Text("Hot one today: ${Format.degrees(todayMax)}", color = Palette.Warm, fontSize = 17.sp, fontWeight = FontWeight.Bold)
-            Text("Add an extra bottle or two on top of your goal.", color = Palette.Muted, fontSize = 13.sp, modifier = Modifier.padding(bottom = 12.dp))
-        }
-        if (hot == null || mild == null) {
-            Text(
-                "Once you've logged some days of 30° or more and some cooler days, this compares them.",
-                color = Palette.Muted,
-                fontSize = 13.sp,
-            )
-            return@Card
-        }
-        Row(Modifier.fillMaxWidth()) {
-            Figure(Format.litres(hot.first), "on 30°+ days (${hot.second})", Modifier.weight(1f), Palette.Warm)
-            Figure(Format.litres(mild.first), "on cooler days (${mild.second})", Modifier.weight(1f), Palette.Cool)
-        }
-        val gap = hot.first - mild.first
-        Text(
-            when {
-                gap >= 300 -> "You drink ${Format.litres(gap)} more when it's hot. Nice."
-                gap > -300 -> "About the same either way. Hot days need more."
-                else -> "You drink ${Format.litres(-gap)} less when it's hot. Worth watching."
-            },
-            color = Palette.Text,
-            fontSize = 14.sp,
-            modifier = Modifier.padding(top = 12.dp),
-        )
-        Caption("Daily top temperatures for Bowen from Open-Meteo. Days in brackets.")
-    }
-}
-
 // ---------- When you drink ----------
 
 @Composable

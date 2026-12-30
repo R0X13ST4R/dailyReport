@@ -67,7 +67,12 @@ data class Sea(
     val waveHeightM: Double? = null,
     val wavePeriodS: Double? = null,
     val waveDir: String? = null,
+    val tides: List<Tide> = emptyList(),
 )
+
+/** One high or low tide. [metres] is above (or below, when negative) the average sea level. */
+@Serializable
+data class Tide(val time: String = "", val high: Boolean = true, val metres: Double = 0.0)
 
 @Serializable
 data class CurrentWeather(
@@ -228,6 +233,8 @@ data class Space(
     val weather: SpaceWeather? = null,
     val asteroids: Asteroids? = null,
     val fireballs: List<Fireball> = emptyList(),
+    /** Parts of the section that could not be fetched, as "name: reason". */
+    val errors: List<String> = emptyList(),
 )
 
 @Serializable

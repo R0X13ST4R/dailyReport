@@ -38,8 +38,6 @@ import androidx.compose.ui.graphics.toArgb
 import com.dailyreport.app.data.Format
 import com.dailyreport.app.data.WaterStore
 import com.dailyreport.app.data.WaterStats
-import com.dailyreport.app.data.BowenHeat
-import androidx.compose.runtime.produceState
 import com.dailyreport.app.widget.updateWaterWidgets
 import kotlinx.coroutines.launch
 import java.time.format.TextStyle
@@ -273,18 +271,15 @@ internal fun WaterSummaryCard(onClick: () -> Unit) {
 
 /** The Water tab. Everything here is kept on the phone, so it works without a report. */
 @Composable
-internal fun WaterTab(report: com.dailyreport.app.data.Report?) {
+internal fun WaterTab() {
     val (water, change) = rememberWater()
     val context = LocalContext.current
-    val heat by produceState(emptyMap<java.time.LocalDate, Double>()) { value = BowenHeat.load(context) }
-    val stats = remember(water, heat) {
-        WaterStats(WaterStore.allDays(context), WaterStore.allTaps(context), water.goal, heat)
+    val stats = remember(water) {
+        WaterStats(WaterStore.allDays(context), WaterStore.allTaps(context), water.goal)
     }
-    val todayMax = report?.weather?.data?.daily?.firstOrNull()?.max
     WaterTodayCard(water, change)
     YourDayCard(stats)
     WeekCard(water)
-    HeatCard(stats, todayMax)
     NumbersCard(stats)
     BadgesCard(stats)
     WhenCard(stats)

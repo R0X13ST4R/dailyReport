@@ -16,6 +16,9 @@ object Format {
     private val UPDATED = DateTimeFormatter.ofPattern("EEE d MMM, h:mm a", Locale.ENGLISH)
     private val LONG_DATE = DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.ENGLISH)
 
+    private val DAY_TIME = DateTimeFormatter.ofPattern("EEE h:mm a", Locale.ENGLISH)
+    private val DATE = DateTimeFormatter.ofPattern("d MMM", Locale.ENGLISH)
+
     const val STALE_AFTER_HOURS = 36L
 
     fun degrees(value: Double?): String = value?.let { "${it.roundToInt()}°" } ?: "–"
@@ -44,6 +47,16 @@ object Format {
         val gone = Instant.now().epochSecond / 3600 - fetched.epochSecond / 3600
         return hours.drop(gone.coerceIn(0L, hours.size.toLong()).toInt()).take(24)
     }
+
+    /** "Today 3:34 pm" or "Thu 4:10 am", in Bowen's time. */
+    fun dayAndTime(iso: String?): String {
+        val then = instant(iso)?.atZone(BOWEN) ?: return ""
+        val text = then.format(DAY_TIME).replace("AM", "am").replace("PM", "pm")
+        return if (then.toLocalDate() == LocalDate.now(BOWEN)) "Today " + text.substringAfter(' ') else text
+    }
+
+    /** "3 Dec", in Bowen's time. */
+    fun dateOf(iso: String?): String = instant(iso)?.atZone(BOWEN)?.format(DATE).orEmpty()
 
     fun hoursSince(iso: String?): Long? =
         instant(iso)?.let { Duration.between(it, Instant.now()).toHours() }

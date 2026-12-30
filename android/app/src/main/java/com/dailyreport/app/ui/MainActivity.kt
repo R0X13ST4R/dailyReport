@@ -11,6 +11,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.dailyreport.app.data.Report
@@ -36,9 +38,17 @@ class ReportViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    private var lastRefresh = 0L
+
+    /** Coming back to the app after a while fetches the weather again. The first fetch is made above. */
+    fun refreshIfOld() {
+        if (lastRefresh > 0 && System.currentTimeMillis() - lastRefresh > 15 * 60_000) refresh()
+    }
+
     fun refresh() {
         if (refreshing) return
         refreshing = true
+        lastRefresh = System.currentTimeMillis()
         viewModelScope.launch {
             ReportRepository.refresh(getApplication<Application>())
                 .onSuccess {
@@ -64,6 +74,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             DailyReportTheme {
                 val model: ReportViewModel = viewModel()
+                LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { model.refreshIfOld() }
                 ReportScreen(
                     report = model.report,
                     refreshing = model.refreshing,

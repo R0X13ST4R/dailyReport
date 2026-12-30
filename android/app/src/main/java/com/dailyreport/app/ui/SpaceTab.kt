@@ -70,7 +70,6 @@ internal fun SpaceTab(report: Report) {
     space.weather?.let { SpaceWeatherCard(it) }
     IssCard(space)
     EclipsesCard(space)
-    PlanesCard()
     space.crew?.let { CrewCard(it) }
     SpaceNewsCard(report.extras?.data?.spaceNews.orEmpty())
     space.asteroids?.let { AsteroidsCard(it) }
@@ -90,7 +89,7 @@ private fun asteroidPage(name: String): String = "https://ssd.jpl.nasa.gov/tools
 
 /** Makes a row open a web page when tapped, the way headlines do. */
 @Composable
-private fun Modifier.opens(address: String?): Modifier {
+internal fun Modifier.opens(address: String?): Modifier {
     if (address.isNullOrEmpty()) return this
     val uri = LocalUriHandler.current
     return clickable {
@@ -104,7 +103,7 @@ private fun Modifier.opens(address: String?): Modifier {
 
 /** A "more on the web" line at the foot of a card. */
 @Composable
-private fun MoreLink(label: String, address: String) {
+internal fun MoreLink(label: String, address: String) {
     Text("$label ↗", color = Palette.Accent, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.opens(address).padding(top = 10.dp, bottom = 2.dp))
 }
 
@@ -182,7 +181,13 @@ private fun IssCard(space: Space) {
     val passes = space.iss.filterNot { Format.isPast(it.iso) }
     Card(title = "Space station passes over Bowen") {
         if (passes.isEmpty()) {
-            Text("No visible passes in the next few days.", color = Palette.Muted, fontSize = 14.sp)
+            // A failed lookup must not read as "nothing to see".
+            val failed = space.errors.any { it.startsWith("iss") }
+            Text(
+                if (failed) "Could not work out the passes last night, so there may be some." else "No visible passes in the next few days.",
+                color = Palette.Muted,
+                fontSize = 14.sp,
+            )
             return@Card
         }
         val next = passes.first()

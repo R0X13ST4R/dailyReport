@@ -10,8 +10,6 @@ class WaterStats(
     val days: Map<LocalDate, Int>,
     val taps: Map<LocalDate, List<LocalTime>>,
     val goal: Int,
-    /** Bowen's highest temperature each day, where known. */
-    val heat: Map<LocalDate, Double>,
     val today: LocalDate = LocalDate.now(),
 ) {
     val total: Int = days.values.sum()
@@ -81,21 +79,6 @@ class WaterStats(
     val timedBottles: Int = allTimes.size
     val earliest: LocalTime? = allTimes.minOrNull()
 
-    // ---------- Water and the weather ----------
-
-    /** Average on days of 30 degrees or more, and on cooler days, each with its number of days. */
-    val hotAverage: Pair<Int, Int>? = averageWhere { it >= HOT }
-    val mildAverage: Pair<Int, Int>? = averageWhere { it < HOT }
-
-    private fun averageWhere(test: (Double) -> Boolean): Pair<Int, Int>? {
-        val matching = days.filter { (date, _) -> heat[date]?.let(test) == true }
-        if (matching.isEmpty()) return null
-        return matching.values.sum() / matching.size to matching.size
-    }
-
-    /** Whether the goal was met on a day of 32 degrees or more. */
-    val hotGoalDay: Boolean = days.any { (date, ml) -> ml >= goal && (heat[date] ?: 0.0) >= 32.0 }
-
     // ---------- Achievements ----------
 
     class Badge(val name: String, val how: String, val done: Boolean, val progress: Float)
@@ -114,7 +97,6 @@ class WaterStats(
         Badge("Big day", "5 L in one day", (bestDay?.second ?: 0) >= 5000, ((bestDay?.second ?: 0) / 5000f).coerceAtMost(1f)),
         Badge("Early bird", "A bottle before 7 am", earliest?.isBefore(LocalTime.of(7, 0)) == true, if (earliest?.isBefore(LocalTime.of(7, 0)) == true) 1f else 0f),
         Badge("Perfect week", "Goal every day, Monday to Sunday", perfectWeek, (longestStreak / 7f).coerceAtMost(1f)),
-        Badge("Heatwave hero", "Reach your goal on a 32° day", hotGoalDay, if (hotGoalDay) 1f else 0f),
     )
 
     private fun streakBadge(name: String, length: Int) =
@@ -135,9 +117,5 @@ class WaterStats(
         if (litres >= 60) add(String.format(java.util.Locale.US, "%.1f car fuel tanks", litres / 60))
         // An Olympic pool holds about 2.5 million litres.
         if (litres >= 1) add(String.format(java.util.Locale.US, "%.4f%% of an Olympic pool", litres / 2_500_000 * 100))
-    }
-
-    companion object {
-        const val HOT = 30.0
     }
 }

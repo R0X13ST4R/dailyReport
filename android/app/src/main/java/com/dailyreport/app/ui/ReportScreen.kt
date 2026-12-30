@@ -123,13 +123,13 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
                                 }
                                 .verticalScroll(scroll)
                                 .padding(horizontal = 20.dp)
-                                .padding(top = 6.dp, bottom = 150.dp),
+                                .padding(top = 6.dp, bottom = 175.dp),
                             // With no panels, this gap and each section's divider separate one section from the next.
                             verticalArrangement = Arrangement.spacedBy(34.dp),
                         ) {
                             if (page == TAB_WATER) {
                                 // The water log lives on the phone, so this works without a report.
-                                WaterTab(report)
+                                WaterTab()
                             } else if (report == null) {
                                 Card(rule = false) {
                                     Text(
