@@ -28,7 +28,7 @@ import com.dailyreport.app.data.Section
 internal fun EnsoSection(report: Report) {
     val section = report.enso
     val enso = section?.data
-    EnsoStatusCard(section, detailed = true)
+    EnsoStatusCard(section, detailed = true, rule = false)
     if (enso != null) {
         RegionsCard(enso)
         RecordCard(enso)
@@ -39,9 +39,9 @@ internal fun EnsoSection(report: Report) {
 }
 
 @Composable
-internal fun EnsoStatusCard(section: Section<Enso>?, detailed: Boolean, onClick: (() -> Unit)? = null) {
+internal fun EnsoStatusCard(section: Section<Enso>?, detailed: Boolean, rule: Boolean = true, onClick: (() -> Unit)? = null) {
     val data = section?.data
-    Card(title = "El Nino tracker", stale = section?.stale ?: false, onClick = onClick) {
+    Card(title = "El Nino tracker", stale = section?.stale ?: false, onClick = onClick, rule = rule) {
         if (data == null) {
             Unavailable()
             return@Card

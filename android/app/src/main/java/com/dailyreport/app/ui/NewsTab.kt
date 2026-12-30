@@ -65,7 +65,9 @@ private const val GAMES = "Games"
 /** Stories opened since the app started, so they can be shown as read. */
 private val readStories = mutableStateMapOf<String, Boolean>()
 
+/** Short names, so all the topics fit along the top. */
 private fun topicName(id: String, title: String): String = when (id) {
+    "australia" -> "Aus"
     "climate" -> "Climate"
     "tech" -> "Tech"
     else -> title
@@ -108,16 +110,16 @@ internal fun NewsTab(report: Report, modifier: Modifier, notices: @Composable ()
             TopicBar(
                 topics = topics,
                 selected = shownTopic,
-                compact = compact,
                 onSelect = {
                     topic = it
                     scope.launch { list.scrollToItem(0) }
                 },
-                onCompact = {
+            ) {
+                LayoutButton(compact) {
                     compact = !compact
                     settings.edit().putBoolean("compact", compact).apply()
-                },
-            )
+                }
+            }
         }
         item(key = "notices") {
             Column(Modifier.padding(horizontal = 20.dp)) {
@@ -129,7 +131,7 @@ internal fun NewsTab(report: Report, modifier: Modifier, notices: @Composable ()
         if (shownTopic == GAMES && extras != null) {
             item(key = "games") {
                 Column(Modifier.padding(horizontal = 20.dp).padding(top = 18.dp), verticalArrangement = Arrangement.spacedBy(34.dp)) {
-                    FreeGamesCard(extras.freeGames)
+                    FreeGamesCard(extras.freeGames, rule = false)
                     GameDealsCard(extras.gameDeals)
                     ComicCard(extras.comic)
                 }
@@ -146,8 +148,9 @@ internal fun NewsTab(report: Report, modifier: Modifier, notices: @Composable ()
 
 // ---------- The topics ----------
 
+/** A page's topics along its top, used by News and Weather. [end] goes at the right-hand side. */
 @Composable
-private fun TopicBar(topics: List<String>, selected: String, compact: Boolean, onSelect: (String) -> Unit, onCompact: () -> Unit) {
+internal fun TopicBar(topics: List<String>, selected: String, onSelect: (String) -> Unit, end: @Composable () -> Unit = {}) {
     val accent = LocalAccent.current
     Column(Modifier.fillMaxWidth().background(Palette.Background)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -159,7 +162,7 @@ private fun TopicBar(topics: List<String>, selected: String, compact: Boolean, o
                         Text(
                             topic,
                             color = if (on) Palette.Text else Palette.Muted,
-                            // Small enough for all six topics to fit without scrolling.
+                            // Small enough for all seven topics to fit without scrolling.
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
@@ -170,7 +173,7 @@ private fun TopicBar(topics: List<String>, selected: String, compact: Boolean, o
                     }
                 }
             }
-            LayoutButton(compact, onCompact)
+            end()
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.Outline))
     }
@@ -208,6 +211,10 @@ private val SOURCE_COLORS = mapOf(
     "PC Gamer" to Color(0xFFF472B6),
     "3D Printing Industry" to Color(0xFF2DD4BF),
     "Hackaday" to Color(0xFFD9E04C),
+    "The Guardian" to Color(0xFF7CA8FF),
+    "TechCrunch" to Color(0xFF4ADE80),
+    "Wired" to Color(0xFFE5E5EA),
+    "The Decoder" to Color(0xFFA78BFA),
 )
 
 /** Who published it, how long ago, and the topic when the feed is mixed. */

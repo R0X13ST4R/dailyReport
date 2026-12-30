@@ -102,6 +102,8 @@ internal object Shortcuts {
     var openRadar by mutableStateOf(false)
     /** A tab to switch to, or -1. */
     var openTab by mutableStateOf(-1)
+    /** The topic showing on the Weather tab. */
+    var weatherTopic by mutableStateOf(WEATHER_NOW)
     /** The tab the pager has come to rest on. */
     var settledPage by mutableStateOf(0)
 }

@@ -196,10 +196,10 @@ internal fun OnThisDayCard(events: List<HistoryEvent>) {
 // ---------- News tab: games and the comic ----------
 
 @Composable
-internal fun FreeGamesCard(games: List<FreeGame>) {
+internal fun FreeGamesCard(games: List<FreeGame>, rule: Boolean = true) {
     if (games.isEmpty()) return
     val uri = LocalUriHandler.current
-    Card(title = "Free PC games right now") {
+    Card(title = "Free PC games right now", rule = rule) {
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             games.forEach { game ->
                 Column(Modifier.width(210.dp).clickable(enabled = game.link.isNotEmpty()) { uri.openUri(game.link) }) {

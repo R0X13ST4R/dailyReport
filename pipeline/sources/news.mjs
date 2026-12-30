@@ -34,6 +34,18 @@ const GROUPS = [
     ],
   },
   {
+    // Before tech: a story goes to the first group that has it, so AI ones land here.
+    id: 'ai',
+    title: 'AI',
+    feeds: [
+      { source: 'The Guardian', url: 'https://www.theguardian.com/technology/artificialintelligenceai/rss' },
+      { source: 'Ars Technica', url: 'https://arstechnica.com/ai/feed/' },
+      { source: 'TechCrunch', url: 'https://techcrunch.com/category/artificial-intelligence/feed/' },
+      { source: 'Wired', url: 'https://www.wired.com/feed/tag/ai/latest/rss' },
+      { source: 'The Decoder', url: 'https://the-decoder.com/feed/' },
+    ],
+  },
+  {
     id: 'tech',
     title: 'Tech, games & 3D printing',
     feeds: [

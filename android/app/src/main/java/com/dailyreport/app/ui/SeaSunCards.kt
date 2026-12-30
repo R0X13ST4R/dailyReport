@@ -88,12 +88,12 @@ private fun seaState(metres: Double): String = when {
 private val COMPASS_POINTS = listOf("N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW")
 
 @Composable
-internal fun SeaCard(weather: Weather) {
+internal fun SeaCard(weather: Weather, rule: Boolean = true) {
     val sea = weather.sea ?: return
     val height = sea.waveHeightM
     val temp = sea.temp
 
-    Card(title = "Sea off Bowen") {
+    Card(title = "Sea off Bowen", rule = rule) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(

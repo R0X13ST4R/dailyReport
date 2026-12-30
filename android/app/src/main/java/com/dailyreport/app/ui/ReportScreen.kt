@@ -123,6 +123,8 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
                         if (page == TAB_NEWS && report != null) {
                             // Hundreds of stories, so this page is a list that only builds what is on screen.
                             NewsTab(report, pageModifier) { Notices(report, error) }
+                        } else if (page == TAB_WEATHER && report != null) {
+                            WeatherTab(report, scroll, pageModifier) { Notices(report, error) }
                         } else Column(
                             pageModifier
                                 .verticalScroll(scroll)
@@ -146,7 +148,6 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
                             } else {
                                 when (page) {
                                     TAB_TODAY -> TodayTab(report, goTo) { Header(report, error) }
-                                    TAB_WEATHER -> WeatherTab(report)
                                     else -> SpaceTab(report)
                                 }
                             }

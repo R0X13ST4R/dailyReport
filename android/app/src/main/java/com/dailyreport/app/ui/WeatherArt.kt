@@ -52,10 +52,10 @@ import kotlin.math.sin
  * drawn weather symbol beside it. Nothing moves, so it costs nothing while scrolling.
  */
 @Composable
-internal fun SkyHero(weather: Weather, moonFraction: Double?, onClick: (() -> Unit)? = null) {
+internal fun SkyHero(weather: Weather, moonFraction: Double?, rule: Boolean = true, onClick: (() -> Unit)? = null) {
     val now = weather.current
     val today = weather.daily.firstOrNull()
-    Card(onClick = onClick) {
+    Card(onClick = onClick, rule = rule) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(weather.location + now.time.substringAfter('T', "").let { if (it.isEmpty()) "" else " · ${Format.clock(it)}" }, color = Palette.Muted, fontSize = 13.sp)

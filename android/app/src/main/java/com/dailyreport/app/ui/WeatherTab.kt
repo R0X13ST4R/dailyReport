@@ -1,6 +1,11 @@
 package com.dailyreport.app.ui
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
@@ -39,30 +44,59 @@ import com.dailyreport.app.data.Section
 import com.dailyreport.app.data.Warnings
 import com.dailyreport.app.data.Weather
 
+internal const val WEATHER_NOW = "Now"
+internal const val WEATHER_CLIMATE = "Climate"
+private const val WEATHER_FORECAST = "Forecast"
+private const val WEATHER_SEA_SKY = "Sea & sky"
+private val WEATHER_TOPICS = listOf(WEATHER_NOW, WEATHER_FORECAST, WEATHER_SEA_SKY, WEATHER_CLIMATE)
+
+/** The weather in four topics along the top, like the news. The topics stay put while the page scrolls. */
 @Composable
-internal fun WeatherTab(report: Report) {
+internal fun WeatherTab(report: Report, scroll: ScrollState, modifier: Modifier, notices: @Composable () -> Unit) {
+    val topic = Shortcuts.weatherTopic
+    // Each topic opens at its top.
+    LaunchedEffect(topic) { scroll.scrollTo(0) }
+    Column(modifier) {
+        TopicBar(WEATHER_TOPICS, topic, onSelect = { Shortcuts.weatherTopic = it })
+        Column(
+            Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 20.dp).padding(top = 18.dp, bottom = PAGE_BOTTOM),
+            verticalArrangement = Arrangement.spacedBy(34.dp),
+        ) {
+            notices()
+            WeatherTopic(topic, report)
+        }
+    }
+}
+
+/** The sections of one topic. The first has no divider, because the topic bar's line is right above it. */
+@Composable
+private fun WeatherTopic(topic: String, report: Report) {
     val section = report.weather
     val weather = section?.data
     val moon = report.moon?.data
-    // Order chosen by the user: conditions now at the top, then the live radar, then the forecasts.
-    if (weather != null) SkyHero(weather, moon?.fraction)
-    BomdOutCard()
-    if (weather == null) {
-        Card(title = "Bowen", stale = section?.stale ?: false) { Unavailable() }
-    } else {
-        if (section?.stale == true) Text("Weather was not updated last night.", color = Palette.Warm, fontSize = 12.sp)
-        DialsCard(weather)
+    if (weather == null && topic != WEATHER_CLIMATE) Card(title = "Bowen", stale = section?.stale ?: false, rule = false) { Unavailable() }
+    if (weather != null && section?.stale == true) Text("Weather was not updated last night.", color = Palette.Warm, fontSize = 12.sp)
+    when (topic) {
+        WEATHER_FORECAST -> if (weather != null) {
+            HourlyCard(weather, section?.fetchedAt, rule = false)
+            ForecastCard(weather)
+            RainCard(weather)
+        }
+        WEATHER_SEA_SKY -> {
+            if (weather != null) SeaCard(weather, rule = false)
+            SunCard(weather)
+            MoonCard(moon)
+        }
+        WEATHER_CLIMATE -> {
+            EnsoSection(report)
+            EarthquakesCard(section?.fetchedAt)
+        }
+        else -> {
+            if (weather != null) SkyHero(weather, moon?.fraction, rule = false)
+            BomdOutCard()
+            if (weather != null) DialsCard(weather)
+        }
     }
-    MoonCard(moon)
-    if (weather != null) {
-        HourlyCard(weather, section?.fetchedAt)
-        ForecastCard(weather)
-        RainCard(weather)
-        SeaCard(weather)
-    }
-    SunCard(weather)
-    EarthquakesCard(section?.fetchedAt)
-    EnsoSection(report)
 }
 
 @Composable
@@ -114,7 +148,7 @@ private fun DialsCard(weather: Weather) {
 
 /** Hour-by-hour columns with the temperature drawn as one continuous curve through them. */
 @Composable
-internal fun HourlyCard(weather: Weather, fetchedAt: String?) {
+internal fun HourlyCard(weather: Weather, fetchedAt: String?, rule: Boolean = true) {
     val hours = Format.nextHours(weather.hourly, fetchedAt)
     if (hours.size < 2) return
     val temps = hours.map { it.temp ?: 0.0 }
@@ -123,7 +157,7 @@ internal fun HourlyCard(weather: Weather, fetchedAt: String?) {
     val column = 58.dp
     val curveHeight = 54.dp
 
-    Card(title = "Next 24 hours") {
+    Card(title = "Next 24 hours", rule = rule) {
         Box(Modifier.horizontalScroll(rememberScrollState())) {
             Canvas(Modifier.padding(top = 76.dp).width(column * hours.size).height(curveHeight)) {
                 val step = size.width / hours.size

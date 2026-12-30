@@ -28,9 +28,15 @@ internal fun TodayTab(report: Report, goTo: (Int) -> Unit, header: @Composable (
     HolidayCard(extras?.holiday)
     FactCard(extras?.fact)
     WaterSummaryCard(onClick = { goTo(TAB_WATER) })
-    EnsoStatusCard(report.enso, detailed = false, onClick = { goTo(TAB_WEATHER) })
+    EnsoStatusCard(report.enso, detailed = false, onClick = {
+        Shortcuts.weatherTopic = WEATHER_CLIMATE
+        goTo(TAB_WEATHER)
+    })
     if (weather != null) {
-        SkyHero(weather, report.moon?.data?.fraction, onClick = { goTo(TAB_WEATHER) })
+        SkyHero(weather, report.moon?.data?.fraction, onClick = {
+            Shortcuts.weatherTopic = WEATHER_NOW
+            goTo(TAB_WEATHER)
+        })
     }
 
     val top = report.news?.data?.groups.orEmpty().mapNotNull { it.items.firstOrNull() }
