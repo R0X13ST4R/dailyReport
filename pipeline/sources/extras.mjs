@@ -1,4 +1,4 @@
-// Smaller daily extras: local wildlife, free games and deals, spaceflight news,
+// Smaller daily extras: local wildlife, new and free games, deals, spaceflight news,
 // on-this-day history, a fact, a trivia question and the next public holiday.
 // Each is fetched on its own; one failing leaves the others in place.
 
@@ -95,6 +95,54 @@ async function gameDeals() {
     }));
 }
 
+// ---------- Popular new games (Steam) ----------
+
+const NEW_GAME_DAYS = 60;
+const NEW_GAME_LIKED = 70;
+// Steam's own labels for adult-only games: content notes 3 and 4, and the tags for sexual content.
+const ADULT_NOTES = [3, 4];
+const ADULT_TAGS = [12095, 9130, 24904];
+
+/** Steam's "popular new releases", cut to the ones most played and liked. Prices are Australian. */
+async function newGames(now) {
+  const params = new URLSearchParams({
+    query: '', start: '0', count: '100', filter: 'popularnew', sort_by: 'Released_DESC',
+    category1: '998', os: 'win', infinite: '1', cc: 'au', l: 'english',
+  });
+  const html = (await fetchJson(`https://store.steampowered.com/search/results/?${params}`)).results_html ?? '';
+  const cutoff = now.getTime() - NEW_GAME_DAYS * 86400000;
+  const numbers = (row, name) => (row.match(new RegExp(`data-ds-${name}="\\[([\\d,]*)\\]"`))?.[1] ?? '').split(',').filter(Boolean).map(Number);
+
+  const games = [];
+  for (const [row] of html.matchAll(/<a href[\s\S]*?<\/a>/g)) {
+    const title = row.match(/class="title">([^<]*)</)?.[1];
+    const link = row.match(/href="(https:\/\/store\.steampowered\.com\/app\/[^"?]*)/)?.[1];
+    // Just a year or a month means the date is not settled, so only full dates count.
+    const day = row.match(/search_released[^>]*>\s*(\d{1,2} [A-Z][a-z]{2}, \d{4})\s*</)?.[1];
+    const reviews = row.match(/(\d+)% of the ([\d,]+) user reviews/);
+    const cents = row.match(/data-price-final="(\d+)"/)?.[1];
+    if (!title || !link || !day || !reviews) continue;
+    const released = Date.parse(`${day.replace(',', '')} UTC`);
+    if (!(released >= cutoff && released <= now.getTime() + 86400000)) continue;
+    if (Number(reviews[1]) < NEW_GAME_LIKED) continue;
+    if (numbers(row, 'descids').some((id) => ADULT_NOTES.includes(id))) continue;
+    if (numbers(row, 'tagids').some((id) => ADULT_TAGS.includes(id))) continue;
+    games.push({
+      title: decodeEntities(title).replace(/[™®©]/g, '').trim(),
+      released: new Date(released).toISOString().slice(0, 10),
+      liked: Number(reviews[1]),
+      reviews: Number(reviews[2].replace(/,/g, '')),
+      price: cents == null ? null : Number(cents) / 100,
+      image: https(row.match(/<img src="([^"]+)"/)?.[1]),
+      link,
+    });
+  }
+  if (!games.length) throw new Error('No new games could be read from Steam');
+  return games
+    .sort((a, b) => b.reviews - a.reviews).slice(0, 10)
+    .sort((a, b) => b.released.localeCompare(a.released));
+}
+
 // ---------- Space news ----------
 
 async function spaceNews() {
@@ -180,8 +228,9 @@ export async function getExtras(now = new Date()) {
     }
   };
 
-  const [animals, giveaways, deals, news, history, dailyFact, question, holiday] = await Promise.all([
+  const [animals, releases, giveaways, deals, news, history, dailyFact, question, holiday] = await Promise.all([
     attempt('wildlife', wildlife),
+    attempt('newGames', () => newGames(now)),
     attempt('freeGames', freeGames),
     attempt('gameDeals', gameDeals),
     attempt('spaceNews', spaceNews),
@@ -192,12 +241,13 @@ export async function getExtras(now = new Date()) {
     attempt('holiday', () => nextHoliday(today)),
   ]);
 
-  const parts = [animals, giveaways, deals, news, history, dailyFact, question, holiday];
+  const parts = [animals, releases, giveaways, deals, news, history, dailyFact, question, holiday];
   if (parts.every((p) => p == null)) throw new Error(`No extras available. ${errors.join('; ')}`);
 
   return {
     date: today.iso,
     wildlife: animals,
+    newGames: releases,
     freeGames: giveaways,
     gameDeals: deals,
     spaceNews: news,

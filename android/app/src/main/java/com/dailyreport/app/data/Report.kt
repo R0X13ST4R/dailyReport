@@ -366,6 +366,7 @@ data class Fireball(
 data class Extras(
     val date: String = "",
     val wildlife: Wildlife? = null,
+    val newGames: List<NewGame> = emptyList(),
     val freeGames: List<FreeGame> = emptyList(),
     val gameDeals: List<GameDeal> = emptyList(),
     val spaceNews: List<Headline> = emptyList(),
@@ -396,6 +397,18 @@ data class FreeGame(
     val store: String = "",
     val worth: String? = null,
     val ends: String? = null,
+    val image: String? = null,
+    val link: String = "",
+)
+
+/** A popular game that came out lately. [liked] is the percentage of good reviews; [price] is in Australian dollars. */
+@Serializable
+data class NewGame(
+    val title: String = "",
+    val released: String = "",
+    val liked: Int = 0,
+    val reviews: Int = 0,
+    val price: Double? = null,
     val image: String? = null,
     val link: String = "",
 )

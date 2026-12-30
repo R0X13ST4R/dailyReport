@@ -8558,7 +8558,99 @@
     "date": "2027-01-01",
     "inDays": 2
    },
-   "errors": []
+   "errors": [],
+   "newGames": [
+    {
+     "title": "Defilade",
+     "released": "2026-12-15",
+     "liked": 81,
+     "reviews": 5045,
+     "price": 26.9,
+     "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5246700/f458f42ddd411d9afcea778648d79fbbeff4a6b2/capsule_231x87.jpg?t=1797346593",
+     "link": "https://store.steampowered.com/app/5246700/Defilade/"
+    },
+    {
+     "title": "Path of Exile 2",
+     "released": "2026-12-11",
+     "liked": 77,
+     "reviews": 153372,
+     "price": 0,
+     "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2694490/1045360d7ccbcaf236ca2e662786ec537f4b965f/capsule_231x87.jpg?t=1797984923",
+     "link": "https://store.steampowered.com/app/2694490/Path_of_Exile_2/"
+    },
+    {
+     "title": "Drunken Goddess Reflux",
+     "released": "2026-12-08",
+     "liked": 95,
+     "reviews": 17165,
+     "price": 7.05,
+     "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4150720/91de414170ea29202f38dbd457daa8616b779518/capsule_231x87.jpg?t=1797536596",
+     "link": "https://store.steampowered.com/app/4150720/Drunken_Goddess_Reflux/"
+    },
+    {
+     "title": "Dirt Town",
+     "released": "2026-12-04",
+     "liked": 96,
+     "reviews": 4330,
+     "price": 34.95,
+     "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5275590/4b6066e0bd584f3e24711e3f3910f18bf3964b27/capsule_231x87.jpg?t=1797984112",
+     "link": "https://store.steampowered.com/app/5275590/Dirt_Town/"
+    },
+    {
+     "title": "Warhammer 40,000: Dawn of War IV",
+     "released": "2026-12-03",
+     "liked": 78,
+     "reviews": 9955,
+     "price": 95.95,
+     "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2272360/58655009cee15d3af27c68a064a7a351853fea0b/capsule_231x87.jpg?t=1797861289",
+     "link": "https://store.steampowered.com/app/2272360/Warhammer_40000_Dawn_of_War_IV/"
+    },
+    {
+     "title": "SCRAPSCRAP",
+     "released": "2026-12-01",
+     "liked": 97,
+     "reviews": 5614,
+     "price": 11.3,
+     "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5279840/ac107231ed0c66947858b3b17e620f28914d848e/capsule_231x87.jpg?t=1798596018",
+     "link": "https://store.steampowered.com/app/5279840/SCRAPSCRAP/"
+    },
+    {
+     "title": "SHRED A BILLION",
+     "released": "2026-11-24",
+     "liked": 96,
+     "reviews": 4118,
+     "price": 9.9,
+     "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5472080/4241e6a58cf5461b96f9ed399e661fa16391d0fa/capsule_231x87.jpg?t=1797741525",
+     "link": "https://store.steampowered.com/app/5472080/SHRED_A_BILLION/"
+    },
+    {
+     "title": "just volleyball",
+     "released": "2026-11-16",
+     "liked": 97,
+     "reviews": 4885,
+     "price": 7.91,
+     "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5037200/9b8e9e36b07f2aa8de2b1199fcbcf0bcb941e612/capsule_231x87.jpg?t=1794852941",
+     "link": "https://store.steampowered.com/app/5037200/just_volleyball/"
+    },
+    {
+     "title": "Zombies Aren't Real",
+     "released": "2026-11-13",
+     "liked": 95,
+     "reviews": 3968,
+     "price": 11.32,
+     "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5185890/4dfc1ad826933c4d3a1d344533b377b1b4a0397c/capsule_231x87.jpg?t=1797001446",
+     "link": "https://store.steampowered.com/app/5185890/Zombies_Arent_Real/"
+    },
+    {
+     "title": "Casualties: Unknown",
+     "released": "2026-11-09",
+     "liked": 98,
+     "reviews": 7545,
+     "price": 26.36,
+     "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4576490/4bd0ac964ae0f701937990ca144a08cd36e74f9e/capsule_231x87.jpg?t=1794232782",
+     "link": "https://store.steampowered.com/app/4576490/Casualties_Unknown/"
+    }
+   ]
   }
  }
 }

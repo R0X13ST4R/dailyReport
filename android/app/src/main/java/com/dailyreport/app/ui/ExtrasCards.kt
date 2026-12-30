@@ -44,6 +44,7 @@ import com.dailyreport.app.data.Fact
 import com.dailyreport.app.data.Format
 import com.dailyreport.app.data.FreeGame
 import com.dailyreport.app.data.GameDeal
+import com.dailyreport.app.data.NewGame
 import com.dailyreport.app.data.Headline
 import com.dailyreport.app.data.HistoryEvent
 import com.dailyreport.app.data.Holiday
@@ -193,6 +194,47 @@ internal fun OnThisDayCard(events: List<HistoryEvent>) {
 }
 
 // ---------- News tab: games ----------
+
+@Composable
+internal fun NewGamesCard(games: List<NewGame>, rule: Boolean = true) {
+    if (games.isEmpty()) return
+    val uri = LocalUriHandler.current
+    Card(title = "Popular new games", rule = rule) {
+        games.forEachIndexed { index, game ->
+            if (index > 0) Line()
+            Row(
+                Modifier.fillMaxWidth().clickable(enabled = game.link.isNotEmpty()) { uri.openUri(game.link) }.padding(vertical = 9.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                AsyncImage(
+                    model = game.image,
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.size(width = 116.dp, height = 44.dp).clip(RoundedCornerShape(8.dp)),
+                )
+                Spacer(Modifier.width(10.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(game.title, color = Palette.Text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text("${game.liked}% liked it", color = Palette.Muted, fontSize = 12.sp, maxLines = 1)
+                }
+                Spacer(Modifier.width(10.dp))
+                Column(horizontalAlignment = Alignment.End) {
+                    val price = game.price
+                    if (price != null) {
+                        Text(
+                            if (price == 0.0) "Free" else String.format(Locale.US, "A$%.2f", price),
+                            color = Palette.Calm,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
+                    Text(Format.shortDate(game.released), color = Palette.Muted, fontSize = 12.sp)
+                }
+            }
+        }
+        Caption("The most reviewed PC games on Steam from the last two months that players liked, newest first. Prices are in Australian dollars and can change.")
+    }
+}
 
 @Composable
 internal fun FreeGamesCard(games: List<FreeGame>, rule: Boolean = true) {
