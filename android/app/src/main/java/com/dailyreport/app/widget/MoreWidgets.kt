@@ -48,7 +48,7 @@ import com.dailyreport.app.art.Art
 import com.dailyreport.app.data.Format
 import com.dailyreport.app.data.Headline
 import com.dailyreport.app.data.Moon
-import com.dailyreport.app.data.MoonPhase
+import com.dailyreport.app.data.MoonOn
 import com.dailyreport.app.data.Report
 import com.dailyreport.app.data.Space
 import com.dailyreport.app.data.WaterStore
@@ -229,7 +229,7 @@ private fun MoonStrip(size: DpSize) {
 
     Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom, horizontalAlignment = Alignment.CenterHorizontally) {
         for (day in -eachSide..eachSide) {
-            val phase = MoonPhase(now.plus(day.toLong(), ChronoUnit.DAYS))
+            val phase = MoonOn(now.plus(day.toLong(), ChronoUnit.DAYS))
             val isToday = day == 0
             val side = if (isToday) todaySide else otherSide
             Column(GlanceModifier.width(if (isToday) TODAY_WIDTH.dp else slot), horizontalAlignment = Alignment.CenterHorizontally) {

@@ -6,7 +6,7 @@ import kotlin.math.cos
 import kotlin.math.roundToInt
 
 /** The moon's phase at any moment, worked out the same way as the nightly report's (pipeline/sources/moon.mjs). */
-class MoonPhase(at: Instant) {
+class MoonOn(at: Instant) {
     /** How far through its cycle the moon is: 0 is new, 0.5 is full. */
     val fraction: Double = ((at.toEpochMilli() - KNOWN_NEW_MOON) / 86_400_000.0 / SYNODIC_DAYS).mod(1.0)
     /** Percent of the face that is lit. */
