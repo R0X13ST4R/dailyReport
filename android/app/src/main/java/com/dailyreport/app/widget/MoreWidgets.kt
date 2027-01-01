@@ -48,6 +48,7 @@ import com.dailyreport.app.art.Art
 import com.dailyreport.app.data.Format
 import com.dailyreport.app.data.Headline
 import com.dailyreport.app.data.Moon
+import com.dailyreport.app.data.MoonPhase
 import com.dailyreport.app.data.Report
 import com.dailyreport.app.data.Space
 import com.dailyreport.app.data.WaterStore
@@ -56,7 +57,9 @@ import com.dailyreport.app.ui.Palette
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import java.time.Instant
 import java.time.LocalDate
+import java.time.temporal.ChronoUnit
 
 private val DpSize.isTiny get() = width < 110.dp || height < 60.dp
 private val DpSize.isShort get() = height < 100.dp
@@ -208,8 +211,55 @@ class MoonWidgetReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = MoonWidget()
 }
 
+/** The moon on the days before and after today, oldest first, with today larger in the middle. */
+@Composable
+private fun MoonStrip(size: DpSize) {
+    val texture = Art.moonTexture(LocalContext.current)
+    val now = Instant.now()
+    val today = LocalDate.now()
+    val eachSide = when {
+        size.width >= 330.dp -> 3
+        size.width >= 230.dp -> 2
+        else -> 1
+    }
+    val twoLines = size.height >= 80.dp
+    val todaySide = (size.height.value - 16f - (if (twoLines) 30f else 15f)).coerceIn(24f, 60f)
+    val otherSide = todaySide * 0.76f
+    val slot = ((size.width.value - 16f - TODAY_WIDTH) / (eachSide * 2)).dp
+
+    Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom, horizontalAlignment = Alignment.CenterHorizontally) {
+        for (day in -eachSide..eachSide) {
+            val phase = MoonPhase(now.plus(day.toLong(), ChronoUnit.DAYS))
+            val isToday = day == 0
+            val side = if (isToday) todaySide else otherSide
+            Column(GlanceModifier.width(if (isToday) TODAY_WIDTH.dp else slot), horizontalAlignment = Alignment.CenterHorizontally) {
+                Image(
+                    ImageProvider(Art.moon(phase.fraction, px(side) * 3 / 2, texture = texture)),
+                    phase.name,
+                    GlanceModifier.size(side.dp),
+                )
+                WidgetText(
+                    if (isToday) phase.name else today.plusDays(day.toLong()).dayOfWeek.getDisplayName(java.time.format.TextStyle.SHORT, java.util.Locale.ENGLISH),
+                    size = 10.sp,
+                    color = if (day < 0) Palette.Muted else Palette.Text,
+                    bold = isToday,
+                )
+                if (twoLines) WidgetText("${phase.illumination}%" + if (isToday) " lit" else "", size = 10.sp, color = Palette.Muted)
+            }
+        }
+    }
+}
+
+/** Room for today's moon and the longest phase name under it, in dp. */
+private const val TODAY_WIDTH = 94f
+
 @Composable
 private fun ColumnScope.MoonContent(moon: Moon?, size: DpSize) {
+    // One row high with room either side: the days around today as well.
+    if (size.isShort && !size.isTiny && size.width >= 170.dp) {
+        MoonStrip(size)
+        return
+    }
     if (moon == null) {
         WidgetText("–", size = 22.sp, color = Palette.Muted)
         return
