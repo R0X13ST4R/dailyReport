@@ -8,6 +8,11 @@
     <!-- Optional water reminders, only when turned on in the Water tab. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- Lets the radar widget check that Edge is installed before opening the site in it. -->
+    <queries>
+        <package android:name="com.microsoft.emmx" />
+    </queries>
+
     <application
         android:name=".DailyReportApp"
         android:allowBackup="true"

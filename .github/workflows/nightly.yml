@@ -2,10 +2,11 @@ name: Nightly report
 
 on:
   schedule:
-    # 14:17 UTC = 12:17 am in Bowen (UTC+10, no daylight saving). GitHub starts scheduled runs
-    # hours late (3 to 8 hours, Dec 2026), so this asks early to have the report by morning. Not
-    # before midnight, or the report would be dated the day before.
-    - cron: "17 14 * * *"
+    # Wanted: a report made between midnight and 6 am in Bowen (UTC+10, no daylight saving), which
+    # is 14:00 to 20:00 UTC. GitHub starts scheduled runs hours late (3 to 8 hours, Dec 2026), so
+    # this asks every hour from 7:17 pm to 5:17 am. The first run to start after midnight makes the
+    # report. The others see that the day already has one and stop.
+    - cron: "17 9-19 * * *"
   workflow_dispatch:
 
 permissions:
@@ -20,20 +21,42 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # The branch as it is now, not as it was when the run was queued, so a late run sees a
+      # report that another run has just saved.
       - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Check whether today already has a report
+        id: check
+        env:
+          TZ: Australia/Brisbane
+        run: |
+          made=$(date -d "$(jq -r .generatedAt data/report.json)" +%F || true)
+          today=$(date +%F)
+          echo "Last report: $made. Today in Bowen: $today."
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$made" = "$today" ]; then
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - uses: actions/setup-node@v4
+        if: steps.check.outputs.needed == 'true'
         with:
           node-version: 22
 
       - name: Install libraries
+        if: steps.check.outputs.needed == 'true'
         working-directory: pipeline
         run: npm ci
 
       - name: Build report
+        if: steps.check.outputs.needed == 'true'
         run: node pipeline/build-report.mjs
 
       - name: Commit report
+        if: steps.check.outputs.needed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -41,6 +64,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
-            git commit -m "Nightly report $(date -u +%Y-%m-%d)"
+            git commit -m "Nightly report $(TZ=Australia/Brisbane date +%F)"
             git push
           fi

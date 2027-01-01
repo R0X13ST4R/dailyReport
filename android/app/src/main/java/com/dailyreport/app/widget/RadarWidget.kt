@@ -3,6 +3,7 @@ package com.dailyreport.app.widget
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
+import android.net.Uri
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -31,7 +32,7 @@ import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.padding
 import androidx.glance.unit.ColorProvider
 import com.dailyreport.app.data.RadarSnapshot
-import com.dailyreport.app.ui.MainActivity
+import com.dailyreport.app.ui.BOMD_OUT_URL
 import com.dailyreport.app.ui.Palette
 import com.dailyreport.app.work.RadarWorker
 import kotlinx.coroutines.Dispatchers
@@ -42,8 +43,7 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 /**
- * Rain radar around Bowen as a still picture. Tapping it opens the live BOM'D OUT map full
- * screen in the app.
+ * Rain radar around Bowen as a still picture. Tapping it opens the BOM'D OUT site in Edge.
  */
 class RadarWidget : GlanceAppWidget() {
     override val sizeMode: SizeMode = SizeMode.Exact
@@ -53,11 +53,7 @@ class RadarWidget : GlanceAppWidget() {
         // Fetch straight away when the widget is new or its picture is more than 10 minutes old.
         if (first.second < System.currentTimeMillis() / 1000 - 600) RadarWorker.refreshNow(context)
 
-        val open = actionStartActivity(
-            Intent(context, MainActivity::class.java)
-                .putExtra(MainActivity.EXTRA_OPEN, MainActivity.OPEN_RADAR)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-        )
+        val open = actionStartActivity(openSite(context))
         provideContent {
             val change by RadarSnapshot.changes.collectAsState()
             val (picture, time) = produceState(first, change) { value = loadSnapshot(context) }.value
@@ -110,7 +106,15 @@ class RadarWidget : GlanceAppWidget() {
         RadarSnapshot.load(context) to RadarSnapshot.frameTime(context)
     }
 
+    /** Opens the site in Edge, or in the phone's usual browser if Edge is not installed. */
+    private fun openSite(context: Context): Intent {
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(BOMD_OUT_URL)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        if (context.packageManager.getLaunchIntentForPackage(EDGE) != null) intent.setPackage(EDGE)
+        return intent
+    }
+
     private companion object {
+        const val EDGE = "com.microsoft.emmx"
         val TIME: DateTimeFormatter = DateTimeFormatter.ofPattern("h:mm a", Locale.ENGLISH).withZone(ZoneId.systemDefault())
     }
 }

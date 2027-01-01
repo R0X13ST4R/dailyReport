@@ -40,7 +40,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 
-private const val BOMD_OUT_URL = "https://bomdout.pages.dev/"
+internal const val BOMD_OUT_URL = "https://bomdout.pages.dev/"
 private const val BOMD_OUT_HOST = "bomdout.pages.dev"
 
 /**
@@ -60,7 +60,7 @@ internal fun BomdOutCard(mode: String? = null, title: String = "BOM'D OUT live r
         val screenHeight = with(LocalDensity.current) { LocalConfiguration.current.screenHeightDp.dp.toPx() }
         // Its animation also holds still while the page scrolls, so scrolling stays smooth.
         val scrolling = LocalPageScroll.current?.isScrollInProgress == true
-        val active = onScreen && !scrolling && (page < 0 || Shortcuts.settledPage == page) && !fullScreen && !Shortcuts.openRadar
+        val active = onScreen && !scrolling && (page < 0 || Shortcuts.settledPage == page) && !fullScreen
         var built by remember { mutableStateOf(false) }
         if (onScreen && (page < 0 || Shortcuts.settledPage == page)) built = true
         Box(
@@ -75,7 +75,7 @@ internal fun BomdOutCard(mode: String? = null, title: String = "BOM'D OUT live r
                 },
         ) {
             // While the map is open full screen the small one is removed, so only one copy runs.
-            if (built && !fullScreen && !Shortcuts.openRadar) BomdOutView(Modifier.fillMaxSize(), mode, active)
+            if (built && !fullScreen) BomdOutView(Modifier.fillMaxSize(), mode, active)
             if (!built) Text("Loading map…", color = Palette.Muted, fontSize = 12.sp, modifier = Modifier.align(Alignment.Center))
         }
         Row(Modifier.fillMaxWidth().padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -97,9 +97,8 @@ internal fun BomdOutCard(mode: String? = null, title: String = "BOM'D OUT live r
     if (fullScreen) BomdOutFullScreen(onClose = { fullScreen = false }, mode = mode)
 }
 
-/** Set from outside the screen (a widget tap) to ask for something to be opened. */
+/** Set from outside the screen (a widget or reminder tap) to ask for something to be opened. */
 internal object Shortcuts {
-    var openRadar by mutableStateOf(false)
     /** A tab to switch to, or -1. */
     var openTab by mutableStateOf(-1)
     /** The topic showing on the Weather tab. */
@@ -116,7 +115,7 @@ internal val LocalPageScroll = compositionLocalOf<androidx.compose.foundation.Sc
 
 /** The map over the whole screen, with a Close button. */
 @Composable
-internal fun BomdOutFullScreen(onClose: () -> Unit, mode: String? = null) {
+private fun BomdOutFullScreen(onClose: () -> Unit, mode: String? = null) {
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Box(Modifier.fillMaxSize().background(Palette.Background).statusBarsPadding()) {
             BomdOutView(Modifier.fillMaxSize(), mode)

@@ -96,9 +96,6 @@ fun ReportScreen(report: Report?, refreshing: Boolean, error: String?, onRefresh
         }
     }
 
-    // Set when the radar widget is tapped: the map opens full screen over whichever tab is showing.
-    if (Shortcuts.openRadar) BomdOutFullScreen(onClose = { Shortcuts.openRadar = false })
-
     Box(Modifier.fillMaxSize().background(Palette.Background)) {
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
             UpdateBanner()
