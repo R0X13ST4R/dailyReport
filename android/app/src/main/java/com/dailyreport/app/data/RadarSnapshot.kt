@@ -6,6 +6,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
+import android.util.Log
 import android.view.View
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -34,6 +35,7 @@ import kotlin.coroutines.resume
  */
 object RadarSnapshot {
 
+    private const val TAG = "RadarSnapshot"
     private const val URL = "https://bomdout.pages.dev/"
     /** The hidden browser's width in screen pixels; the saved picture is scaled down to [SAVED] wide. */
     private const val VIEW_PX = 1080
@@ -112,6 +114,8 @@ object RadarSnapshot {
     /**
      * Runs before the site's scripts. The site draws its smooth rain with WebGL, which a hidden
      * browser cannot photograph; with WebGL unavailable it falls back to plain radar images.
+     * The site also loads no radar while its page is hidden, which this one always is, so the
+     * page is told it is showing.
      */
     private const val NO_WEBGL_JS = """
 (function () {
@@ -126,6 +130,10 @@ object RadarSnapshot {
   }
   block(window.HTMLCanvasElement && HTMLCanvasElement.prototype);
   block(window.OffscreenCanvas && OffscreenCanvas.prototype);
+  try {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: function () { return false; } });
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: function () { return 'visible'; } });
+  } catch (e) {}
 })();
 """
 
@@ -155,12 +163,20 @@ object RadarSnapshot {
     if (s.cityLayer) {
       s.cityLayer.eachLayer(function (l) {
         if (l.options && l.options.icon && l.options.icon.options.className === 'city-label') {
-          window.__drCities.push({ n: String(l.options.icon.options.html), ll: l.getLatLng() });
+          // The label is page code: the name is its first piece of plain text, and any tags
+          // after it are the site's own notes.
+          var html = l.options.icon.options.html, box = document.createElement('div');
+          if (html && html.nodeType) box.appendChild(html.cloneNode(true)); else box.innerHTML = String(html);
+          var first = box.firstChild, name = first && first.nodeType === 3 ? first.nodeValue : box.textContent;
+          window.__drCities.push({ n: name.trim(), ll: l.getLatLng() });
         }
       });
       s.map.removeLayer(s.cityLayer);
     }
     try { B.setBowenRingsVisible(false); } catch (e) {}
+    // The moving wind lines are a canvas over the whole map that rubs out its own trails, which
+    // can rub out the entire photograph. The wind's colours are ordinary pictures and stay.
+    document.querySelectorAll('#map canvas').forEach(function (c) { c.remove(); });
     s.map.invalidateSize();
     s.map.setView(B.CONFIG.center, B.CONFIG.zoom, { animate: false });
     return label;
@@ -188,6 +204,26 @@ object RadarSnapshot {
   }
 })()
 """
+
+    /**
+     * Tried one after the other when the picture comes out blank, each taking away more of the
+     * site's effects: first its colour filters, then everything but the map and the rain.
+     */
+    private val SIMPLER_JS = listOf(
+        """
+(function () {
+  document.querySelectorAll('#map canvas').forEach(function (c) { c.remove(); });
+  document.querySelectorAll('.leaflet-pane').forEach(function (p) { p.style.filter = 'none'; p.style.clipPath = 'none'; });
+})()
+""",
+        """
+(function () {
+  document.querySelectorAll('.leaflet-map-pane > .leaflet-pane').forEach(function (p) {
+    if (!/leaflet-(tile|radar)-pane/.test(p.className)) p.style.display = 'none';
+  });
+})()
+""",
+    )
 
     /** Where the towns sit on the map now, in page pixels, with the map's width. */
     private const val CITIES_JS = """
@@ -251,7 +287,10 @@ object RadarSnapshot {
                     }
                     delay(500)
                 }
-                if (!ready) return@withTimeoutOrNull null
+                if (!ready) {
+                    Log.w(TAG, "The site did not get ready")
+                    return@withTimeoutOrNull null
+                }
 
                 run(view, PREPARE_JS)
                 var label = ""
@@ -270,11 +309,19 @@ object RadarSnapshot {
                 if (label == "again") label = ""
 
                 val towns = text(run(view, CITIES_JS))
-                val picture = Bitmap.createBitmap(VIEW_PX, viewHeight, Bitmap.Config.ARGB_8888)
-                val canvas = Canvas(picture)
-                view.draw(canvas)
-                drawTowns(context, canvas, towns)
-                if (isBlank(picture)) null else picture to label
+                var picture = photograph(view, viewHeight)
+                var simpler = 0
+                // Checked before the towns are drawn, or their dots would hide a blank map.
+                while (isBlank(picture) && simpler < SIMPLER_JS.size) {
+                    run(view, SIMPLER_JS[simpler++])
+                    delay(1_500)
+                    picture = photograph(view, viewHeight)
+                }
+                val blank = isBlank(picture)
+                Log.i(TAG, "Radar time '$label', blank $blank, effects taken away $simpler")
+                if (blank) return@withTimeoutOrNull null
+                drawTowns(context, Canvas(picture), towns)
+                picture to label
             }
         } catch (e: Exception) {
             null
@@ -283,6 +330,9 @@ object RadarSnapshot {
             view.destroy()
         }
     }
+
+    private fun photograph(view: WebView, height: Int): Bitmap =
+        Bitmap.createBitmap(VIEW_PX, height, Bitmap.Config.ARGB_8888).also { view.draw(Canvas(it)) }
 
     /**
      * The site's town dots and names, drawn as the site styles them (red dot, white edge, bold
