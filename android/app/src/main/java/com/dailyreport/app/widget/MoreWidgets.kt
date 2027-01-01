@@ -333,7 +333,7 @@ private const val NEWS_ROWS_MAX = 6
 private class NewsStory(val headline: Headline, val picture: Bitmap?)
 
 /** Downloads a story's picture at thumbnail size. Returns null on any failure. */
-private suspend fun thumbnail(context: Context, url: String?, width: Int, height: Int): Bitmap? {
+internal suspend fun thumbnail(context: Context, url: String?, width: Int, height: Int): Bitmap? {
     if (url == null) return null
     return try {
         val request = ImageRequest.Builder(context).data(url).size(width, height).allowHardware(false).build()

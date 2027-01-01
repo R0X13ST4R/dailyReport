@@ -8,7 +8,7 @@
     <!-- Optional water reminders, only when turned on in the Water tab. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
-    <!-- Lets the radar widget check that Edge is installed before opening the site in it. -->
+    <!-- Lets widgets check that Edge is installed before opening a site in it. -->
     <queries>
         <package android:name="com.microsoft.emmx" />
     </queries>
@@ -185,6 +185,18 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/radar_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.SpacePictureWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_space_picture_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/space_picture_widget_info" />
         </receiver>
 
         <receiver

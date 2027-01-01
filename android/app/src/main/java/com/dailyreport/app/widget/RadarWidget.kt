@@ -1,9 +1,7 @@
 package com.dailyreport.app.widget
 
 import android.content.Context
-import android.content.Intent
 import android.graphics.Bitmap
-import android.net.Uri
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -19,7 +17,6 @@ import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.SizeMode
-import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
@@ -53,7 +50,7 @@ class RadarWidget : GlanceAppWidget() {
         // Fetch straight away when the widget is new or its picture is more than 10 minutes old.
         if (first.second < System.currentTimeMillis() / 1000 - 600) RadarWorker.refreshNow(context)
 
-        val open = actionStartActivity(openSite(context))
+        val open = openInEdge(context, BOMD_OUT_URL)
         provideContent {
             val change by RadarSnapshot.changes.collectAsState()
             val (picture, time) = produceState(first, change) { value = loadSnapshot(context) }.value
@@ -106,15 +103,7 @@ class RadarWidget : GlanceAppWidget() {
         RadarSnapshot.load(context) to RadarSnapshot.frameTime(context)
     }
 
-    /** Opens the site in Edge, or in the phone's usual browser if Edge is not installed. */
-    private fun openSite(context: Context): Intent {
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(BOMD_OUT_URL)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        if (context.packageManager.getLaunchIntentForPackage(EDGE) != null) intent.setPackage(EDGE)
-        return intent
-    }
-
     private companion object {
-        const val EDGE = "com.microsoft.emmx"
         val TIME: DateTimeFormatter = DateTimeFormatter.ofPattern("h:mm a", Locale.ENGLISH).withZone(ZoneId.systemDefault())
     }
 }

@@ -1,11 +1,13 @@
 package com.dailyreport.app.widget
 
 import android.content.Context
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.Typeface
+import android.net.Uri
 import android.text.StaticLayout
 import android.text.TextPaint
 import android.text.TextUtils
@@ -63,6 +65,7 @@ suspend fun updateAllWidgets(context: Context) {
         updateWaterStyles(context)
         SpaceWidget().updateAll(context)
         RadarWidget().updateAll(context)
+        SpacePictureWidget().updateAll(context)
     } catch (e: Exception) {
         // A widget failing to redraw must never crash a refresh.
     }
@@ -79,6 +82,15 @@ suspend fun loadReport(context: Context): Report? =
 fun rememberReport(context: Context, initial: Report?): Report? {
     val version by ReportRepository.version.collectAsState()
     return produceState(initial, version) { value = loadReport(context) }.value
+}
+
+private const val EDGE = "com.microsoft.emmx"
+
+/** A tap that opens [url] in Edge, or in the phone's usual browser if Edge is not installed. */
+internal fun openInEdge(context: Context, url: String): Action {
+    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    if (context.packageManager.getLaunchIntentForPackage(EDGE) != null) intent.setPackage(EDGE)
+    return androidx.glance.appwidget.action.actionStartActivity(intent)
 }
 
 /** Pure black panel shared by every widget; tapping it opens the app. */
